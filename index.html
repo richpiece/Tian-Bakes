@@ -1,513 +1,522 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tian Bakes | Bespoke Cakes</title>
-
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
-    <link rel="apple-touch-icon" href="/favicon.png" sizes="180x180">
-    <link rel="shortcut icon" href="/favicon.png">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Tian Bakes",
-      "url": "https://www.tianbakes.co.uk",
-      "logo": "https://www.tianbakes.co.uk/favicon.png"
-    }
-    </script>
-
-    <!-- Tailwind CSS CDN - THIS WAS MISSING! -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-        .contact-icons {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            z-index: 1000;
-        }
-        .contact-icons a {
-            background: white;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-        .contact-icons a:hover {
-            background: #f3f4f6;
-            transform: scale(1.1);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-        }
-        .contact-icons a i {
-            font-size: 20px;
-        }
-        
-        @media (max-width: 768px) {
-            .contact-icons {
-                bottom: 15px;
-                right: 15px;
-                gap: 12px;
-            }
-            .contact-icons a {
-                width: 45px;
-                height: 45px;
-                box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-            }
-            .contact-icons a i {
-                font-size: 18px;
-            }
-            .contact-icons a:hover {
-                transform: scale(1.05);
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .contact-icons {
-                bottom: 12px;
-                right: 12px;
-                gap: 10px;
-            }
-            .contact-icons a {
-                width: 42px;
-                height: 42px;
-            }
-            .contact-icons a i {
-                font-size: 16px;
-            }
-        }
-        
-        .contact-icons a:nth-child(1) i { color: #dc2626; }
-        .contact-icons a:nth-child(2) i { color: #059669; }
-        .contact-icons a:nth-child(3) i { color: #e11d48; }
-        .contact-icons a:nth-child(4) i { color: #1d4ed8; }
-        
-        .cursive {
-            font-family: 'Dancing Script', cursive;
-        }
-        
-        .navbar-button {
-            font-weight: 700;
-            font-size: 0.875rem;
-            padding: 0.375rem 0.75rem;
-            border: 2px solid #ec4899;
-            border-radius: 0.5rem;
-            color: #ec4899;
-            transition: all 0.3s ease;
-        }
-        
-        .navbar-button:hover {
-            background-color: #fce7f3;
-            color: #be185d;
-        }
-        
-        @media (max-width: 768px) {
-            .navbar-button {
-                font-size: 0.75rem;
-                padding: 0.25rem 0.5rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .navbar-button {
-                font-size: 0.7rem;
-                padding: 0.2rem 0.4rem;
-            }
-        }
-
-        #lightbox {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background-color: rgba(0, 0, 0, 0.9);
-          display: none;
-          justify-content: center;
-          align-items: center;
-          z-index: 9999;
-        }
-        
-        #lightbox-content {
-          position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 100%;
-          max-width: 90vw;
-          height: 90vh;
-        }
-        
-        #lightbox-img {
-          max-width: 90%;
-          max-height: 90%;
-          object-fit: contain;
-        }
-
-        .nav-btn {
-          position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-          font-size: 3rem;
-          color: white;
-          cursor: pointer;
-          user-select: none;
-          z-index: 10000;
-          padding: 1rem;
-          background: rgba(0, 0, 0, 0.3);
-          border-radius: 50%;
-        }
-
-        #prev-btn {
-          left: 20px;
-        }
-
-        #next-btn {
-          right: 20px;
-        }
-
-        #close-btn {
-          position: absolute;
-          top: 20px;
-          right: 30px;
-          font-size: 2rem;
-          color: white;
-          cursor: pointer;
-          z-index: 10000;
-        }
-
-        .modal {
-            background-color: rgba(0, 0, 0, 0.7);
-        }
-        
-        .modal-content {
-            width: 90%;
-            max-width: 600px;
-        }
-    </style>
-
-    <meta property="og:title" content="Tian Bakes | Bespoke Cakes and Cupcakes" />
-    <meta property="og:description" content="Handcrafted cakes, cupcakes, and cake slices baked fresh and delivered across South London." />
-    <meta property="og:image" content="https://www.tianbakes.co.uk/background.png" />
-    <meta property="og:image:width" content="1300" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://www.tianbakes.co.uk" />
-    <meta property="og:type" content="website" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tian Bakes | Bespoke Cakes, Cupcakes & Corporate Orders</title>
+<meta name="description" content="Handcrafted cakes, cupcakes and cake slices baked fresh in Mitcham and delivered across South London. Corporate orders and custom cakes welcome.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/favicon.png" sizes="180x180">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Tian Bakes","url":"https://www.tianbakes.co.uk","logo":"https://www.tianbakes.co.uk/favicon.png","telephone":"+447555207967","email":"tianbakes@outlook.com","address":{"@type":"PostalAddress","postalCode":"CR4","addressLocality":"Mitcham","addressCountry":"GB"},"areaServed":["Mitcham","Croydon","South London"],"sameAs":["https://www.instagram.com/tian_bakes/","https://www.facebook.com/TianBakes"]}
+</script>
+<meta property="og:title" content="Tian Bakes | Bespoke Cakes and Cupcakes">
+<meta property="og:description" content="Handcrafted cakes, cupcakes, and cake slices baked fresh and delivered across South London.">
+<meta property="og:image" content="https://www.tianbakes.co.uk/background.png">
+<meta property="og:url" content="https://www.tianbakes.co.uk">
+<meta property="og:type" content="website">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:70px}
+  .cursive{font-family:'Dancing Script',cursive}
+  .contact-icons{position:fixed;bottom:16px;right:16px;display:flex;flex-direction:column;gap:12px;z-index:1000}
+  .contact-icons a{background:#fff;border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:.3s}
+  .contact-icons a:hover{background:#f3f4f6;transform:scale(1.08)}
+  .contact-icons a:nth-child(1) i{color:#dc2626}.contact-icons a:nth-child(2) i{color:#059669}
+  .contact-icons a:nth-child(3) i{color:#e11d48}.contact-icons a:nth-child(4) i{color:#1d4ed8}
+  .tab{border:2px solid #ec4899;color:#ec4899;border-radius:9999px;padding:.4rem 1.1rem;font-weight:600;transition:.2s}
+  .tab:hover{background:#fce7f3}
+  .tab.active{background:#ec4899;color:#fff}
+  .field{width:100%;padding:.5rem 1rem;border-radius:.375rem;border:1px solid #f9a8d4;background:#fff}
+  .field:focus{outline:none;box-shadow:0 0 0 2px #f472b6}
+  #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;justify-content:center;align-items:center;z-index:9999}
+  #lightbox img{max-width:90%;max-height:88vh;object-fit:contain}
+  .lb-btn{position:absolute;color:#fff;cursor:pointer;user-select:none;font-size:2.2rem;padding:.6rem 1rem;background:rgba(0,0,0,.35);border-radius:9999px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-<body>
-    <!-- Desktop Header -->
-    <header class="hidden md:block">
-        <div class="relative w-full">
-            <img
-                src="header-bg.png"
-                alt="Tian Bakes Banner"
-                class="w-full h-80 md:h-72 object-cover object-center"
-            />
-            <div class="absolute inset-0 flex items-center px-6 md:px-12">
-                <div class="ml-auto text-black text-sm md:text-base font-medium text-right">
-                    <a href="mailto:tianbakes@outlook.com" class="flex items-center gap-2 hover:underline justify-end">
-                        <i class="fas fa-envelope"></i>
-                        <span class="hidden sm:inline">tianbakes@outlook.com</span>
-                    </a>
-                    <a href="tel:+447555207967" class="flex items-center gap-2 mt-1 hover:underline justify-end">
-                        <i class="fas fa-phone"></i>
-                        <span class="hidden sm:inline">+44 7555 207967</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-        
-        <nav class="relative z-20 bg-white shadow-md">
-            <div class="max-w-7xl mx-auto px-4 py-3 flex justify-center space-x-6 font-medium text-gray-700">
-                <a href="#home" class="hover:text-pink-500">Home</a>
-                <a href="#products" class="hover:text-pink-500">Products</a>
-                <a href="#reviews" class="hover:text-pink-500">Reviews</a>
-                <a href="#contact" class="hover:text-pink-500">Contact</a>
-            </div>
-        </nav>
-    </header>
+<body class="bg-pink-50 font-sans text-gray-800">
 
-    <!-- Mobile Header -->
-    <header class="md:hidden relative h-28"> 
-        <img src="header-bg1.png" alt="Header Background" class="absolute inset-0 w-full h-full object-cover object-center z-0">
-        <div class="relative z-10 flex justify-end items-center px-4 py-3 h-full"> 
-            <button id="menu-toggle" class="focus:outline-none text-black"> 
-                <i class="fas fa-bars text-2xl"></i>
-                <span class="text-sm font-semibold">Menu</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="fixed inset-0 bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col justify-between">
-        <div class="p-6">
-            <button id="close-menu" class="absolute top-4 right-4 text-gray-700">
-                <i class="fas fa-times text-2xl"></i>
-            </button>
-
-            <img src="logo.png" alt="Tian Bakes Logo" class="w-20 mx-auto mb-10">
-
-            <ul class="space-y-6 mt-16 text-center text-2xl font-semibold">
-                <li><a href="#home" class="block hover:text-pink-500" onclick="closeMenuFunc()">Home</a></li>
-                <li><a href="#products" class="block hover:text-pink-500" onclick="closeMenuFunc()">Products</a></li>
-                <li><a href="#reviews" class="block hover:text-pink-500" onclick="closeMenuFunc()">Reviews</a></li>
-                <li><a href="#contact" class="block hover:text-pink-500" onclick="closeMenuFunc()">Contact</a></li>
-            </ul>
-        </div>
-
-        <div class="mb-10 text-center">
-            <img src="rating.png" alt="4.8 Star Rating" class="w-28 mx-auto">
-        </div>
+<!-- DESKTOP HEADER -->
+<header class="hidden md:block">
+  <div class="relative w-full">
+    <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-72 object-cover object-center">
+    <div class="absolute inset-0 flex items-center px-12">
+      <div class="ml-auto text-black font-medium text-right">
+        <a href="mailto:tianbakes@outlook.com" class="flex items-center gap-2 hover:underline justify-end"><i class="fas fa-envelope"></i><span>tianbakes@outlook.com</span></a>
+        <a href="tel:+447555207967" class="flex items-center gap-2 mt-1 hover:underline justify-end"><i class="fas fa-phone"></i><span>+44 7555 207967</span></a>
+      </div>
     </div>
-
-    <!-- Hero Section -->
-    <section id="home" class="relative h-screen flex items-center justify-center text-center overflow-hidden">
-        <div id="slideshow" class="absolute inset-0 z-0">
-            <div class="slide bg-cover bg-center absolute inset-0 opacity-100 transition-opacity duration-1000"
-                style="background-image: url('gallery1.png');"></div>
-            <div class="slide bg-cover bg-center absolute inset-0 opacity-0 transition-opacity duration-1000"
-                style="background-image: url('gallery2.png');"></div>
-            <div class="slide bg-cover bg-center absolute inset-0 opacity-0 transition-opacity duration-1000"
-                style="background-image: url('gallery3.png');"></div>
-            <div class="slide bg-cover bg-center absolute inset-0 opacity-0 transition-opacity duration-1000"
-                style="background-image: url('gallery4.png');"></div>
+  </div>
+  <nav class="sticky top-0 z-40 bg-white shadow-md" aria-label="Main">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-center gap-7 font-medium text-gray-700">
+      <a href="#home" class="hover:text-pink-500">Home</a>
+      <div class="relative group">
+        <a href="#shop" class="hover:text-pink-500" aria-haspopup="true">Shop <i class="fas fa-chevron-down text-xs"></i></a>
+        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block">
+          <div class="bg-white rounded-lg shadow-xl border border-pink-100 py-2 w-56">
+            <a href="#shop" data-cat="cakes" class="block px-5 py-2 hover:bg-pink-50 hover:text-pink-600">Cakes</a>
+            <a href="#shop" data-cat="cupcakes" class="block px-5 py-2 hover:bg-pink-50 hover:text-pink-600">Cupcakes</a>
+            <a href="#shop" data-cat="slices" class="block px-5 py-2 hover:bg-pink-50 hover:text-pink-600">Cake slices</a>
+            <a href="#shop" data-cat="corporate" class="block px-5 py-2 hover:bg-pink-50 hover:text-pink-600">Corporate</a>
+            <a href="#enquiry" data-type="Custom cake" class="block px-5 py-2 border-t border-pink-100 hover:bg-pink-50 hover:text-pink-600">Custom order</a>
+          </div>
         </div>
-
-        <div class="absolute inset-0 bg-black bg-opacity-40 z-10"></div>
-
-        <div class="relative z-20">
-            <h1 class="text-6xl text-white flex items-center justify-center gap-3" style="font-family: 'Dosis ExtraBold';">
-                Tian 
-                <span class="text-pink-400 animate-pulse">❤</span> 
-                Bakes
-            </h1>
-
-            <p class="text-3xl md:text-4xl mt-2 font-bold text-pink-100 drop-shadow-md cursive">
-                The home of beautiful bakes
-            </p>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-16 px-6 bg-white">
-        <div class="container mx-auto text-center max-w-3xl">
-            <h2 class="text-3xl font-bold mb-6 text-pink-600">About Us</h2>
-            <p class="text-lg leading-relaxed">
-                We create unique, handcrafted cakes, cupcakes and cake slices for birthdays, weddings, and special occasions.  
-                Every bake is prepared fresh and delivered across South London — ensuring it arrives looking as good as it tastes.
-            </p>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-    <section id="products" class="py-16 px-6 bg-gray-50">
-        <div class="container mx-auto text-center">
-            <h2 class="text-3xl font-bold mb-12 text-pink-600">Our Products</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white shadow-md rounded-lg p-6">
-                    <h3 class="text-xl font-semibold mb-2">Cakes</h3>
-                    <img id="cakes-image" src="cakes.png" alt="Cakes" class="w-full h-48 object-cover rounded cursor-pointer">
-                </div>
-                <div class="bg-white shadow-md rounded-lg p-6">
-                    <h3 class="text-xl font-semibold mb-2">Cupcakes</h3>
-                    <img id="cupcakes-image" src="cupcakes.png" alt="Cupcakes" class="w-full h-48 object-cover rounded cursor-pointer">
-                </div>
-                <div class="bg-white shadow-md rounded-lg p-6">
-                    <h3 class="text-xl font-semibold mb-2">Cake slices</h3>
-                    <img id="slices-image" src="cakeslices.png" alt="Cake slices" class="w-full h-48 object-cover rounded cursor-pointer">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section id="gallery" class="py-16 px-6 bg-gray-50">
-        <div class="container mx-auto text-center">
-            <h2 class="text-3xl font-bold mb-12 text-pink-600">Some of our work</h2>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                <img src="gallery1.png" alt="Cake 1" class="gallery-img w-full h-48 object-cover rounded shadow cursor-pointer">
-                <img src="gallery2.png" alt="Cake 2" class="gallery-img w-full h-48 object-cover rounded shadow cursor-pointer">
-                <img src="gallery3.png" alt="Cake 3" class="gallery-img w-full h-48 object-cover rounded shadow cursor-pointer">
-                <img src="gallery4.png" alt="Cake 4" class="gallery-img w-full h-48 object-cover rounded shadow cursor-pointer">
-                <img src="gallery5.png" alt="Cake 5" class="gallery-img w-full h-48 object-cover rounded shadow cursor-pointer">
-                <img src="gallery6.png" alt="Cake 6" class="gallery-img w-full h-48 object-cover rounded shadow cursor-pointer">
-                <img src="gallery7.png" alt="Cake 7" class="gallery-img w-full h-48 object-cover rounded shadow cursor-pointer">
-                <img src="gallery8.png" alt="Cake 8" class="gallery-img w-full h-48 object-cover rounded shadow cursor-pointer">
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured TikTok Section -->
-    <section id="featured" class="py-16 bg-white">
-        <div class="max-w-5xl mx-auto px-6 text-center">
-            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@tianbakes/video/7495284150811757846" data-video-id="7495284150811757846" style="width: 100%; max-width: 500px; margin: 0 auto;">
-                <section> <a target="_blank" title="Tian Bakes TikTok Video" href="https://www.tiktok.com/@tianbakes/video/7495284150811757846">Watch this video on TikTok</a> </section>
-            </blockquote>
-            <script async src="https://www.tiktok.com/embed.js"></script>
-        </div>
-    </section>
-
-    <!-- Reviews Section -->
-    <section id="reviews" class="py-16 px-6 bg-pink-50">
-        <div class="container mx-auto text-center">
-            <h2 class="text-3xl font-bold mb-12 text-pink-600">Customer Reviews</h2>
-            <div class="space-y-8 max-w-3xl mx-auto">
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <p class="text-lg italic">"This cake will be the second my family has purchased from Tian Bakes, and yet again, we were very satisfied with her creation. By far the best vegan cake we have tasted so far, and honestly, we have tried so many cakes from different …"</p>
-                    <div class="flex space-x-4 mt-4 justify-center">
-                        <img src="Paula.png" alt="Paula Review" class="review-img w-32 h-32 object-cover rounded cursor-pointer">
-                    </div>
-                    <p class="mt-4 font-semibold">– ⭐ ⭐ ⭐ ⭐ ⭐ Paula C</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <p class="text-lg italic">"Tian Bakes is an absolute dream to work with! The whole process was so smooth. Tian answered questions I didn't even know I needed to ask, which made everything stress-free and super easy. I ordered rainbow & unicorn cupcakes for my daughter's birthday and Sonic-themed ones for my nephew. Neither of them are big cake fans, but there wasn't a single cupcake left by the end of the day. The cupcakes looked amazing and tasted even better, all at a really reasonable price. Highly recommend!"</p>
-                    <div class="flex space-x-4 mt-4 justify-center">
-                        <img src="Chanelle.png" alt="Chanelle Review 1" class="review-img w-32 h-32 object-cover rounded cursor-pointer">
-                        <img src="Chanelle1.png" alt="Chanelle Review 2" class="review-img w-32 h-32 object-cover rounded cursor-pointer">
-                    </div>
-                    <p class="mt-4 font-semibold">– ⭐ ⭐ ⭐ ⭐ ⭐ Chanelle D</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <p class="text-lg italic">"Tian Bakes is an absolute dream to work with! The whole process was so smooth. Tian answered questions I didn't even know I needed to ask, which made everything stress-free and super easy. I ordered rainbow & unicorn cupcakes for my daughter's birthday and Sonic-themed ones for my nephew. Neither of them are big cake fans, but there wasn't a single cupcake left by the end of the day. The cupcakes looked amazing and tasted even better, all at a really reasonable price. Highly recommend!"</p>
-                    <div class="flex space-x-4 mt-4 justify-center">
-                        <img src="Ellie.png" alt="Ellie Review 1" class="review-img w-32 h-32 object-cover rounded cursor-pointer">
-                        <img src="Ellie1.png" alt="Ellie Review 2" class="review-img w-32 h-32 object-cover rounded cursor-pointer">
-                    </div>
-                    <p class="mt-4 font-semibold">– ⭐ ⭐ ⭐ ⭐ ⭐ Ellie W</p>
-                </div>
-            </div>
-            
-            <div class="mt-6 flex justify-center items-center space-x-4">
-                <a href="https://www.google.com/search?sca_esv=0552b0ba02155725&rlz=1C1GCEA_enGB1141GB1141&sxsrf=AE3TifMZLDDkvlAP0qDtlwEVS_7E48jetA:1758212250020&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-EwYkR9AP8mcgSQzMxpDxr5H6_vunpz2SwRUDTRb3kRdyxamZzWb9yhnpxRrOK-zI1bCJkmTI6_yr7fRKHhWZokVM4WDr&q=Tian+Bakes+Reviews&sa=X&ved=2ahUKEwjNuuiE2-KPAxW2W0EAHVLwNc8Q0bkNegQIHxAD&biw=1229&bih=556&dpr=1.56"
-                    target="_blank"
-                    class="text-pink-600 font-bold hover:underline">
-                    More Reviews
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="bg-white py-16">
-        <div class="max-w-4xl mx-auto px-6">
-            <h3 class="text-3xl font-bold text-pink-600 mb-6 text-center">Get in Touch</h3>
-            <p class="text-lg text-gray-700 mb-6 text-center">Want to order a cake or ask a question? Reach us directly:</p>
-            
-            <div class="grid md:grid-cols-2 gap-8">
-                <div>
-                    <form action="https://formspree.io/f/mzzawgav" method="POST" class="space-y-4 bg-pink-50 p-6 rounded-lg shadow">
-                        <input type="text" name="name" placeholder="Your Name" required
-                            class="w-full px-4 py-2 rounded border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-400">
-                        <input type="email" name="_replyto" placeholder="Your Email" required
-                            class="w-full px-4 py-2 rounded border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-400">
-                        <textarea name="message" placeholder="Your Message" rows="5" required
-                            class="w-full px-4 py-2 rounded border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
-                        <button type="submit"
-                            class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 transition font-semibold">
-                            Send Message
-                        </button>
-                    </form>
-                </div>
-
-                <div class="flex flex-col space-y-6">
-                    <p class="text-gray-800 font-semibold">Address: CR4 Mitcham, London, UK</p>
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d159190.87532348366!2d-0.3475713481269383!3d51.42460309624597!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487607730e70af71%3A0x6b772c6085a8553d!2sMitcham!5e0!3m2!1sen!2suk!4v1700400000000!5m2!1sen!2suk" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-lg shadow"></iframe>
-                    
-                    <div class="flex flex-col space-y-2 text-gray-800 text-lg">
-                        <div class="flex items-center space-x-2">
-                            <i class="fas fa-envelope text-pink-600"></i>
-                            <span>tianbakes@outlook.com</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fas fa-phone text-green-600"></i>
-                            <span> WhatsApp +44 7555 207967</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fab fa-instagram text-pink-500"></i>
-                            <a href="https://www.instagram.com/tian_bakes/" target="_blank">Instagram</a>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fab fa-facebook text-blue-600"></i>
-                            <a href="https://www.facebook.com/TianBakes" target="_blank">Facebook</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-pink-600 text-white py-6 text-center">
-        <img src="logo.png" alt="Tian Bakes Logo" class="h-10 md:h-14 mx-auto">
-        <p>© 2025 Tian Bakes | Bespoke Cakes and Bakes</p>
-    </footer>
-
-    <!-- Floating Contact Icons -->
-    <div class="contact-icons">
-        <a href="mailto:tianbakes@outlook.com" title="Email us">
-            <i class="fas fa-envelope"></i>
-        </a>
-        <a href="tel:+447555207967" title="Call us">
-            <i class="fas fa-phone"></i>
-        </a>
-        <a href="https://www.instagram.com/tian_bakes/" target="_blank" title="Follow on Instagram">
-            <i class="fab fa-instagram"></i>
-        </a>
-        <a href="https://www.facebook.com/TianBakes" target="_blank" title="Like on Facebook">
-            <i class="fab fa-facebook"></i>
-        </a>
+      </div>
+      <a href="#corporate" class="hover:text-pink-500">Corporate</a>
+      <a href="#gallery" class="hover:text-pink-500">Gallery</a>
+      <a href="#reviews" class="hover:text-pink-500">Reviews</a>
+      <a href="#contact" class="hover:text-pink-500">Contact</a>
+      <a href="#deposit" class="px-4 py-1.5 rounded-full border-2 border-pink-500 text-pink-600 font-bold hover:bg-pink-50">Pay deposit</a>
+      <button class="open-basket relative bg-pink-600 text-white px-4 py-1.5 rounded-full font-semibold hover:bg-pink-700" aria-label="Open basket">
+        <i class="fas fa-basket-shopping"></i> Basket <span class="cart-count ml-1 bg-white text-pink-600 rounded-full text-xs font-bold px-2 py-0.5">0</span>
+      </button>
     </div>
+  </nav>
+</header>
 
-    <!-- Lightbox -->
-    <div id="lightbox">
-        <span id="close-btn">×</span>
-        <span id="prev-btn" class="nav-btn">❮</span>
-        <span id="next-btn" class="nav-btn">❯</span>
-        <div id="lightbox-content">
-            <img id="lightbox-img" src="" alt="Expanded view">
-        </div>
+<!-- MOBILE HEADER -->
+<header class="md:hidden sticky top-0 z-40 relative h-24">
+  <img src="header-bg1.png" alt="" class="absolute inset-0 w-full h-full object-cover object-center">
+  <div class="relative z-10 flex justify-end items-center gap-3 px-4 h-full">
+    <button class="open-basket relative bg-white/90 text-pink-600 rounded-full w-11 h-11 shadow" aria-label="Open basket">
+      <i class="fas fa-basket-shopping text-lg"></i>
+      <span class="cart-count absolute -top-1 -right-1 bg-pink-600 text-white rounded-full text-xs font-bold min-w-[20px] h-5 flex items-center justify-center">0</span>
+    </button>
+    <button id="menu-toggle" class="bg-white/90 text-black rounded-full px-4 h-11 shadow font-semibold" aria-label="Open menu" aria-expanded="false">
+      <i class="fas fa-bars"></i> Menu
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" class="fixed inset-0 bg-white z-50 -translate-x-full transition-transform duration-300 md:hidden overflow-y-auto" aria-hidden="true">
+  <button id="close-menu" class="absolute top-4 right-4 text-gray-700 p-2" aria-label="Close menu"><i class="fas fa-times text-2xl"></i></button>
+  <div class="p-6 pt-8">
+    <img src="logo.png" alt="Tian Bakes Logo" class="w-20 mx-auto mb-6">
+    <ul class="space-y-1 text-center text-xl font-semibold">
+      <li><a href="#home" class="block py-2">Home</a></li>
+      <li class="pt-2 text-pink-600 text-base">Shop</li>
+      <li><a href="#shop" data-cat="cakes" class="block py-2 bg-pink-50 rounded">Cakes</a></li>
+      <li><a href="#shop" data-cat="cupcakes" class="block py-2 bg-pink-50 rounded">Cupcakes</a></li>
+      <li><a href="#shop" data-cat="slices" class="block py-2 bg-pink-50 rounded">Cake slices</a></li>
+      <li><a href="#shop" data-cat="corporate" class="block py-2 bg-pink-50 rounded">Corporate</a></li>
+      <li><a href="#enquiry" data-type="Custom cake" class="block py-2 bg-pink-50 rounded">Custom order</a></li>
+      <li class="pt-2"><a href="#corporate" class="block py-2">Corporate orders</a></li>
+      <li><a href="#gallery" class="block py-2">Gallery</a></li>
+      <li><a href="#reviews" class="block py-2">Reviews</a></li>
+      <li><a href="#contact" class="block py-2">Contact</a></li>
+      <li class="pt-3"><a href="#deposit" class="block py-3 rounded-full border-2 border-pink-500 text-pink-600">Pay deposit</a></li>
+    </ul>
+    <img src="rating.png" alt="4.8 Star Rating" class="w-28 mx-auto mt-8">
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-[100svh] flex items-center justify-center text-center overflow-hidden">
+  <div id="slideshow" class="absolute inset-0 z-0">
+    <div class="slide bg-cover bg-center absolute inset-0 opacity-100 transition-opacity duration-1000" style="background-image:url('gallery1.png')"></div>
+    <div class="slide bg-cover bg-center absolute inset-0 opacity-0 transition-opacity duration-1000" style="background-image:url('gallery2.png')"></div>
+    <div class="slide bg-cover bg-center absolute inset-0 opacity-0 transition-opacity duration-1000" style="background-image:url('gallery3.png')"></div>
+    <div class="slide bg-cover bg-center absolute inset-0 opacity-0 transition-opacity duration-1000" style="background-image:url('gallery4.png')"></div>
+  </div>
+  <div class="absolute inset-0 bg-black bg-opacity-40 z-10"></div>
+  <div class="relative z-20 px-4">
+    <h1 class="text-5xl md:text-6xl text-white flex items-center justify-center gap-3" style="font-family:'Dosis',sans-serif;font-weight:800">Tian <span class="text-pink-400 animate-pulse">❤</span> Bakes</h1>
+    <p class="text-3xl md:text-4xl mt-2 font-bold text-pink-100 drop-shadow-md cursive">The home of beautiful bakes</p>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="#shop" class="px-8 py-3 bg-pink-600 text-white rounded-full font-semibold hover:bg-pink-700 transition">Shop now</a>
+      <a href="#corporate" class="px-8 py-3 bg-white text-pink-600 rounded-full font-semibold hover:bg-pink-50 transition">Corporate orders</a>
     </div>
+    <p class="mt-5 text-pink-50 text-sm"><i class="fas fa-star text-yellow-300"></i> 5★ Food Hygiene rating &nbsp;·&nbsp; Delivered across Mitcham, Croydon &amp; South London</p>
+  </div>
+</section>
 
-    <!-- Cakes Modal -->
-    <div id="cakes-modal" class="fixed inset-0 hidden flex items-center justify-center z-[1001] modal">
-        <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl relative w-11/12 max-w-md lg:max-w-xl">
-            <button id="close-cakes-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">
-                <i class="fas fa-times text-2xl"></i>
-            </button>
-            <h3 class="text-3xl font-bold mb-4 text-pink-600 text-center">Bespoke Cakes for Every Occasion</h3>
-            <p class="text-lg mb-4 text-gray-700">
-                Whether you're dreaming of an elegant single-tier celebration cake, a stunning two-tier centerpiece, or a show-stopping three-tier wedding masterpiece, we'll bring your vision to life.
-            </p>
-            <p class="text-lg mb-4 text-gray-700">
-                Tell us about your ideal cake – from rich chocolate indulgence to delicate vanilla sponge, zesty lemon to decadent red velvet. Share your design inspirations, color palette, or theme, and our skilled bakers will craft something uniquely yours.
-            </p>
-            <p class="text-lg text-gray-700">
-                Perfect for birthdays, farewell celebrations, anniversaries, weddings, or simply treating yourself to something extraordinary. Every cake is lovingly handmade to order, ensuring your special moment gets the attention it deserves.
-            </p>
-        </div>
+<!-- ABOUT -->
+<section id="about" class="py-14 px-6 bg-white">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-5 text-pink-600">About Us</h2>
+    <p class="text-lg leading-relaxed">We create unique, handcrafted cakes, cupcakes and cake slices for birthdays, weddings, corporate events and special occasions. Every bake is prepared fresh and delivered across South London, so it arrives looking as good as it tastes. Vegan options available.</p>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="py-16 px-4 md:px-6 bg-gray-50">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl font-bold mb-3 text-pink-600 text-center">Shop</h2>
+    <p class="text-center text-gray-600 mb-8">Add your favourites to the basket, or <a href="#enquiry" data-type="Custom cake" class="text-pink-600 underline font-semibold">ask for something custom</a>.</p>
+    <div id="tabs" class="flex flex-wrap justify-center gap-2 mb-10" role="tablist">
+      <button class="tab active" data-cat="cakes">Cakes</button>
+      <button class="tab" data-cat="cupcakes">Cupcakes</button>
+      <button class="tab" data-cat="slices">Cake slices</button>
+      <button class="tab" data-cat="corporate">Corporate</button>
     </div>
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
 
-    <!-- Cupcakes Modal -->
-    <div id="cupcakes-modal" class="fixed inset-0 hidden flex items-center justify-center z-[1001] modal">
-        <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl relative w-11/12 max-w-md lg:max-w-xl">
-            <button id="close-cupcakes-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">
-                <i class="fas fa-times text-2xl"></i>
-            </button>
-            <h3 class="text-3xl font-bold mb-4 text-pink-600 text-center">Delicious Custom Cupcakes Made Just for You</h3>
-            <p class="text-lg mb-4 text-gray-700">
-                From classic vanilla buttercream to rich chocolate ganache, salted caramel to fresh strawberry – our handcrafted cupcakes are the perfect sweet treat for any occasion.
+<!-- CORPORATE -->
+<section id="corporate" class="py-16 px-6 bg-pink-100">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-4 text-pink-600">Corporate Orders</h2>
+    <p class="text-lg leading-relaxed mb-8">Client gifts, team celebrations, launches and office treats. We make branded cupcakes and cakes in your colours and logo, in bulk, with delivery across South London.</p>
+    <div class="grid sm:grid-cols-3 gap-4 text-left mb-8">
+      <div class="bg-white rounded-lg shadow p-5"><i class="fas fa-cupcake text-pink-500 mb-2"></i><h3 class="font-semibold mb-1">Branded cupcakes</h3><p class="text-gray-600 text-sm">Your logo or colours on every cupcake, boxed in dozens.</p></div>
+      <div class="bg-white rounded-lg shadow p-5"><i class="fas fa-cake-candles text-pink-500 mb-2"></i><h3 class="font-semibold mb-1">Celebration cakes</h3><p class="text-gray-600 text-sm">Launches, anniversaries and leaving parties.</p></div>
+      <div class="bg-white rounded-lg shadow p-5"><i class="fas fa-file-invoice text-pink-500 mb-2"></i><h3 class="font-semibold mb-1">Easy invoicing</h3><p class="text-gray-600 text-sm">Quote first, deposit to confirm, balance on delivery.</p></div>
+    </div>
+    <a href="#enquiry" data-type="Corporate order" class="inline-block px-8 py-3 bg-pink-600 text-white rounded-full font-semibold hover:bg-pink-700 transition">Request a corporate quote</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="py-16 px-6 bg-white">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-10 text-pink-600">Some of our work</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- TIKTOK -->
+<section id="featured" class="py-12 bg-pink-50">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@tianbakes/video/7495284150811757846" data-video-id="7495284150811757846" style="width:100%;max-width:500px;margin:0 auto">
+      <section><a target="_blank" href="https://www.tiktok.com/@tianbakes/video/7495284150811757846">Watch this video on TikTok</a></section>
+    </blockquote>
+    <script async src="https://www.tiktok.com/embed.js"></script>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="py-16 px-6 bg-pink-100">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-10 text-pink-600">Customer Reviews</h2>
+    <div class="space-y-6">
+      <div class="bg-white p-6 rounded-lg shadow">
+        <p class="text-lg italic">"By far the best vegan cake we have tasted so far, and honestly, we have tried so many cakes from different places. This is the second cake our family has bought from Tian Bakes."</p>
+        <div class="flex gap-3 mt-4 justify-center"><img src="Paula.png" alt="Paula's review screenshot" loading="lazy" class="review-img w-32 h-32 object-cover rounded cursor-pointer"></div>
+        <p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Paula C</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow">
+        <p class="text-lg italic">"Tian Bakes is an absolute dream to work with! The whole process was so smooth. I ordered rainbow &amp; unicorn cupcakes for my daughter's birthday and Sonic-themed ones for my nephew. There wasn't a single cupcake left by the end of the day. Highly recommend!"</p>
+        <div class="flex gap-3 mt-4 justify-center">
+          <img src="Chanelle.png" alt="Chanelle's review screenshot 1" loading="lazy" class="review-img w-32 h-32 object-cover rounded cursor-pointer">
+          <img src="Chanelle1.png" alt="Chanelle's review screenshot 2" loading="lazy" class="review-img w-32 h-32 object-cover rounded cursor-pointer">
+        </div>
+        <p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Chanelle D</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow">
+        <p class="text-lg italic">"The cake for our son's birthday was absolutely perfect – beautifully decorated, delicious, and a big hit with all the kids and adults alike!"</p>
+        <p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Nadia D</p>
+      </div>
+      <!-- Ellie's screenshots: add her real quote above them, then remove this comment
+      <div class="bg-white p-6 rounded-lg shadow"><div class="flex gap-3 justify-center"><img src="Ellie.png" alt="Ellie's review" class="review-img w-32 h-32 object-cover rounded cursor-pointer"><img src="Ellie1.png" alt="Ellie's review" class="review-img w-32 h-32 object-cover rounded cursor-pointer"></div><p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Ellie W</p></div> -->
+    </div>
+    <a href="https://www.google.com/search?q=Tian+Bakes+Reviews" target="_blank" rel="noopener" class="inline-block mt-8 text-pink-600 font-bold hover:underline">More reviews on Google</a>
+  </div>
+</section>
+
+<!-- DEPOSIT -->
+<section id="deposit" class="py-16 px-6 bg-white">
+  <div class="max-w-xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-4 text-pink-600">Pay a Deposit</h2>
+    <p class="text-gray-700 mb-6">A deposit secures your date. Once we've agreed your order or quote, enter the deposit amount we confirmed and pay securely online. The balance is due on delivery.</p>
+    <div class="bg-pink-50 rounded-lg shadow p-6">
+      <label for="dep-amount" class="block text-left font-semibold mb-1">Deposit amount (£)</label>
+      <input id="dep-amount" type="number" min="1" step="0.01" placeholder="e.g. 25.00" class="field mb-4">
+      <button id="dep-btn" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 transition font-semibold"><i class="fas fa-lock mr-1"></i> Pay deposit</button>
+      <p id="dep-note" class="text-sm text-gray-500 mt-3">Please include your name and event date in the payment note.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / ENQUIRY -->
+<section id="contact" class="py-16 px-6 bg-pink-50">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl font-bold text-pink-600 mb-3 text-center">Get in Touch</h2>
+    <p class="text-lg text-gray-700 mb-8 text-center">Custom cake, corporate order or a question? Tell us what you need.</p>
+    <div class="grid md:grid-cols-2 gap-8">
+      <form id="enquiry" action="https://formspree.io/f/mzzawgav" method="POST" class="space-y-3 bg-white p-6 rounded-lg shadow">
+        <input type="hidden" name="_subject" value="New enquiry from tianbakes.co.uk">
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
+        <label class="block text-sm font-semibold">Enquiry type
+          <select name="enquiry_type" id="enq-type" class="field mt-1"><option>Custom cake</option><option>Corporate order</option><option>Cupcakes</option><option>General question</option></select></label>
+        <input type="text" name="company" id="enq-company" placeholder="Company name" class="field hidden">
+        <input type="text" name="name" placeholder="Your name" required class="field">
+        <input type="email" name="_replyto" placeholder="Your email" required class="field">
+        <input type="tel" name="phone" placeholder="Phone (optional)" class="field">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-sm font-semibold">Date needed<input type="date" name="date_needed" class="field mt-1"></label>
+          <label class="block text-sm font-semibold">Servings / quantity<input type="text" name="quantity" placeholder="e.g. 24" class="field mt-1"></label>
+        </div>
+        <textarea name="message" rows="4" placeholder="Flavours, theme, colours, logo, dietary needs, delivery postcode…" required class="field"></textarea>
+        <button type="submit" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 transition font-semibold">Send enquiry</button>
+      </form>
+      <div class="flex flex-col space-y-5">
+        <p class="text-gray-800 font-semibold">Address: CR4 Mitcham, London, UK</p>
+        <iframe title="Map" src="https://www.google.com/maps?q=CR4+Mitcham+London&output=embed" width="100%" height="230" style="border:0" allowfullscreen loading="lazy" class="rounded-lg shadow"></iframe>
+        <div class="flex flex-col space-y-2 text-gray-800 text-lg">
+          <a href="mailto:tianbakes@outlook.com" class="flex items-center gap-2"><i class="fas fa-envelope text-pink-600"></i> tianbakes@outlook.com</a>
+          <a href="tel:+447555207967" class="flex items-center gap-2"><i class="fas fa-phone text-green-600"></i> +44 7555 207967</a>
+          <a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="flex items-center gap-2"><i class="fab fa-instagram text-pink-500"></i> Instagram</a>
+          <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" class="flex items-center gap-2"><i class="fab fa-facebook text-blue-600"></i> Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-pink-600 text-white py-6 text-center">
+  <img src="logo.png" alt="Tian Bakes Logo" class="h-10 md:h-14 mx-auto mb-2">
+  <p>© 2025 Tian Bakes | Bespoke Cakes and Bakes</p>
+</footer>
+
+<!-- FLOATING CONTACT -->
+<div class="contact-icons">
+  <a href="mailto:tianbakes@outlook.com" aria-label="Email us"><i class="fas fa-envelope"></i></a>
+  <a href="tel:+447555207967" aria-label="Call us"><i class="fas fa-phone"></i></a>
+  <a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+</div>
+
+<!-- BASKET DRAWER -->
+<div id="basket-overlay" class="fixed inset-0 bg-black/50 z-[1100] hidden"></div>
+<aside id="basket" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-[1101] translate-x-full transition-transform duration-300 flex flex-col shadow-2xl" aria-label="Basket">
+  <div class="flex items-center justify-between p-4 border-b border-pink-100">
+    <h2 class="text-xl font-bold text-pink-600">Your basket</h2>
+    <button id="close-basket" aria-label="Close basket" class="p-2"><i class="fas fa-times text-xl"></i></button>
+  </div>
+  <div id="basket-body" class="flex-1 overflow-y-auto p-4"></div>
+  <div id="basket-foot" class="border-t border-pink-100 p-4 bg-pink-50 hidden">
+    <div class="flex justify-between font-bold text-lg mb-1"><span>Total</span><span id="b-total">£0.00</span></div>
+    <div class="flex justify-between text-sm text-gray-600 mb-3"><span>Suggested deposit (<span id="b-pct"></span>%)</span><span id="b-dep">£0.00</span></div>
+    <form id="order-form" class="space-y-2">
+      <input name="name" placeholder="Your name" required class="field">
+      <input name="email" type="email" placeholder="Your email" required class="field">
+      <input name="phone" type="tel" placeholder="Phone" required class="field">
+      <div class="grid grid-cols-2 gap-2">
+        <input name="date_needed" type="date" required class="field" aria-label="Date needed">
+        <select name="fulfilment" class="field"><option>Delivery</option><option>Collection</option></select>
+      </div>
+      <input name="postcode" placeholder="Delivery postcode" class="field">
+      <textarea name="notes" rows="2" placeholder="Message, e.g. name on cake, allergies" class="field"></textarea>
+      <button type="submit" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 font-semibold">Send order request</button>
+      <button type="button" id="b-pay" class="w-full border-2 border-pink-500 text-pink-600 px-6 py-2.5 rounded hover:bg-pink-100 font-semibold">Pay deposit now</button>
+      <p class="text-xs text-gray-500">We confirm availability and delivery cost by email. Your deposit secures the date.</p>
+    </form>
+    <p id="order-msg" class="text-sm mt-2"></p>
+  </div>
+</aside>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-label="Image viewer">
+  <span id="lb-close" class="lb-btn" style="top:16px;right:16px">×</span>
+  <span id="lb-prev" class="lb-btn" style="left:12px">❮</span>
+  <span id="lb-next" class="lb-btn" style="right:12px">❯</span>
+  <img id="lb-img" src="" alt="Expanded view">
+</div>
+
+<script>
+/* ===== SETTINGS: edit these ===== */
+const CONFIG = {
+  formspree: 'https://formspree.io/f/mzzawgav',
+  depositPercent: 30,
+  paypalMe: '',      // e.g. 'tianbakes' -> uses https://paypal.me/tianbakes/AMOUNT
+  depositLink: ''    // or a Stripe / SumUp / PayPal payment link
+};
+
+/* ===== PRODUCTS: edit names, prices, photos ===== */
+const FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel','Vegan chocolate'];
+const PRODUCTS = [
+  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'cakes.png',flav:FLAVOURS},
+  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'gallery2.png',flav:FLAVOURS},
+  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'gallery3.png',flav:FLAVOURS},
+  {id:'u1',cat:'cupcakes',name:'Box of 12 cupcakes',desc:'Buttercream topped, decorated to your theme. Minimum order 12.',price:30,img:'cupcakes.png',flav:FLAVOURS},
+  {id:'u2',cat:'cupcakes',name:'Box of 24 cupcakes',desc:'Ideal for parties and school events.',price:56,img:'gallery5.png',flav:FLAVOURS},
+  {id:'s1',cat:'slices',name:'Box of 4 cake slices',desc:'Generous slices from our full-size cakes.',price:16,img:'cakeslices.png',flav:['Mixed selection',...FLAVOURS]},
+  {id:'s2',cat:'slices',name:'Box of 8 cake slices',desc:'Share the variety with friends or the office.',price:30,img:'gallery6.png',flav:['Mixed selection',...FLAVOURS]},
+  {id:'k1',cat:'corporate',name:'Branded cupcakes (24+)',desc:'Your logo and colours on every cupcake.',price:null,img:'gallery7.png',type:'Corporate order'},
+  {id:'k2',cat:'corporate',name:'Corporate celebration cake',desc:'Launches, milestones and client gifts.',price:null,img:'gallery8.png',type:'Corporate order'},
+  {id:'k3',cat:'corporate',name:'Office treat boxes',desc:'Mixed cupcakes or slices for your team.',price:null,img:'gallery4.png',type:'Corporate order'}
+];
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const money = n => '£' + n.toFixed(2);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---- Hero slideshow ---- */
+const slides = $$('#slideshow .slide'); let cur = 0;
+setInterval(() => {
+  slides[cur].classList.replace('opacity-100','opacity-0');
+  cur = (cur + 1) % slides.length;
+  slides[cur].classList.replace('opacity-0','opacity-100');
+}, 4000);
+
+/* ---- Shop ---- */
+function renderShop(cat) {
+  $$('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+  $('#product-grid').innerHTML = PRODUCTS.filter(p => p.cat === cat).map(p => `
+    <article class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+      <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full h-52 object-cover">
+      <div class="p-5 flex flex-col flex-1">
+        <h3 class="text-xl font-semibold">${esc(p.name)}</h3>
+        <p class="text-gray-600 mt-1 mb-3 flex-1">${esc(p.desc)}</p>
+        ${p.price === null
+          ? `<button data-quote="${p.id}" class="w-full bg-pink-600 text-white py-2.5 rounded hover:bg-pink-700 font-semibold">Request a quote</button>`
+          : `<label class="text-sm font-semibold mb-3">Flavour
+               <select id="f-${p.id}" class="field mt-1">${p.flav.map(f => `<option>${esc(f)}</option>`).join('')}</select></label>
+             <div class="flex items-center justify-between">
+               <span class="text-xl font-bold text-pink-600">${money(p.price)}</span>
+               <button data-add="${p.id}" class="bg-pink-600 text-white px-5 py-2 rounded-full hover:bg-pink-700 font-semibold"><i class="fas fa-plus mr-1"></i>Add</button>
+             </div>`}
+      </div>
+    </article>`).join('') + (cat !== 'corporate' ? `
+    <article class="bg-pink-100 rounded-lg shadow-md p-6 flex flex-col justify-center text-center">
+      <h3 class="text-xl font-semibold mb-2">Something different?</h3>
+      <p class="text-gray-700 mb-4">Tell us your idea and we'll quote for a custom design.</p>
+      <a href="#enquiry" data-type="Custom cake" class="bg-white text-pink-600 border-2 border-pink-500 py-2 rounded-full font-semibold hover:bg-pink-50">Get in touch</a>
+    </article>` : '');
+}
+$('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) renderShop(t.dataset.cat); });
+
+/* ---- Basket ---- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('tb_cart')) || []; } catch(e) {}
+const save = () => { try { localStorage.setItem('tb_cart', JSON.stringify(cart)); } catch(e) {} };
+const total = () => cart.reduce((s, i) => s + i.price * i.qty, 0);
+const deposit = () => Math.ceil(total() * CONFIG.depositPercent) / 100;
+
+function renderCart() {
+  const n = cart.reduce((s, i) => s + i.qty, 0);
+  $$('.cart-count').forEach(c => c.textContent = n);
+  $('#basket-body').innerHTML = cart.length ? cart.map((i, idx) => `
+    <div class="flex items-start justify-between gap-3 py-3 border-b border-pink-100">
+      <div><p class="font-semibold">${esc(i.name)}</p><p class="text-sm text-gray-500">${esc(i.flavour)} · ${money(i.price)}</p></div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button data-dec="${idx}" class="w-8 h-8 rounded-full border border-pink-300" aria-label="Fewer">−</button>
+        <span class="w-5 text-center">${i.qty}</span>
+        <button data-inc="${idx}" class="w-8 h-8 rounded-full border border-pink-300" aria-label="More">+</button>
+      </div>
+    </div>`).join('') : `<p class="text-center text-gray-500 mt-10">Your basket is empty.<br><a href="#shop" class="close-b text-pink-600 font-semibold underline">Browse the shop</a></p>`;
+  $('#basket-foot').classList.toggle('hidden', !cart.length);
+  $('#b-total').textContent = money(total());
+  $('#b-dep').textContent = money(deposit());
+  $('#b-pct').textContent = CONFIG.depositPercent;
+  save();
+}
+function openBasket() { $('#basket').classList.remove('translate-x-full'); $('#basket-overlay').classList.remove('hidden'); }
+function closeBasket() { $('#basket').classList.add('translate-x-full'); $('#basket-overlay').classList.add('hidden'); }
+
+$('#product-grid').addEventListener('click', e => {
+  const add = e.target.closest('[data-add]'), q = e.target.closest('[data-quote]');
+  if (add) {
+    const p = PRODUCTS.find(x => x.id === add.dataset.add), flavour = $('#f-' + p.id).value;
+    const found = cart.find(i => i.id === p.id && i.flavour === flavour);
+    found ? found.qty++ : cart.push({id:p.id, name:p.name, flavour, price:p.price, qty:1});
+    renderCart(); openBasket();
+  }
+  if (q) { const p = PRODUCTS.find(x => x.id === q.dataset.quote); goEnquiry('Corporate order', 'Quote request: ' + p.name + '\n'); }
+});
+$('#basket-body').addEventListener('click', e => {
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+  if (inc) cart[inc.dataset.inc].qty++;
+  if (dec) { const i = cart[dec.dataset.dec]; if (--i.qty < 1) cart.splice(dec.dataset.dec, 1); }
+  if (e.target.closest('.close-b')) closeBasket();
+  renderCart();
+});
+$$('.open-basket').forEach(b => b.addEventListener('click', openBasket));
+$('#close-basket').addEventListener('click', closeBasket);
+$('#basket-overlay').addEventListener('click', closeBasket);
+
+$('#order-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f));
+  const lines = cart.map(i => `${i.qty} x ${i.name} (${i.flavour}) = ${money(i.price * i.qty)}`).join('\n');
+  const msg = $('#order-msg'); msg.textContent = 'Sending…'; msg.className = 'text-sm mt-2 text-gray-600';
+  try {
+    const r = await fetch(CONFIG.formspree, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({_subject:'New basket order', _replyto:d.email, ...d, order:lines, total:money(total()), suggested_deposit:money(deposit())})});
+    if (!r.ok) throw 0;
+    msg.textContent = 'Thank you! We\'ll confirm your order by email shortly. You can pay your deposit now to secure the date.';
+    msg.className = 'text-sm mt-2 text-green-700 font-semibold';
+    cart = []; f.reset(); renderCart(); $('#basket-foot').classList.remove('hidden'); $('#basket-foot form').classList.add('hidden');
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Please email tianbakes@outlook.com or call +44 7555 207967.';
+    msg.className = 'text-sm mt-2 text-red-600';
+  }
+});
+
+/* ---- Deposit ---- */
+function payDeposit(amount) {
+  if (!(amount > 0)) { alert('Please enter the deposit amount.'); return; }
+  if (CONFIG.paypalMe) window.open(`https://www.paypal.com/paypalme/${CONFIG.paypalMe}/${amount.toFixed(2)}GBP`, '_blank', 'noopener');
+  else if (CONFIG.depositLink) window.open(CONFIG.depositLink, '_blank', 'noopener');
+  else alert('Online deposits are being set up. Please contact us and we will send you a payment link.');
+}
+$('#dep-btn').addEventListener('click', () => payDeposit(parseFloat($('#dep-amount').value)));
+$('#b-pay').addEventListener('click', () => payDeposit(deposit()));
+
+/* ---- Enquiry form ---- */
+const enqType = $('#enq-type');
+function setType(t) {
+  enqType.value = t;
+  $('#enq-company').classList.toggle('hidden', t !== 'Corporate order');
+}
+enqType.addEventListener('change', () => setType(enqType.value));
+function goEnquiry(type, text) {
+  setType(type);
+  if (text) { const m = $('#enquiry textarea'); m.value = text; }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-type]');
+  if (a) goEnquiry(a.dataset.type);
+  const c = e.target.closest('a[data-cat]');
+  if (c) renderShop(c.dataset.cat);
+});
+const enqForm = $('#enquiry');
+enqForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = enqForm.querySelector('button[type=submit]'); btn.textContent = 'Sending…';
+  try {
+    const r = await fetch(enqForm.action, {method:'POST', body:new FormData(enqForm), headers:{Accept:'application/json'}});
+    if (!r.ok) throw 0;
+    enqForm.innerHTML = '<p class="text-center py-10 text-lg font-semibold text-pink-600">Thank you! We\'ll get back to you soon.</p>';
+  } catch (err) { btn.textContent = 'Send enquiry'; alert('Something went wrong. Please email tianbakes@outlook.com instead.'); }
+});
+
+/* ---- Mobile menu ---- */
+const mm = $('#mobile-menu');
+const openMenu = () => { mm.classList.remove('-translate-x-full'); mm.setAttribute('aria-hidden','false'); $('#menu-toggle').setAttribute('aria-expanded','true'); };
+const closeMenu = () => { mm.classList.add('-translate-x-full'); mm.setAttribute('aria-hidden','true'); $('#menu-toggle').setAttribute('aria-expanded','false'); };
+$('#menu-toggle').addEventListener('click', openMenu);
+$('#close-menu').addEventListener('click', closeMenu);
+$$('#mobile-menu a').forEach(a => a.addEventListener('click', closeMenu));
+
+/* ---- Gallery + lightbox ---- */
+const gallery = Array.from({length:8}, (_, i) => ({src:`gallery${i+1}.png`, alt:`Tian Bakes handmade cake ${i+1}`}));
+$('#gallery-grid').innerHTML = gallery.map((g, i) => `<img src="${g.src}" alt="${g.alt}" loading="lazy" data-i="${i}" class="w-full h-40 md:h-52 object-cover rounded shadow cursor-pointer hover:opacity-90">`).join('');
+let lbList = gallery.map(g => g.src), lbIdx = 0;
+const lb = $('#lightbox'), lbImg = $('#lb-img');
+function showLb(i) { lbIdx = (i + lbList.length) % lbList.length; lbImg.src = lbList[lbIdx]; lb.style.display = 'flex'; }
+$('#gallery-grid').addEventListener('click', e => { const i = e.target.dataset.i; if (i !== undefined) { lbList = gallery.map(g => g.src); showLb(+i); } });
+$$('.review-img').forEach(img => img.addEventListener('click', () => { lbList = [img.src]; showLb(0); }));
+$('#lb-next').addEventListener('click', e => { e.stopPropagation(); showLb(lbIdx + 1); });
+$('#lb-prev').addEventListener('click', e => { e.stopPropagation(); showLb(lbIdx - 1); });
+$('#lb-close').addEventListener('click', () => lb.style.display = 'none');
+lb.addEventListener('click', e => { if (e.target === lb) lb.style.display = 'none'; });
+let tx = 0;
+lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) showLb(lbIdx + (d < 0 ? 1 : -1)); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { lb.style.display = 'none'; closeBasket(); closeMenu(); }
+  if (lb.style.display === 'flex') { if (e.key === 'ArrowRight') showLb(lbIdx + 1); if (e.key === 'ArrowLeft') showLb(lbIdx - 1); }
+});
+
+renderShop('cakes');
+renderCart();
+</script>
+</body>
+</html>
