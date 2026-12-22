@@ -79,7 +79,7 @@
 </header>
 
 <!-- MOBILE HEADER -->
-<header class="md:hidden sticky top-0 z-40 relative h-24">
+<header class="md:hidden sticky top-0 z-40 h-24">
   <img src="header-bg1.png" alt="" class="absolute inset-0 w-full h-full object-cover object-center">
   <div class="relative z-10 flex justify-end items-center gap-3 px-4 h-full">
     <button class="open-basket relative bg-white/90 text-pink-600 rounded-full w-11 h-11 shadow" aria-label="Open basket">
@@ -154,7 +154,7 @@
       <button class="tab" data-cat="slices">Cake slices</button>
       <button class="tab" data-cat="corporate">Corporate</button>
     </div>
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start"></div>
   </div>
 </section>
 
@@ -164,9 +164,9 @@
     <h2 class="text-3xl font-bold mb-4 text-pink-600">Corporate Orders</h2>
     <p class="text-lg leading-relaxed mb-8">Client gifts, team celebrations, launches and office treats. We make branded cupcakes and cakes in your colours and logo, in bulk, with delivery across South London.</p>
     <div class="grid sm:grid-cols-3 gap-4 text-left mb-8">
-      <div class="bg-white rounded-lg shadow p-5"><i class="fas fa-cupcake text-pink-500 mb-2"></i><h3 class="font-semibold mb-1">Branded cupcakes</h3><p class="text-gray-600 text-sm">Your logo or colours on every cupcake, boxed in dozens.</p></div>
-      <div class="bg-white rounded-lg shadow p-5"><i class="fas fa-cake-candles text-pink-500 mb-2"></i><h3 class="font-semibold mb-1">Celebration cakes</h3><p class="text-gray-600 text-sm">Launches, anniversaries and leaving parties.</p></div>
-      <div class="bg-white rounded-lg shadow p-5"><i class="fas fa-file-invoice text-pink-500 mb-2"></i><h3 class="font-semibold mb-1">Easy invoicing</h3><p class="text-gray-600 text-sm">Quote first, deposit to confirm, balance on delivery.</p></div>
+      <div class="bg-white rounded-lg shadow p-5"><div class="text-3xl mb-2" aria-hidden="true">🧁</div><h3 class="font-semibold mb-1">Branded cupcakes</h3><p class="text-gray-600 text-sm">Your logo or colours on every cupcake, boxed in dozens.</p></div>
+      <div class="bg-white rounded-lg shadow p-5"><div class="text-3xl mb-2" aria-hidden="true">🎂</div><h3 class="font-semibold mb-1">Celebration cakes</h3><p class="text-gray-600 text-sm">Launches, anniversaries and leaving parties.</p></div>
+      <div class="bg-white rounded-lg shadow p-5"><div class="text-3xl mb-2" aria-hidden="true">🧾</div><h3 class="font-semibold mb-1">Easy invoicing</h3><p class="text-gray-600 text-sm">Quote first, deposit to confirm, balance on delivery.</p></div>
     </div>
     <a href="#enquiry" data-type="Corporate order" class="inline-block px-8 py-3 bg-pink-600 text-white rounded-full font-semibold hover:bg-pink-700 transition">Request a corporate quote</a>
   </div>
@@ -196,9 +196,9 @@
     <h2 class="text-3xl font-bold mb-10 text-pink-600">Customer Reviews</h2>
     <div class="space-y-6">
       <div class="bg-white p-6 rounded-lg shadow">
-        <p class="text-lg italic">"Couldn't recommend Tian bake more. I requested a cake for my wife's birthday and it looked stunning and tasted delicious. From the request to picking the cake up it was really smooth and Tian was super communicative (I used WhatsApp). Thanks so much again and we'll be coming to you for our next celebration cake 🎂"</p>
-        <div class="flex gap-3 mt-4 justify-center"><img src="Liam.png" alt="Liam's review screenshot" loading="lazy" class="review-img w-32 h-32 object-cover rounded cursor-pointer"></div>
-        <p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Liam M</p>
+        <p class="text-lg italic">"By far the best vegan cake we have tasted so far, and honestly, we have tried so many cakes from different places. This is the second cake our family has bought from Tian Bakes."</p>
+        <div class="flex gap-3 mt-4 justify-center"><img src="Paula.png" alt="Paula's review screenshot" loading="lazy" class="review-img w-32 h-32 object-cover rounded cursor-pointer"></div>
+        <p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Paula C</p>
       </div>
       <div class="bg-white p-6 rounded-lg shadow">
         <p class="text-lg italic">"Tian Bakes is an absolute dream to work with! The whole process was so smooth. I ordered rainbow &amp; unicorn cupcakes for my daughter's birthday and Sonic-themed ones for my nephew. There wasn't a single cupcake left by the end of the day. Highly recommend!"</p>
@@ -209,23 +209,11 @@
         <p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Chanelle D</p>
       </div>
       <div class="bg-white p-6 rounded-lg shadow">
-        <p class="text-lg italic">"We couldn't have been happier with our wedding cake from Tian Bakes! From start to finish, Tian was incredibly thorough, attentive and detail-oriented, making the whole experience such a pleasure.
-Her cakes are absolutely delicious, beautifully light, moist and clearly made with high-quality ingredients. Our wedding cake looked absolutely stunning and tasted just as wonderful! It also kept remarkably well in the fridge, staying fresh and delicious long after our wedding day.
-Another huge plus was being able to have the cake delivered directly to our wedding venue in Chelsea. It made such a difference to have one less thing to worry about on the day!
-You can really tell how much care and pride Tian puts into her work, both in the quality of her cakes and the service she provides.
-We honestly couldn't recommend Tian Bakes highly enough. Thank you, Tian, for creating such a beautiful and delicious part of our special day! ❤️"</p>
-        <img src="Barbara.png" alt="Barbara's review screenshot 1" loading="lazy" class="review-img w-32 h-32 object-cover rounded cursor-pointer">
-        <p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Barbara S</p>
+        <p class="text-lg italic">"The cake for our son's birthday was absolutely perfect – beautifully decorated, delicious, and a big hit with all the kids and adults alike!"</p>
+        <p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Nadia D</p>
       </div>
-      <div class="bg-white p-6 rounded-lg shadow">
-        <p class="text-lg italic">"I ordered a cake from Tian for my 40th birthday and was absolutely delighted with it! She provided some lovely options based on some ideas I had sent, and there were delicious flavours to choose from. Ordering was very easy, and the pricing was fair and was definitely value for money. I was grateful for home delivery on the day of my party, and packaging was excellent. All my guests loved the cake- it was beautiful and tasted amazing. Highly recommend choosing Tian Bakes for a cake!</p>
-       <div class="flex gap-3 mt-4 justify-center">
-        <img src="Laura.png" alt="Barbara's review screenshot 1" loading="lazy" class="review-img w-32 h-32 object-cover rounded cursor-pointer">
-        <p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Laura S</p>
-      <div class="bg-white p-6 rounded-lg shadow">
-        <p class="text-lg italic">"The cakes were exactly what I asked for they looked amazing and were delicious on both orders everyone was complimenting both times, the price was very reasonable. Super impressed!– ⭐⭐⭐⭐⭐ Ellie W</p>
-Tian is really lovely and delivered the cakes on time I can’t wait to order again!"
-        <div class="flex gap-3 justify-center"><img src="Ellie.png" alt="Ellie's review" class="review-img w-32 h-32 object-cover rounded cursor-pointer"><img src="Ellie1.png" alt="Ellie's review" class="review-img w-32 h-32 object-cover rounded cursor-pointer"></div><p class="mt-3 font-semibold"></div> -->
+      <!-- Ellie: add her real quote, then remove this comment
+      <div class="bg-white p-6 rounded-lg shadow"><p class="text-lg italic">"HER QUOTE"</p><div class="flex gap-3 mt-4 justify-center"><img src="Ellie.png" alt="Ellie's review" class="review-img w-32 h-32 object-cover rounded cursor-pointer"><img src="Ellie1.png" alt="Ellie's review" class="review-img w-32 h-32 object-cover rounded cursor-pointer"></div><p class="mt-3 font-semibold">– ⭐⭐⭐⭐⭐ Ellie W</p></div> -->
     </div>
     <a href="https://www.google.com/search?q=Tian+Bakes+Reviews" target="_blank" rel="noopener" class="inline-block mt-8 text-pink-600 font-bold hover:underline">More reviews on Google</a>
   </div>
@@ -233,15 +221,23 @@ Tian is really lovely and delivered the cakes on time I can’t wait to order ag
 
 <!-- DEPOSIT -->
 <section id="deposit" class="py-16 px-6 bg-white">
-  <div class="max-w-xl mx-auto text-center">
-    <h2 class="text-3xl font-bold mb-4 text-pink-600">Pay a Deposit</h2>
-    <p class="text-gray-700 mb-6">A deposit secures your date. Once we've agreed your order or quote, enter the deposit amount we confirmed and pay securely online. The balance is due on delivery.</p>
-    <div class="bg-pink-50 rounded-lg shadow p-6">
-      <label for="dep-amount" class="block text-left font-semibold mb-1">Deposit amount (£)</label>
-      <input id="dep-amount" type="number" min="1" step="0.01" placeholder="e.g. 25.00" class="field mb-4">
-      <button id="dep-btn" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 transition font-semibold"><i class="fas fa-lock mr-1"></i> Pay deposit</button>
-      <p id="dep-note" class="text-sm text-gray-500 mt-3">Please include your name and event date in the payment note.</p>
-    </div>
+  <div class="max-w-xl mx-auto">
+    <h2 class="text-3xl font-bold mb-4 text-pink-600 text-center">Pay a Deposit</h2>
+    <p class="text-gray-700 mb-6 text-center">A deposit secures your date. Once we've agreed your order or quote, tell us what it's for, enter the amount we confirmed and pay securely online. The balance is due on delivery.</p>
+    <form id="dep-form" action="https://formspree.io/f/mzzawgav" method="POST" class="bg-pink-50 rounded-lg shadow p-6 space-y-3">
+      <input type="hidden" name="_subject" value="Deposit payment started">
+      <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
+      <input type="text" name="name" placeholder="Your name" required class="field">
+      <input type="email" name="_replyto" placeholder="Your email" required class="field">
+      <input type="tel" name="phone" placeholder="Phone" class="field">
+      <label class="block text-sm font-semibold">Event / delivery date<input type="date" name="event_date" required class="field mt-1"></label>
+      <label class="block text-sm font-semibold">What is the deposit for?
+        <textarea name="deposit_for" rows="3" required placeholder="e.g. 8&quot; red velvet birthday cake for 14 June, or quote ref / company name" class="field mt-1 font-normal"></textarea></label>
+      <label class="block text-sm font-semibold">Deposit amount (£)
+        <input id="dep-amount" type="number" name="amount" min="1" step="0.01" required placeholder="e.g. 25.00" class="field mt-1"></label>
+      <button type="submit" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 transition font-semibold"><i class="fas fa-lock mr-1"></i> Continue to payment</button>
+      <p id="dep-msg" class="text-sm text-gray-600">We receive these details first, then you're taken to the secure payment page.</p>
+    </form>
   </div>
 </section>
 
@@ -255,14 +251,20 @@ Tian is really lovely and delivered the cakes on time I can’t wait to order ag
         <input type="hidden" name="_subject" value="New enquiry from tianbakes.co.uk">
         <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
         <label class="block text-sm font-semibold">Enquiry type
-          <select name="enquiry_type" id="enq-type" class="field mt-1"><option>Custom cake</option><option>Corporate order</option><option>Cupcakes</option><option>General question</option></select></label>
+          <select name="enquiry_type" id="enq-type" class="field mt-1"></select></label>
         <input type="text" name="company" id="enq-company" placeholder="Company name" class="field hidden">
         <input type="text" name="name" placeholder="Your name" required class="field">
         <input type="email" name="_replyto" placeholder="Your email" required class="field">
         <input type="tel" name="phone" placeholder="Phone (optional)" class="field">
-        <div class="grid grid-cols-2 gap-3">
-          <label class="block text-sm font-semibold">Date needed<input type="date" name="date_needed" class="field mt-1"></label>
-          <label class="block text-sm font-semibold">Servings / quantity<input type="text" name="quantity" placeholder="e.g. 24" class="field mt-1"></label>
+        <div id="enq-details" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block text-sm font-semibold">Product<select name="product" id="enq-product" class="field mt-1 font-normal"></select></label>
+            <label class="block text-sm font-semibold">Size<select name="size" id="enq-size" class="field mt-1 font-normal"></select></label>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block text-sm font-semibold">Quantity<input type="number" name="quantity" min="1" value="1" class="field mt-1 font-normal"></label>
+            <label class="block text-sm font-semibold">Date needed<input type="date" name="date_needed" class="field mt-1 font-normal"></label>
+          </div>
         </div>
         <textarea name="message" rows="4" placeholder="Flavours, theme, colours, logo, dietary needs, delivery postcode…" required class="field"></textarea>
         <button type="submit" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 transition font-semibold">Send enquiry</button>
@@ -302,9 +304,11 @@ Tian is really lovely and delivered the cakes on time I can’t wait to order ag
     <button id="close-basket" aria-label="Close basket" class="p-2"><i class="fas fa-times text-xl"></i></button>
   </div>
   <div id="basket-body" class="flex-1 overflow-y-auto p-4"></div>
-  <div id="basket-foot" class="border-t border-pink-100 p-4 bg-pink-50 hidden">
-    <div class="flex justify-between font-bold text-lg mb-1"><span>Total</span><span id="b-total">£0.00</span></div>
-    <div class="flex justify-between text-sm text-gray-600 mb-3"><span>Suggested deposit (<span id="b-pct"></span>%)</span><span id="b-dep">£0.00</span></div>
+  <div id="basket-foot" class="border-t border-pink-100 p-4 bg-pink-50 hidden max-h-[60vh] overflow-y-auto">
+    <div id="basket-totals">
+      <div class="flex justify-between font-bold text-lg mb-1"><span>Total</span><span id="b-total">£0.00</span></div>
+      <div class="flex justify-between text-sm text-gray-600 mb-3"><span>Suggested deposit (<span id="b-pct"></span>%)</span><span id="b-dep">£0.00</span></div>
+    </div>
     <form id="order-form" class="space-y-2">
       <input name="name" placeholder="Your name" required class="field">
       <input name="email" type="email" placeholder="Your email" required class="field">
@@ -316,7 +320,7 @@ Tian is really lovely and delivered the cakes on time I can’t wait to order ag
       <input name="postcode" placeholder="Delivery postcode" class="field">
       <textarea name="notes" rows="2" placeholder="Message, e.g. name on cake, allergies" class="field"></textarea>
       <button type="submit" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 font-semibold">Send order request</button>
-      <button type="button" id="b-pay" class="w-full border-2 border-pink-500 text-pink-600 px-6 py-2.5 rounded hover:bg-pink-100 font-semibold">Pay deposit now</button>
+      <button type="button" id="b-pay" class="w-full border-2 border-pink-500 text-pink-600 px-6 py-2.5 rounded hover:bg-pink-100 font-semibold">Send order &amp; pay deposit</button>
       <p class="text-xs text-gray-500">We confirm availability and delivery cost by email. Your deposit secures the date.</p>
     </form>
     <p id="order-msg" class="text-sm mt-2"></p>
@@ -336,28 +340,42 @@ Tian is really lovely and delivered the cakes on time I can’t wait to order ag
 const CONFIG = {
   formspree: 'https://formspree.io/f/mzzawgav',
   depositPercent: 30,
-  paypalMe: '',      // e.g. 'tianbakes' -> uses https://paypal.me/tianbakes/AMOUNT
+  paypalMe: '',      // e.g. 'tianbakes' -> opens https://paypal.me/tianbakes/AMOUNT
   depositLink: ''    // or a Stripe / SumUp / PayPal payment link
 };
 
 /* ===== PRODUCTS: edit names, prices, photos ===== */
 const FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel','Vegan chocolate'];
 const PRODUCTS = [
-  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'6inch.jpg',flav:FLAVOURS},
-  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'diwali.png',flav:FLAVOURS},
-  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'twotiercake.png',flav:FLAVOURS},
-  {id:'u1',cat:'cupcakes',name:'Box of 12 cupcakes',desc:'Buttercream topped, decorated to your theme. Minimum order 12.',price:35,img:'gallery2.png',flav:FLAVOURS},
-  {id:'u2',cat:'cupcakes',name:'Box of 24 cupcakes',desc:'Ideal for parties and school events.',price:60,img:'gallery6.png',flav:FLAVOURS},
-  {id:'s1',cat:'slices',name:'Box of 6 cake slices',desc:'Generous slices from our full-size cakes.',price:30,img:'cakeslice6.jpg',flav:['Mixed selection',...FLAVOURS]},
-  {id:'s2',cat:'slices',name:'Box of 12 cake slices',desc:'Share the variety with friends or the office.',price:55,img:'cakeslice12.jpg',flav:['Mixed selection',...FLAVOURS]},
-  {id:'k1',cat:'corporate',name:'Branded cupcakes (24+)',desc:'Your logo and colours on every cupcake.',price:null,img:'corporate.jpg',type:'Corporate order'},
-  {id:'k2',cat:'corporate',name:'Corporate celebration cake',desc:'Launches, milestones and client gifts.',price:null,img:'gallery8.png',type:'Corporate order'},
-  {id:'k3',cat:'corporate',name:'Office treat boxes',desc:'Mixed cupcakes or slices for your team.',price:null,img:'gallery4.png',type:'Corporate order'}
+  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'cakes.png',flav:FLAVOURS},
+  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'gallery2.png',flav:FLAVOURS},
+  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'gallery3.png',flav:FLAVOURS},
+  {id:'u1',cat:'cupcakes',name:'Box of 12 cupcakes',desc:'Buttercream topped, decorated to your theme. Minimum order 12.',price:30,img:'cupcakes.png',flav:FLAVOURS},
+  {id:'u2',cat:'cupcakes',name:'Box of 24 cupcakes',desc:'Ideal for parties and school events.',price:56,img:'gallery5.png',flav:FLAVOURS},
+  {id:'s1',cat:'slices',name:'Box of 4 cake slices',desc:'Generous slices from our full-size cakes.',price:16,img:'cakeslices.png',flav:['Mixed selection',...FLAVOURS]},
+  {id:'s2',cat:'slices',name:'Box of 8 cake slices',desc:'Share the variety with friends or the office.',price:30,img:'gallery6.png',flav:['Mixed selection',...FLAVOURS]},
+  {id:'k1',cat:'corporate',name:'Branded cupcakes (24+)',desc:'Your logo and colours on every cupcake.',price:null,img:'gallery7.png',enq:'Branded cupcakes'},
+  {id:'k2',cat:'corporate',name:'Corporate celebration cake',desc:'Launches, milestones and client gifts.',price:null,img:'gallery8.png',enq:'Corporate celebration cake'},
+  {id:'k3',cat:'corporate',name:'Office treat boxes',desc:'Mixed cupcakes or slices for your team.',price:null,img:'gallery4.png',enq:'Office treat boxes'}
 ];
+
+/* ===== ENQUIRY FORM OPTIONS: edit products and sizes ===== */
+const ENQ = {
+  'Custom cake':     {products:['Birthday cake','Celebration cake','Wedding cake','Tiered cake','Cake with figures / toppers','Something else'],
+                      sizes:['6" (serves 8–10)','8" (serves 14–16)','10" (serves 20–24)','Two-tier','Three-tier','Not sure yet']},
+  'Cupcakes':        {products:['Classic cupcakes','Themed / decorated cupcakes','Mini cupcakes','Vegan cupcakes'],
+                      sizes:['Box of 12 (minimum)','Box of 24','Box of 36','Box of 48+','Not sure yet']},
+  'Cake slices':     {products:['Mixed slice box','Chocolate fudge','Lemon drizzle','Victoria sponge','Red velvet'],
+                      sizes:['Box of 4','Box of 8','Box of 12','Not sure yet']},
+  'Corporate order': {products:['Branded cupcakes','Corporate celebration cake','Office treat boxes','Cake slices for the team','Something else'],
+                      sizes:['24 cupcakes','50 cupcakes','100+ cupcakes','Cake serving 20','Cake serving 40+','Not sure yet']},
+  'General question': null
+};
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const money = n => '£' + n.toFixed(2);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
 
 /* ---- Hero slideshow ---- */
 const slides = $$('#slideshow .slide'); let cur = 0;
@@ -367,19 +385,19 @@ setInterval(() => {
   slides[cur].classList.replace('opacity-0','opacity-100');
 }, 4000);
 
-/* ---- Shop ---- */
+/* ---- Shop (images keep their natural ratio, nothing is cropped) ---- */
 function renderShop(cat) {
   $$('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
   $('#product-grid').innerHTML = PRODUCTS.filter(p => p.cat === cat).map(p => `
     <article class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-      <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full h-52 object-cover">
+      <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full h-auto block">
       <div class="p-5 flex flex-col flex-1">
         <h3 class="text-xl font-semibold">${esc(p.name)}</h3>
         <p class="text-gray-600 mt-1 mb-3 flex-1">${esc(p.desc)}</p>
         ${p.price === null
           ? `<button data-quote="${p.id}" class="w-full bg-pink-600 text-white py-2.5 rounded hover:bg-pink-700 font-semibold">Request a quote</button>`
           : `<label class="text-sm font-semibold mb-3">Flavour
-               <select id="f-${p.id}" class="field mt-1">${p.flav.map(f => `<option>${esc(f)}</option>`).join('')}</select></label>
+               <select id="f-${p.id}" class="field mt-1 font-normal">${opts(p.flav)}</select></label>
              <div class="flex items-center justify-between">
                <span class="text-xl font-bold text-pink-600">${money(p.price)}</span>
                <button data-add="${p.id}" class="bg-pink-600 text-white px-5 py-2 rounded-full hover:bg-pink-700 font-semibold"><i class="fas fa-plus mr-1"></i>Add</button>
@@ -394,8 +412,16 @@ function renderShop(cat) {
 }
 $('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) renderShop(t.dataset.cat); });
 
+/* ---- Payment helper ---- */
+function payUrl(amount) {
+  if (!(amount > 0)) return null;
+  if (CONFIG.paypalMe) return `https://www.paypal.com/paypalme/${CONFIG.paypalMe}/${amount.toFixed(2)}GBP`;
+  if (CONFIG.depositLink) return CONFIG.depositLink;
+  return null;
+}
+
 /* ---- Basket ---- */
-let cart = [];
+let cart = [], orderDone = false, payAfter = false;
 try { cart = JSON.parse(localStorage.getItem('tb_cart')) || []; } catch(e) {}
 const save = () => { try { localStorage.setItem('tb_cart', JSON.stringify(cart)); } catch(e) {} };
 const total = () => cart.reduce((s, i) => s + i.price * i.qty, 0);
@@ -412,8 +438,10 @@ function renderCart() {
         <span class="w-5 text-center">${i.qty}</span>
         <button data-inc="${idx}" class="w-8 h-8 rounded-full border border-pink-300" aria-label="More">+</button>
       </div>
-    </div>`).join('') : `<p class="text-center text-gray-500 mt-10">Your basket is empty.<br><a href="#shop" class="close-b text-pink-600 font-semibold underline">Browse the shop</a></p>`;
-  $('#basket-foot').classList.toggle('hidden', !cart.length);
+    </div>`).join('') : (orderDone ? '' : `<p class="text-center text-gray-500 mt-10">Your basket is empty.<br><a href="#shop" class="close-b text-pink-600 font-semibold underline">Browse the shop</a></p>`);
+  $('#basket-foot').classList.toggle('hidden', !cart.length && !orderDone);
+  $('#order-form').classList.toggle('hidden', orderDone);
+  $('#basket-totals').classList.toggle('hidden', orderDone);
   $('#b-total').textContent = money(total());
   $('#b-dep').textContent = money(deposit());
   $('#b-pct').textContent = CONFIG.depositPercent;
@@ -428,9 +456,10 @@ $('#product-grid').addEventListener('click', e => {
     const p = PRODUCTS.find(x => x.id === add.dataset.add), flavour = $('#f-' + p.id).value;
     const found = cart.find(i => i.id === p.id && i.flavour === flavour);
     found ? found.qty++ : cart.push({id:p.id, name:p.name, flavour, price:p.price, qty:1});
+    orderDone = false; $('#order-msg').textContent = '';
     renderCart(); openBasket();
   }
-  if (q) { const p = PRODUCTS.find(x => x.id === q.dataset.quote); goEnquiry('Corporate order', 'Quote request: ' + p.name + '\n'); }
+  if (q) { const p = PRODUCTS.find(x => x.id === q.dataset.quote); goEnquiry('Corporate order', p.enq); document.getElementById('enquiry').scrollIntoView(); }
 });
 $('#basket-body').addEventListener('click', e => {
   const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
@@ -443,45 +472,64 @@ $$('.open-basket').forEach(b => b.addEventListener('click', openBasket));
 $('#close-basket').addEventListener('click', closeBasket);
 $('#basket-overlay').addEventListener('click', closeBasket);
 
+$('#b-pay').addEventListener('click', () => { payAfter = true; $('#order-form').requestSubmit(); });
 $('#order-form').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f));
+  const amount = deposit(), url = payUrl(amount), wantsPay = payAfter; payAfter = false;
+  const win = wantsPay && url ? window.open('', '_blank') : null;
   const lines = cart.map(i => `${i.qty} x ${i.name} (${i.flavour}) = ${money(i.price * i.qty)}`).join('\n');
   const msg = $('#order-msg'); msg.textContent = 'Sending…'; msg.className = 'text-sm mt-2 text-gray-600';
   try {
     const r = await fetch(CONFIG.formspree, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
-      body: JSON.stringify({_subject:'New basket order', _replyto:d.email, ...d, order:lines, total:money(total()), suggested_deposit:money(deposit())})});
+      body: JSON.stringify({_subject:'New basket order', _replyto:d.email, ...d, order:lines, total:money(total()), suggested_deposit:money(amount), deposit_requested: wantsPay ? 'Yes' : 'No'})});
     if (!r.ok) throw 0;
-    msg.textContent = 'Thank you! We\'ll confirm your order by email shortly. You can pay your deposit now to secure the date.';
+    if (win) win.location = url;
+    msg.innerHTML = 'Thank you! We\'ll confirm your order by email shortly.' + (wantsPay && !url ? ' We\'ll send you a deposit payment link.' : '') + (!wantsPay ? ' You can pay your deposit any time from the <a href="#deposit" class="underline close-b">Pay a Deposit</a> section.' : '');
     msg.className = 'text-sm mt-2 text-green-700 font-semibold';
-    cart = []; f.reset(); renderCart(); $('#basket-foot').classList.remove('hidden'); $('#basket-foot form').classList.add('hidden');
+    cart = []; orderDone = true; f.reset(); renderCart();
   } catch (err) {
+    if (win) win.close();
     msg.textContent = 'Something went wrong. Please email tianbakes@outlook.com or call +44 7555 207967.';
     msg.className = 'text-sm mt-2 text-red-600';
   }
 });
+$('#basket-foot').addEventListener('click', e => { if (e.target.closest('.close-b')) closeBasket(); });
 
-/* ---- Deposit ---- */
-function payDeposit(amount) {
-  if (!(amount > 0)) { alert('Please enter the deposit amount.'); return; }
-  if (CONFIG.paypalMe) window.open(`https://www.paypal.com/paypalme/${CONFIG.paypalMe}/${amount.toFixed(2)}GBP`, '_blank', 'noopener');
-  else if (CONFIG.depositLink) window.open(CONFIG.depositLink, '_blank', 'noopener');
-  else alert('Online deposits are being set up. Please contact us and we will send you a payment link.');
-}
-$('#dep-btn').addEventListener('click', () => payDeposit(parseFloat($('#dep-amount').value)));
-$('#b-pay').addEventListener('click', () => payDeposit(deposit()));
+/* ---- Deposit form ---- */
+$('#dep-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, amount = parseFloat($('#dep-amount').value), url = payUrl(amount);
+  const win = url ? window.open('', '_blank') : null;
+  const msg = $('#dep-msg'); msg.textContent = 'Sending…';
+  try {
+    const r = await fetch(f.action, {method:'POST', body:new FormData(f), headers:{Accept:'application/json'}});
+    if (!r.ok) throw 0;
+    if (win) { win.location = url; msg.textContent = 'Thank you! If the payment page didn\'t open, please allow pop-ups and try again.'; }
+    else msg.textContent = 'Thank you! Online payment is being set up, so we\'ll email you a secure payment link shortly.';
+    msg.className = 'text-sm text-green-700 font-semibold'; f.reset();
+  } catch (err) {
+    if (win) win.close();
+    msg.textContent = 'Something went wrong. Please email tianbakes@outlook.com or call +44 7555 207967.';
+    msg.className = 'text-sm text-red-600';
+  }
+});
 
 /* ---- Enquiry form ---- */
-const enqType = $('#enq-type');
-function setType(t) {
+const enqType = $('#enq-type'), enqProduct = $('#enq-product'), enqSize = $('#enq-size');
+enqType.innerHTML = opts(Object.keys(ENQ));
+function setType(t, product) {
   enqType.value = t;
+  const o = ENQ[t];
+  $('#enq-details').classList.toggle('hidden', !o);
   $('#enq-company').classList.toggle('hidden', t !== 'Corporate order');
+  if (o) {
+    enqProduct.innerHTML = opts(o.products); enqSize.innerHTML = opts(o.sizes);
+    if (product && o.products.includes(product)) enqProduct.value = product;
+  }
 }
 enqType.addEventListener('change', () => setType(enqType.value));
-function goEnquiry(type, text) {
-  setType(type);
-  if (text) { const m = $('#enquiry textarea'); m.value = text; }
-}
+function goEnquiry(type, product) { setType(type, product); }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-type]');
   if (a) goEnquiry(a.dataset.type);
@@ -527,6 +575,7 @@ document.addEventListener('keydown', e => {
   if (lb.style.display === 'flex') { if (e.key === 'ArrowRight') showLb(lbIdx + 1); if (e.key === 'ArrowLeft') showLb(lbIdx - 1); }
 });
 
+setType('Custom cake');
 renderShop('cakes');
 renderCart();
 </script>
