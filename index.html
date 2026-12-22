@@ -390,7 +390,7 @@ function renderShop(cat) {
   $$('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
   $('#product-grid').innerHTML = PRODUCTS.filter(p => p.cat === cat).map(p => `
     <article class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-      <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full h-auto block">
+      <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">
       <div class="p-5 flex flex-col flex-1">
         <h3 class="text-xl font-semibold">${esc(p.name)}</h3>
         <p class="text-gray-600 mt-1 mb-3 flex-1">${esc(p.desc)}</p>
@@ -556,7 +556,14 @@ $('#close-menu').addEventListener('click', closeMenu);
 $$('#mobile-menu a').forEach(a => a.addEventListener('click', closeMenu));
 
 /* ---- Gallery + lightbox ---- */
-const gallery = Array.from({length:8}, (_, i) => ({src:`gallery${i+1}.png`, alt:`Tian Bakes handmade cake ${i+1}`}));
+/* ===== GALLERY: add a new photo by adding its filename to this list ===== */
+const GALLERY_FILES = [
+  'gallery1.png','gallery2.png','gallery3.png','gallery4.png',
+  'gallery5.png','gallery6.png','gallery7.png','gallery8.png',
+  'gallery9.png'
+  // 'gallery10.png',
+];
+const gallery = GALLERY_FILES.map((src, i) => ({src, alt:`Tian Bakes handmade cake ${i+1}`}));
 $('#gallery-grid').innerHTML = gallery.map((g, i) => `<img src="${g.src}" alt="${g.alt}" loading="lazy" data-i="${i}" class="w-full h-40 md:h-52 object-cover rounded shadow cursor-pointer hover:opacity-90">`).join('');
 let lbList = gallery.map(g => g.src), lbIdx = 0;
 const lb = $('#lightbox'), lbImg = $('#lb-img');
