@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact and Custom Orders | Tian Bakes</title>
+<meta name="description" content="Request a custom cake, corporate order or ask a question. Tian Bakes, CR4 Mitcham, delivering across South London.">
+<link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="favicon.png" sizes="180x180">
+<meta property="og:title" content="Contact and Custom Orders | Tian Bakes">
+<meta property="og:description" content="Request a custom cake, corporate order or ask a question. Tian Bakes, CR4 Mitcham, delivering across South London.">
+<meta property="og:image" content="https://www.tianbakes.co.uk/background.png">
+<meta property="og:type" content="website">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-pink-50 font-sans text-gray-800">
+<main>
+<section class="bg-pink-100 py-10 px-6 text-center">
+  <h1 class="text-4xl font-bold text-pink-600">Get in Touch</h1>
+  <p class="text-gray-700 mt-2">Custom cake, corporate order or a question? Tell us what you need.</p>
+</section>
+<section class="py-14 px-6 bg-pink-50">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+    <form id="enquiry" action="https://formspree.io/f/mzzawgav" method="POST" class="space-y-3 bg-white p-6 rounded-lg shadow">
+      <input type="hidden" name="_subject" value="New enquiry from tianbakes.co.uk">
+      <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
+      <label class="block text-sm font-semibold">Enquiry type<select name="enquiry_type" id="enq-type" class="field mt-1 font-normal"></select></label>
+      <input type="text" name="company" id="enq-company" placeholder="Company name" class="field hidden">
+      <input type="text" name="name" placeholder="Your name" required class="field">
+      <input type="email" name="_replyto" placeholder="Your email" required class="field">
+      <input type="tel" name="phone" placeholder="Phone (optional)" class="field">
+      <div id="enq-details" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-sm font-semibold">Product<select name="product" id="enq-product" class="field mt-1 font-normal"></select></label>
+          <label class="block text-sm font-semibold">Size<select name="size" id="enq-size" class="field mt-1 font-normal"></select></label>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-sm font-semibold">Quantity<input type="number" name="quantity" min="1" value="1" class="field mt-1 font-normal"></label>
+          <label class="block text-sm font-semibold">Date needed<input type="date" name="date_needed" class="field mt-1 font-normal"></label>
+        </div>
+      </div>
+      <textarea name="message" rows="4" placeholder="Flavours, theme, colours, logo, dietary needs, delivery postcode…" required class="field"></textarea>
+      <button type="submit" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 transition font-semibold">Send enquiry</button>
+    </form>
+    <div class="flex flex-col space-y-5">
+      <p class="text-gray-800 font-semibold">Address: CR4 Mitcham, London, UK</p>
+      <iframe title="Map" src="https://www.google.com/maps?q=CR4+Mitcham+London&output=embed" width="100%" height="230" style="border:0" allowfullscreen loading="lazy" class="rounded-lg shadow"></iframe>
+      <div class="flex flex-col space-y-2 text-gray-800 text-lg">
+        <a href="mailto:tianbakes@outlook.com" class="flex items-center gap-2"><i class="fas fa-envelope text-pink-600"></i> tianbakes@outlook.com</a>
+        <a href="tel:+447555207967" class="flex items-center gap-2"><i class="fas fa-phone text-green-600"></i> +44 7555 207967</a>
+        <a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="flex items-center gap-2"><i class="fab fa-instagram text-pink-500"></i> Instagram</a>
+        <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" class="flex items-center gap-2"><i class="fab fa-facebook text-blue-600"></i> Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

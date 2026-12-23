@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cakes and Pricing | Tian Bakes</title>
+<meta name="description" content="Shop Tian Bakes celebration cakes, cupcakes and cake slices. Order online, pay a deposit and get delivery across South London.">
+<link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="favicon.png" sizes="180x180">
+<meta property="og:title" content="Cakes and Pricing | Tian Bakes">
+<meta property="og:description" content="Shop Tian Bakes celebration cakes, cupcakes and cake slices. Order online, pay a deposit and get delivery across South London.">
+<meta property="og:image" content="https://www.tianbakes.co.uk/background.png">
+<meta property="og:type" content="website">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-pink-50 font-sans text-gray-800">
+<main>
+<section class="bg-pink-100 py-10 px-6 text-center">
+  <h1 class="text-4xl font-bold text-pink-600">Shop</h1>
+  <p class="text-gray-700 mt-2">Add your favourites to the basket, or <a href="contact.html?type=Custom+cake" class="text-pink-600 underline font-semibold">ask for something custom</a>.</p>
+</section>
+<section class="py-12 px-4 md:px-6 bg-gray-50">
+  <div class="max-w-6xl mx-auto">
+    <div id="tabs" class="flex flex-wrap justify-center gap-2 mb-10">
+      <button class="tab active" data-cat="cakes">Cakes</button>
+      <button class="tab" data-cat="cupcakes">Cupcakes</button>
+      <button class="tab" data-cat="slices">Cake slices</button>
+      <button class="tab" data-cat="corporate">Corporate</button>
+    </div>
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start"></div>
+    <div class="mt-12 bg-white rounded-lg shadow p-6 max-w-3xl mx-auto text-center">
+      <h2 class="text-xl font-bold text-pink-600 mb-2">How ordering works</h2>
+      <p class="text-gray-700">Send your order request and we'll confirm availability and delivery cost by email. A deposit secures your date and the balance is due on delivery. <a href="deposit.html" class="text-pink-600 underline font-semibold">Pay a deposit</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

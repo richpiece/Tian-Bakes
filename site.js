@@ -1,0 +1,362 @@
+/* ===== SETTINGS: edit these ===== */
+const CONFIG = {
+  formspree: 'https://formspree.io/f/mzzawgav',
+  depositPercent: 30,
+  paypalMe: '',      // e.g. 'tianbakes' -> opens https://paypal.me/tianbakes/AMOUNT
+  depositLink: ''    // or a Stripe / SumUp / PayPal payment link
+};
+
+/* ===== PRODUCTS: edit names, prices, photos ===== */
+const FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel','Vegan chocolate'];
+const PRODUCTS = [
+  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'6inch.jpg',flav:FLAVOURS},
+  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'diwali.png',flav:FLAVOURS},
+  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'twotiercake.png',flav:FLAVOURS},
+  {id:'u1',cat:'cupcakes',name:'Box of 12 cupcakes',desc:'Buttercream topped, decorated to your theme. Minimum order 12.',price:30,img:'gallery2.png',flav:FLAVOURS},
+  {id:'u2',cat:'cupcakes',name:'Box of 24 cupcakes',desc:'Ideal for parties and school events.',price:56,img:'gallery6.png',flav:FLAVOURS},
+  {id:'s1',cat:'slices',name:'Box of 6 cake slices',desc:'Generous slices from our full-size cakes.',price:35,img:'cakeslice6.jpg',flav:['Mixed selection',...FLAVOURS]},
+  {id:'s2',cat:'slices',name:'Box of 12 cake slices',desc:'Share the variety with friends or the office.',price:60,img:'cakeslice12.jpg',flav:['Mixed selection',...FLAVOURS]},
+  {id:'k1',cat:'corporate',name:'Branded cupcakes (24+)',desc:'Your logo and colours on every cupcake.',price:null,img:'corporate.jpeg',enq:'Branded cupcakes'},
+  {id:'k2',cat:'corporate',name:'Corporate celebration cake',desc:'Launches, milestones and client gifts.',price:null,img:'gallery8.png',enq:'Corporate celebration cake'},
+  {id:'k3',cat:'corporate',name:'Office treat boxes',desc:'Mixed cupcakes or slices for your team.',price:null,img:'gallery4.png',enq:'Office treat boxes'}
+];
+
+/* ===== ENQUIRY FORM OPTIONS ===== */
+const ENQ = {
+  'Custom cake':     {products:['Birthday cake','Celebration cake','Wedding cake','Tiered cake','Cake with figures / toppers','Something else'],
+                      sizes:['6" (serves 8–10)','8" (serves 14–16)','10" (serves 20–24)','Two-tier','Three-tier','Not sure yet']},
+  'Cupcakes':        {products:['Classic cupcakes','Themed / decorated cupcakes','Mini cupcakes','Vegan cupcakes'],
+                      sizes:['Box of 12 (minimum)','Box of 24','Box of 36','Box of 48+','Not sure yet']},
+  'Cake slices':     {products:['Mixed slice box','Chocolate fudge','Lemon drizzle','Victoria sponge','Red velvet'],
+                      sizes:['Box of 6','Box of 12','Not sure yet']},
+  'Corporate order': {products:['Branded cupcakes','Corporate celebration cake','Office treat boxes','Cake slices for the team','Something else'],
+                      sizes:['24 cupcakes','50 cupcakes','100+ cupcakes','Cake serving 20','Cake serving 40+','Not sure yet']},
+  'General question': null
+};
+
+/* ===== GALLERY: add a new photo by adding its filename here ===== */
+const GALLERY_FILES = [
+  'gallery1.png','gallery2.png','gallery3.png','gallery4.png',
+  'gallery5.png','gallery6.png','gallery7.png','gallery8.png',
+  'gallery9.jpg','twotiercake.png','mia.jpg','gallery10.png'
+  // add more filenames here, e.g. 'gallery11.png',
+];
+
+/* ===== helpers ===== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const money = n => '£' + n.toFixed(2);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
+const here = location.pathname.split('/').pop() || 'index.html';
+
+/* ===== shared layout (header, menu, footer, basket, lightbox) ===== */
+const NAV = [['Home','index.html'],['Shop','shop.html'],['Gallery','gallery.html'],['Corporate','corporate.html'],['About','about.html'],['Contact','contact.html']];
+const CATS = [['Cakes','cakes'],['Cupcakes','cupcakes'],['Cake slices','slices'],['Corporate','corporate']];
+const navLink = ([l,h]) => {
+  const on = here === h, cls = on ? 'text-pink-600 border-b-2 border-pink-500' : 'hover:text-pink-500';
+  if (h !== 'shop.html') return `<a href="${h}" class="${cls} pb-0.5">${l}</a>`;
+  return `<div class="relative group"><a href="shop.html" class="${cls} pb-0.5" aria-haspopup="true">Shop <i class="fas fa-chevron-down text-xs"></i></a>
+    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block">
+      <div class="bg-white rounded-lg shadow-xl border border-pink-100 py-2 w-56">
+        ${CATS.map(([n,c]) => `<a href="shop.html#${c}" class="block px-5 py-2 hover:bg-pink-50 hover:text-pink-600">${n}</a>`).join('')}
+        <a href="contact.html?type=Custom+cake" class="block px-5 py-2 border-t border-pink-100 hover:bg-pink-50 hover:text-pink-600">Custom order</a>
+      </div></div></div>`;
+};
+const LAYOUT_TOP = `
+<div class="hidden md:block relative w-full">
+  <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-60 object-cover object-center">
+  <div class="absolute inset-0 flex items-center px-12">
+    <div class="ml-auto text-black font-medium text-right">
+      <a href="mailto:tianbakes@outlook.com" class="flex items-center gap-2 hover:underline justify-end"><i class="fas fa-envelope"></i><span>tianbakes@outlook.com</span></a>
+      <a href="tel:+447555207967" class="flex items-center gap-2 mt-1 hover:underline justify-end"><i class="fas fa-phone"></i><span>+44 7555 207967</span></a>
+    </div>
+  </div>
+</div>
+<nav class="hidden md:block sticky top-0 z-40 bg-white shadow-md" aria-label="Main">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-center gap-7 font-medium text-gray-700">
+    ${NAV.map(navLink).join('')}
+    <a href="deposit.html" class="px-4 py-1.5 rounded-full border-2 border-pink-500 text-pink-600 font-bold hover:bg-pink-50">Pay deposit</a>
+    <button class="open-basket bg-pink-600 text-white px-4 py-1.5 rounded-full font-semibold hover:bg-pink-700" aria-label="Open basket">
+      <i class="fas fa-basket-shopping"></i> Basket <span class="cart-count ml-1 bg-white text-pink-600 rounded-full text-xs font-bold px-2 py-0.5">0</span>
+    </button>
+  </div>
+</nav>
+<header class="md:hidden sticky top-0 z-40 h-24">
+  <img src="header-bg1.png" alt="" class="absolute inset-0 w-full h-full object-cover object-center">
+  <div class="relative z-10 flex justify-between items-center gap-3 px-4 h-full">
+    <a href="index.html" aria-label="Tian Bakes home"><img src="logo.png" alt="Tian Bakes" class="h-14 w-auto"></a>
+    <div class="flex items-center gap-3">
+      <button class="open-basket relative bg-white/90 text-pink-600 rounded-full w-11 h-11 shadow" aria-label="Open basket">
+        <i class="fas fa-basket-shopping text-lg"></i>
+        <span class="cart-count absolute -top-1 -right-1 bg-pink-600 text-white rounded-full text-xs font-bold min-w-[20px] h-5 flex items-center justify-center">0</span>
+      </button>
+      <button id="menu-toggle" class="bg-white/90 text-black rounded-full px-4 h-11 shadow font-semibold" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i> Menu</button>
+    </div>
+  </div>
+</header>
+<div id="mobile-menu" class="fixed inset-0 bg-white z-50 -translate-x-full transition-transform duration-300 md:hidden overflow-y-auto" aria-hidden="true">
+  <button id="close-menu" class="absolute top-4 right-4 text-gray-700 p-2" aria-label="Close menu"><i class="fas fa-times text-2xl"></i></button>
+  <div class="p-6 pt-8">
+    <img src="logo.png" alt="Tian Bakes Logo" class="w-20 mx-auto mb-6">
+    <ul class="space-y-1 text-center text-xl font-semibold">
+      <li><a href="index.html" class="block py-2">Home</a></li>
+      <li><a href="shop.html" class="block py-2">Shop</a></li>
+      ${CATS.map(([n,c]) => `<li><a href="shop.html#${c}" class="block py-2 bg-pink-50 rounded text-lg">${n}</a></li>`).join('')}
+      <li><a href="contact.html?type=Custom+cake" class="block py-2 bg-pink-50 rounded text-lg">Custom order</a></li>
+      <li class="pt-2"><a href="gallery.html" class="block py-2">Gallery</a></li>
+      <li><a href="corporate.html" class="block py-2">Corporate orders</a></li>
+      <li><a href="about.html" class="block py-2">About</a></li>
+      <li><a href="contact.html" class="block py-2">Contact</a></li>
+      <li class="pt-3"><a href="deposit.html" class="block py-3 rounded-full border-2 border-pink-500 text-pink-600">Pay deposit</a></li>
+    </ul>
+    <img src="rating.png" alt="4.8 Star Rating" class="w-28 mx-auto mt-8">
+  </div>
+</div>`;
+
+const LAYOUT_BOTTOM = `
+<footer class="bg-pink-600 text-white py-10 px-6">
+  <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-8 text-center sm:text-left">
+    <div><img src="logo.png" alt="Tian Bakes Logo" class="h-14 mx-auto sm:mx-0 mb-3"><p class="text-pink-100 text-sm">Handcrafted cakes, cupcakes and cake slices, baked fresh in Mitcham and delivered across South London.</p><p class="text-pink-100 text-sm mt-2"><i class="fas fa-star text-yellow-300"></i> 5★ Food Hygiene rating</p></div>
+    <div><h3 class="font-bold mb-2">Pages</h3><ul class="space-y-1 text-pink-100 text-sm">${NAV.map(([l,h]) => `<li><a href="${h}" class="hover:text-white">${l}</a></li>`).join('')}<li><a href="deposit.html" class="hover:text-white">Pay deposit</a></li></ul></div>
+    <div><h3 class="font-bold mb-2">Get in touch</h3><ul class="space-y-1 text-pink-100 text-sm"><li>CR4 Mitcham, London</li><li><a href="mailto:tianbakes@outlook.com" class="hover:text-white">tianbakes@outlook.com</a></li><li><a href="tel:+447555207967" class="hover:text-white">+44 7555 207967</a></li><li><a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a> · <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" class="hover:text-white">Facebook</a></li></ul></div>
+  </div>
+  <p class="text-center text-pink-100 text-sm mt-8">© 2025 Tian Bakes | Bespoke Cakes and Bakes</p>
+</footer>
+<div class="contact-icons">
+  <a href="mailto:tianbakes@outlook.com" aria-label="Email us"><i class="fas fa-envelope"></i></a>
+  <a href="tel:+447555207967" aria-label="Call us"><i class="fas fa-phone"></i></a>
+  <a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+</div>
+<div id="basket-overlay" class="fixed inset-0 bg-black/50 z-[1100] hidden"></div>
+<aside id="basket" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-[1101] translate-x-full transition-transform duration-300 flex flex-col shadow-2xl" aria-label="Basket">
+  <div class="flex items-center justify-between p-4 border-b border-pink-100">
+    <h2 class="text-xl font-bold text-pink-600">Your basket</h2>
+    <button id="close-basket" aria-label="Close basket" class="p-2"><i class="fas fa-times text-xl"></i></button>
+  </div>
+  <div id="basket-body" class="flex-1 overflow-y-auto p-4"></div>
+  <div id="basket-foot" class="border-t border-pink-100 p-4 bg-pink-50 hidden max-h-[60vh] overflow-y-auto">
+    <div id="basket-totals">
+      <div class="flex justify-between font-bold text-lg mb-1"><span>Total</span><span id="b-total">£0.00</span></div>
+      <div class="flex justify-between text-sm text-gray-600 mb-3"><span>Suggested deposit (<span id="b-pct"></span>%)</span><span id="b-dep">£0.00</span></div>
+    </div>
+    <form id="order-form" class="space-y-2">
+      <input name="name" placeholder="Your name" required class="field">
+      <input name="email" type="email" placeholder="Your email" required class="field">
+      <input name="phone" type="tel" placeholder="Phone" required class="field">
+      <div class="grid grid-cols-2 gap-2">
+        <input name="date_needed" type="date" required class="field" aria-label="Date needed">
+        <select name="fulfilment" class="field"><option>Delivery</option><option>Collection</option></select>
+      </div>
+      <input name="postcode" placeholder="Delivery postcode" class="field">
+      <textarea name="notes" rows="2" placeholder="Message, e.g. name on cake, allergies" class="field"></textarea>
+      <button type="submit" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 font-semibold">Send order request</button>
+      <button type="button" id="b-pay" class="w-full border-2 border-pink-500 text-pink-600 px-6 py-2.5 rounded hover:bg-pink-100 font-semibold">Send order &amp; pay deposit</button>
+      <p class="text-xs text-gray-500">We confirm availability and delivery cost by email. Your deposit secures the date.</p>
+    </form>
+    <p id="order-msg" class="text-sm mt-2"></p>
+  </div>
+</aside>
+<div id="lightbox" role="dialog" aria-label="Image viewer">
+  <span id="lb-close" class="lb-btn" style="top:16px;right:16px">×</span>
+  <span id="lb-prev" class="lb-btn" style="left:12px">❮</span>
+  <span id="lb-next" class="lb-btn" style="right:12px">❯</span>
+  <img id="lb-img" src="" alt="Expanded view">
+</div>`;
+document.body.insertAdjacentHTML('afterbegin', LAYOUT_TOP);
+document.body.insertAdjacentHTML('beforeend', LAYOUT_BOTTOM);
+
+/* ===== mobile menu ===== */
+const mm = $('#mobile-menu');
+const openMenu = () => { mm.classList.remove('-translate-x-full'); mm.setAttribute('aria-hidden','false'); $('#menu-toggle').setAttribute('aria-expanded','true'); };
+const closeMenu = () => { mm.classList.add('-translate-x-full'); mm.setAttribute('aria-hidden','true'); $('#menu-toggle').setAttribute('aria-expanded','false'); };
+$('#menu-toggle').addEventListener('click', openMenu);
+$('#close-menu').addEventListener('click', closeMenu);
+$$('#mobile-menu a').forEach(a => a.addEventListener('click', closeMenu));
+
+/* ===== payment helper ===== */
+function payUrl(amount) {
+  if (!(amount > 0)) return null;
+  if (CONFIG.paypalMe) return `https://www.paypal.com/paypalme/${CONFIG.paypalMe}/${amount.toFixed(2)}GBP`;
+  if (CONFIG.depositLink) return CONFIG.depositLink;
+  return null;
+}
+
+/* ===== basket (saved in the browser, shared by every page) ===== */
+let cart = [], orderDone = false, payAfter = false;
+try { cart = JSON.parse(localStorage.getItem('tb_cart')) || []; } catch(e) {}
+const save = () => { try { localStorage.setItem('tb_cart', JSON.stringify(cart)); } catch(e) {} };
+const total = () => cart.reduce((s, i) => s + i.price * i.qty, 0);
+const deposit = () => Math.ceil(total() * CONFIG.depositPercent) / 100;
+
+function renderCart() {
+  const n = cart.reduce((s, i) => s + i.qty, 0);
+  $$('.cart-count').forEach(c => c.textContent = n);
+  $('#basket-body').innerHTML = cart.length ? cart.map((i, idx) => `
+    <div class="flex items-start justify-between gap-3 py-3 border-b border-pink-100">
+      <div><p class="font-semibold">${esc(i.name)}</p><p class="text-sm text-gray-500">${esc(i.flavour)} · ${money(i.price)}</p></div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button data-dec="${idx}" class="w-8 h-8 rounded-full border border-pink-300" aria-label="Fewer">−</button>
+        <span class="w-5 text-center">${i.qty}</span>
+        <button data-inc="${idx}" class="w-8 h-8 rounded-full border border-pink-300" aria-label="More">+</button>
+      </div>
+    </div>`).join('') : (orderDone ? '' : `<p class="text-center text-gray-500 mt-10">Your basket is empty.<br><a href="shop.html" class="text-pink-600 font-semibold underline">Browse the shop</a></p>`);
+  $('#basket-foot').classList.toggle('hidden', !cart.length && !orderDone);
+  $('#order-form').classList.toggle('hidden', orderDone);
+  $('#basket-totals').classList.toggle('hidden', orderDone);
+  $('#b-total').textContent = money(total());
+  $('#b-dep').textContent = money(deposit());
+  $('#b-pct').textContent = CONFIG.depositPercent;
+  save();
+}
+const openBasket = () => { $('#basket').classList.remove('translate-x-full'); $('#basket-overlay').classList.remove('hidden'); };
+const closeBasket = () => { $('#basket').classList.add('translate-x-full'); $('#basket-overlay').classList.add('hidden'); };
+$('#basket-body').addEventListener('click', e => {
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+  if (inc) cart[inc.dataset.inc].qty++;
+  if (dec) { const i = cart[dec.dataset.dec]; if (--i.qty < 1) cart.splice(dec.dataset.dec, 1); }
+  renderCart();
+});
+$$('.open-basket').forEach(b => b.addEventListener('click', openBasket));
+$('#close-basket').addEventListener('click', closeBasket);
+$('#basket-overlay').addEventListener('click', closeBasket);
+$('#b-pay').addEventListener('click', () => { payAfter = true; $('#order-form').requestSubmit(); });
+$('#order-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f));
+  const amount = deposit(), url = payUrl(amount), wantsPay = payAfter; payAfter = false;
+  const win = wantsPay && url ? window.open('', '_blank') : null;
+  const lines = cart.map(i => `${i.qty} x ${i.name} (${i.flavour}) = ${money(i.price * i.qty)}`).join('\n');
+  const msg = $('#order-msg'); msg.textContent = 'Sending…'; msg.className = 'text-sm mt-2 text-gray-600';
+  try {
+    const r = await fetch(CONFIG.formspree, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({_subject:'New basket order', _replyto:d.email, ...d, order:lines, total:money(total()), suggested_deposit:money(amount), deposit_requested: wantsPay ? 'Yes' : 'No'})});
+    if (!r.ok) throw 0;
+    if (win) win.location = url;
+    msg.innerHTML = 'Thank you! We\'ll confirm your order by email shortly.' + (wantsPay && !url ? ' We\'ll send you a deposit payment link.' : '') + (!wantsPay ? ' You can pay your deposit any time on the <a href="deposit.html" class="underline">Pay deposit</a> page.' : '');
+    msg.className = 'text-sm mt-2 text-green-700 font-semibold';
+    cart = []; orderDone = true; f.reset(); renderCart();
+  } catch (err) {
+    if (win) win.close();
+    msg.textContent = 'Something went wrong. Please email tianbakes@outlook.com or call +44 7555 207967.';
+    msg.className = 'text-sm mt-2 text-red-600';
+  }
+});
+
+/* ===== lightbox ===== */
+let lbList = [], lbIdx = 0;
+const lb = $('#lightbox'), lbImg = $('#lb-img');
+function showLb(i) { lbIdx = (i + lbList.length) % lbList.length; lbImg.src = lbList[lbIdx]; lb.style.display = 'flex'; }
+$('#lb-next').addEventListener('click', e => { e.stopPropagation(); showLb(lbIdx + 1); });
+$('#lb-prev').addEventListener('click', e => { e.stopPropagation(); showLb(lbIdx - 1); });
+$('#lb-close').addEventListener('click', () => lb.style.display = 'none');
+lb.addEventListener('click', e => { if (e.target === lb) lb.style.display = 'none'; });
+let tx = 0;
+lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) showLb(lbIdx + (d < 0 ? 1 : -1)); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { lb.style.display = 'none'; closeBasket(); closeMenu(); }
+  if (lb.style.display === 'flex') { if (e.key === 'ArrowRight') showLb(lbIdx + 1); if (e.key === 'ArrowLeft') showLb(lbIdx - 1); }
+});
+const galleryThumbs = (el, files) => {
+  el.innerHTML = files.map((src, i) => `<img src="${src}" alt="Tian Bakes handmade cake ${i+1}" loading="lazy" data-i="${i}" class="w-full h-40 md:h-52 object-cover rounded shadow cursor-pointer hover:opacity-90">`).join('');
+  el.addEventListener('click', e => { const i = e.target.dataset.i; if (i !== undefined) { lbList = GALLERY_FILES.slice(); showLb(+i); } });
+};
+$$('.review-img').forEach(img => img.addEventListener('click', () => { lbList = [img.src]; showLb(0); }));
+
+/* ===== page: gallery / home preview ===== */
+if ($('#gallery-grid')) galleryThumbs($('#gallery-grid'), GALLERY_FILES);
+if ($('#home-gallery')) galleryThumbs($('#home-gallery'), GALLERY_FILES.slice(0, 4));
+
+/* ===== page: home slideshow ===== */
+const slides = $$('#slideshow .slide');
+if (slides.length) { let cur = 0; setInterval(() => {
+  slides[cur].classList.replace('opacity-100','opacity-0'); cur = (cur + 1) % slides.length; slides[cur].classList.replace('opacity-0','opacity-100');
+}, 4000); }
+
+/* ===== page: shop ===== */
+if ($('#product-grid')) {
+  const cats = CATS.map(c => c[1]);
+  const renderShop = cat => {
+    $$('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+    $('#product-grid').innerHTML = PRODUCTS.filter(p => p.cat === cat).map(p => `
+      <article class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+        <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="text-xl font-semibold">${esc(p.name)}</h3>
+          <p class="text-gray-600 mt-1 mb-3 flex-1">${esc(p.desc)}</p>
+          ${p.price === null
+            ? `<button data-quote="${p.id}" class="w-full bg-pink-600 text-white py-2.5 rounded hover:bg-pink-700 font-semibold">Request a quote</button>`
+            : `<label class="text-sm font-semibold mb-3">Flavour<select id="f-${p.id}" class="field mt-1 font-normal">${opts(p.flav)}</select></label>
+               <div class="flex items-center justify-between"><span class="text-xl font-bold text-pink-600">${money(p.price)}</span>
+               <button data-add="${p.id}" class="bg-pink-600 text-white px-5 py-2 rounded-full hover:bg-pink-700 font-semibold"><i class="fas fa-plus mr-1"></i>Add</button></div>`}
+        </div>
+      </article>`).join('') + (cat !== 'corporate' ? `
+      <article class="bg-pink-100 rounded-lg shadow-md p-6 flex flex-col justify-center text-center">
+        <h3 class="text-xl font-semibold mb-2">Something different?</h3>
+        <p class="text-gray-700 mb-4">Tell us your idea and we'll quote for a custom design.</p>
+        <a href="contact.html?type=Custom+cake" class="bg-white text-pink-600 border-2 border-pink-500 py-2 rounded-full font-semibold hover:bg-pink-50">Get in touch</a>
+      </article>` : '');
+  };
+  const fromHash = () => { const h = location.hash.slice(1); return cats.includes(h) ? h : 'cakes'; };
+  renderShop(fromHash());
+  addEventListener('hashchange', () => { renderShop(fromHash()); closeMenu(); });
+  $('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) { location.hash = t.dataset.cat; renderShop(t.dataset.cat); } });
+  $('#product-grid').addEventListener('click', e => {
+    const add = e.target.closest('[data-add]'), q = e.target.closest('[data-quote]');
+    if (add) {
+      const p = PRODUCTS.find(x => x.id === add.dataset.add), flavour = $('#f-' + p.id).value;
+      const found = cart.find(i => i.id === p.id && i.flavour === flavour);
+      found ? found.qty++ : cart.push({id:p.id, name:p.name, flavour, price:p.price, qty:1});
+      orderDone = false; $('#order-msg').textContent = ''; renderCart(); openBasket();
+    }
+    if (q) { const p = PRODUCTS.find(x => x.id === q.dataset.quote); location.href = `contact.html?type=Corporate+order&product=${encodeURIComponent(p.enq)}`; }
+  });
+}
+
+/* ===== page: deposit ===== */
+if ($('#dep-form')) $('#dep-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, amount = parseFloat($('#dep-amount').value), url = payUrl(amount);
+  const win = url ? window.open('', '_blank') : null;
+  const msg = $('#dep-msg'); msg.textContent = 'Sending…';
+  try {
+    const r = await fetch(f.action, {method:'POST', body:new FormData(f), headers:{Accept:'application/json'}});
+    if (!r.ok) throw 0;
+    if (win) { win.location = url; msg.textContent = 'Thank you! If the payment page didn\'t open, please allow pop-ups and try again.'; }
+    else msg.textContent = 'Thank you! Online payment is being set up, so we\'ll email you a secure payment link shortly.';
+    msg.className = 'text-sm text-green-700 font-semibold'; f.reset();
+  } catch (err) {
+    if (win) win.close();
+    msg.textContent = 'Something went wrong. Please email tianbakes@outlook.com or call +44 7555 207967.';
+    msg.className = 'text-sm text-red-600';
+  }
+});
+
+/* ===== page: contact / enquiry ===== */
+if ($('#enquiry')) {
+  const enqType = $('#enq-type'), enqProduct = $('#enq-product'), enqSize = $('#enq-size');
+  enqType.innerHTML = opts(Object.keys(ENQ));
+  const setType = (t, product) => {
+    if (!(t in ENQ)) t = 'Custom cake';
+    enqType.value = t; const o = ENQ[t];
+    $('#enq-details').classList.toggle('hidden', !o);
+    $('#enq-company').classList.toggle('hidden', t !== 'Corporate order');
+    if (o) { enqProduct.innerHTML = opts(o.products); enqSize.innerHTML = opts(o.sizes); if (product && o.products.includes(product)) enqProduct.value = product; }
+  };
+  enqType.addEventListener('change', () => setType(enqType.value));
+  const qs = new URLSearchParams(location.search);
+  setType(qs.get('type'), qs.get('product'));
+  const enqForm = $('#enquiry');
+  enqForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = enqForm.querySelector('button[type=submit]'); btn.textContent = 'Sending…';
+    try {
+      const r = await fetch(enqForm.action, {method:'POST', body:new FormData(enqForm), headers:{Accept:'application/json'}});
+      if (!r.ok) throw 0;
+      enqForm.innerHTML = '<p class="text-center py-10 text-lg font-semibold text-pink-600">Thank you! We\'ll get back to you soon.</p>';
+    } catch (err) { btn.textContent = 'Send enquiry'; alert('Something went wrong. Please email tianbakes@outlook.com instead.'); }
+  });
+}
+
+renderCart();
