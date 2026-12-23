@@ -46,7 +46,7 @@ const GALLERY_FILES = [
 const REVIEW_INFO = {
   rating: '5.0',
   count: 35,
-  url: 'https://www.google.com/search?q=Tian+Bakes+Reviews'   // paste your Google reviews link here
+  url: 'https://www.google.com/search?q=tian+bakes+reviews&oq=tian+bakes&gs_lcrp=EgZjaHJvbWUqCAgAEEUYJxg7MggIABBFGCcYOzIGCAEQRRg5MgcIAhAAGO8FMgcIAxAAGO8FMgcIBBAAGO8FMgYIBRBFGDwyBggGEEUYPNIBCDI2MjVqMGo0qAIAsAIB&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x60447702710f01ef:0x828c3d82c6e39196,1,,,,'   // paste your Google reviews link here
 };
 const REVIEWS = [
   {name:'Barbara S', text:'We couldn\'t have been happier with our wedding cake from Tian Bakes! From start to finish, Tian was incredibly thorough, attentive and detail-oriented, making the whole experience such a pleasure. …', tag:'Wedding cake · Google review'},
