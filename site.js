@@ -42,6 +42,26 @@ const GALLERY_FILES = [
   // add more filenames here, e.g. 'gallery11.png',
 ];
 
+/* ===== REVIEWS: edit the badge numbers, add or remove reviews ===== */
+const REVIEW_INFO = {
+  rating: '5.0',
+  count: 35,
+  url: 'https://www.google.com/search?q=Tian+Bakes+Reviews'   // paste your Google reviews link here
+};
+const REVIEWS = [
+  {name:'Barbara S', text:'We couldn\'t have been happier with our wedding cake from Tian Bakes! From start to finish, Tian was incredibly thorough, attentive and detail-oriented, making the whole experience such a pleasure. …', tag:'Wedding cake · Google review'},
+  {name:'Liam M', text:'Couldn\'t recommend Tian bake more. I requested a cake for my wife\'s birthday and it looked stunning and tasted delicious. From the request to picking the cake up it was really smooth and Tian was super communicative (I used WhatsApp). Thanks so much again and we\'ll be coming to you for our next celebration cake 🎂', tag:'Google review'},
+  {name:'Louise P', text:'Best cake my family has had and best prices !! I highly recommend.. such a lovely lady too. Made the whole experience perfect and easy for me ❤️ was my first time having a cake made and it was made to perfection 👌 Thank you 🙏', tag:'Google review'},
+  {name:'Vanisha P', text:'Tian is such a talented baker. I opted for the sticky toffee filling and she made my vision come to life with the extraordinary cake she created. It was beyond amazing and everyone was dazzled by the look and taste, it definitely was the centre piece to my whole event. Thank you so much ☺️', tag:'Google review'},
+  {name:'Kaskensky', text:'Thank you for beautiful cake for my son 1st birthday, exactly what we wanted and as described. Tasty cake with multiple options, delicate, moist and not too sweet (as we like). Highly recommended 👌', tag:'Google review'},
+  {name:'Vaani S', text:'Tian made the most amazing and delicious cake for my son\'s first birthday. Can\'t thank her enough!', tag:'Google review'},
+  {name:'Itir G', text:'Our cake looked amazing and tasted even better!', tag:'Google review'},
+  {name:'Yamileth E', text:'The most delicious, soft and spongy and definitely not overwhelmingly sweet cakes I\'ve ever tasted. Absolutely love the chiffon cakes. It\'s just so moist and spongy. Can\'t wait to buy more!!', tag:'Google review'},
+  {name:'Paula C', text:'By far the best vegan cake we have tasted so far, and honestly, we have tried so many cakes from different places. This is the second cake our family has bought from Tian Bakes.', tag:'Vegan cake · Google review'},
+  {name:'Chanelle D', text:'Tian Bakes is an absolute dream to work with! The whole process was so smooth. I ordered rainbow & unicorn cupcakes for my daughter\'s birthday and Sonic-themed ones for my nephew. There wasn\'t a single cupcake left by the end of the day. Highly recommend!', tag:'Cupcakes'},
+  {name:'Nadia D', text:'The cake for our son\'s birthday was absolutely perfect – beautifully decorated, delicious, and a big hit with all the kids and adults alike!', tag:'Birthday cake'}
+];
+
 /* ===== helpers ===== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const money = n => '£' + n.toFixed(2);
@@ -357,6 +377,21 @@ if ($('#enquiry')) {
       enqForm.innerHTML = '<p class="text-center py-10 text-lg font-semibold text-pink-600">Thank you! We\'ll get back to you soon.</p>';
     } catch (err) { btn.textContent = 'Send enquiry'; alert('Something went wrong. Please email tianbakes@outlook.com instead.'); }
   });
+}
+
+/* ===== page: home reviews ===== */
+if ($('#reviews-grid')) {
+  const card = r => `<article class="bg-white rounded-lg shadow p-5 flex flex-col text-left">
+    <div class="text-yellow-400 mb-2" aria-label="5 stars">★★★★★</div>
+    <p class="text-gray-700 flex-1">“${esc(r.text)}”</p>
+    <p class="mt-4 font-semibold text-pink-600">${esc(r.name)}</p><p class="text-xs text-gray-500">${esc(r.tag || 'Customer review')}</p></article>`;
+  const grid = $('#reviews-grid'), more = $('#rv-more'); let all = false;
+  const draw = () => { grid.innerHTML = (all ? REVIEWS : REVIEWS.slice(0, 4)).map(card).join(''); more.textContent = all ? 'Show fewer reviews' : 'Show more reviews'; };
+  more.addEventListener('click', () => { all = !all; draw(); });
+  $('#rv-rating').textContent = REVIEW_INFO.rating;
+  $('#rv-count').textContent = `${REVIEW_INFO.count} reviews on Google`;
+  $('#rv-link').href = REVIEW_INFO.url;
+  draw();
 }
 
 renderCart();
