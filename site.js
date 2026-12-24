@@ -77,24 +77,18 @@ const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
 const here = location.pathname.split('/').pop() || 'index.html';
 
 /* ===== shared layout (header, menu, footer, basket, lightbox) ===== */
-const NAV = [
-  ['Home','index.html'],
-  ['Shop','shop.html'],
-  ['Order Now','order.html'],
-  ['Gallery','gallery.html'],
-  ['Corporate','corporate.html'],
-  ['About','about.html'],
-  ['Contact','contact.html']
-];
+const NAV = [['Home','index.html'],['Shop','shop.html'],['Order Now','order.html'],['Gallery','gallery.html'],['Corporate','corporate.html'],['About','about.html'],['Contact','contact.html']];
 const CATS = [['Cakes','cakes'],['Cupcakes','cupcakes'],['Cake slices','slices'],['Corporate','corporate']];
 const navLink = ([l,h]) => {
   const on = here === h, cls = on ? 'text-pink-600 border-b-2 border-pink-500' : 'hover:text-pink-500';
+  if (h === 'order.html') return `<a href="order.html" class="px-4 py-1.5 rounded-full bg-pink-50 border border-pink-300 text-pink-700 font-bold hover:bg-pink-100 ${on ? 'ring-2 ring-pink-500' : ''}" ${on ? 'aria-current="page"' : ''}>Order Now</a>`;
   if (h !== 'shop.html') return `<a href="${h}" class="${cls} pb-0.5">${l}</a>`;
   return `<div class="relative group"><a href="shop.html" class="${cls} pb-0.5" aria-haspopup="true">Shop <i class="fas fa-chevron-down text-xs"></i></a>
     <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block">
       <div class="bg-white rounded-lg shadow-xl border border-pink-100 py-2 w-56">
         ${CATS.map(([n,c]) => `<a href="shop.html#${c}" class="block px-5 py-2 hover:bg-pink-50 hover:text-pink-600">${n}</a>`).join('')}
-        <a href="contact.html?type=Custom+cake" class="block px-5 py-2 border-t border-pink-100 hover:bg-pink-50 hover:text-pink-600">Custom order</a>
+        <a href="order.html" class="block px-5 py-2 border-t border-pink-100 hover:bg-pink-50 hover:text-pink-600">Design your cake</a>
+        <a href="contact.html?type=Custom+cake" class="block px-5 py-2 hover:bg-pink-50 hover:text-pink-600">Custom enquiry</a>
       </div></div></div>`;
 };
 const LAYOUT_TOP = `
@@ -108,7 +102,7 @@ const LAYOUT_TOP = `
   </div>
 </div>
 <nav class="hidden md:block sticky top-0 z-40 bg-white shadow-md" aria-label="Main">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-center gap-7 font-medium text-gray-700">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium text-gray-700">
     ${NAV.map(navLink).join('')}
     <a href="deposit.html" class="px-4 py-1.5 rounded-full border-2 border-pink-500 text-pink-600 font-bold hover:bg-pink-50">Pay deposit</a>
     <button class="open-basket bg-pink-600 text-white px-4 py-1.5 rounded-full font-semibold hover:bg-pink-700" aria-label="Open basket">
@@ -136,6 +130,7 @@ const LAYOUT_TOP = `
     <ul class="space-y-1 text-center text-xl font-semibold">
       <li><a href="index.html" class="block py-2">Home</a></li>
       <li><a href="shop.html" class="block py-2">Shop</a></li>
+      <li><a href="order.html" class="block py-3 rounded-full bg-pink-600 text-white font-bold">Order Now</a></li>
       ${CATS.map(([n,c]) => `<li><a href="shop.html#${c}" class="block py-2 bg-pink-50 rounded text-lg">${n}</a></li>`).join('')}
       <li><a href="contact.html?type=Custom+cake" class="block py-2 bg-pink-50 rounded text-lg">Custom order</a></li>
       <li class="pt-2"><a href="gallery.html" class="block py-2">Gallery</a></li>
@@ -172,8 +167,8 @@ const LAYOUT_BOTTOM = `
   <div id="basket-body" class="flex-1 overflow-y-auto p-4"></div>
   <div id="basket-foot" class="border-t border-pink-100 p-4 bg-pink-50 hidden max-h-[60vh] overflow-y-auto">
     <div id="basket-totals">
-      <div class="flex justify-between font-bold text-lg mb-1"><span>Total</span><span id="b-total">£0.00</span></div>
-      <div class="flex justify-between text-sm text-gray-600 mb-3"><span>Suggested deposit (<span id="b-pct"></span>%)</span><span id="b-dep">£0.00</span></div>
+      <div class="flex justify-between font-bold text-lg mb-1"><span id="b-total-label">Total</span><span id="b-total">£0.00</span></div>
+      <div id="b-deposit-row" class="flex justify-between text-sm text-gray-600 mb-3"><span>Suggested deposit (<span id="b-pct"></span>%)</span><span id="b-dep">£0.00</span></div>
     </div>
     <form id="order-form" class="space-y-2">
       <input name="name" placeholder="Your name" required class="field">
@@ -187,7 +182,7 @@ const LAYOUT_BOTTOM = `
       <textarea name="notes" rows="2" placeholder="Message, e.g. name on cake, allergies" class="field"></textarea>
       <button type="submit" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 font-semibold">Send order request</button>
       <button type="button" id="b-pay" class="w-full border-2 border-pink-500 text-pink-600 px-6 py-2.5 rounded hover:bg-pink-100 font-semibold">Send order &amp; pay deposit</button>
-      <p class="text-xs text-gray-500">We confirm availability and delivery cost by email. Your deposit secures the date.</p>
+      <p id="basket-payment-note" class="text-xs text-gray-500">We confirm availability and delivery cost by email. Your deposit secures the date.</p>
     </form>
     <p id="order-msg" class="text-sm mt-2"></p>
   </div>
@@ -223,23 +218,31 @@ try { cart = JSON.parse(localStorage.getItem('tb_cart')) || []; } catch(e) {}
 const save = () => { try { localStorage.setItem('tb_cart', JSON.stringify(cart)); } catch(e) {} };
 const total = () => cart.reduce((s, i) => s + i.price * i.qty, 0);
 const deposit = () => Math.ceil(total() * CONFIG.depositPercent) / 100;
+const hasCustomCake = () => cart.some(i => i.customCake === true);
 
 function renderCart() {
   const n = cart.reduce((s, i) => s + i.qty, 0);
   $$('.cart-count').forEach(c => c.textContent = n);
   $('#basket-body').innerHTML = cart.length ? cart.map((i, idx) => `
     <div class="flex items-start justify-between gap-3 py-3 border-b border-pink-100">
-      <div><p class="font-semibold">${esc(i.name)}</p><p class="text-sm text-gray-500">${esc(i.flavour)} · ${money(i.price)}</p></div>
+      <div class="min-w-0"><p class="font-semibold">${esc(i.name)}</p><p class="text-sm text-gray-500" style="overflow-wrap:anywhere">${esc(i.flavour)} · ${i.customCake ? 'From ' : ''}${money(i.price)}</p>${i.design ? `<p class="text-sm text-gray-600 mt-1" style="white-space:pre-wrap;overflow-wrap:anywhere"><strong>Design:</strong> ${esc(i.design)}</p>` : ''}</div>
       <div class="flex items-center gap-2 shrink-0">
         <button data-dec="${idx}" class="w-8 h-8 rounded-full border border-pink-300" aria-label="Fewer">−</button>
         <span class="w-5 text-center">${i.qty}</span>
         <button data-inc="${idx}" class="w-8 h-8 rounded-full border border-pink-300" aria-label="More">+</button>
       </div>
-    </div>`).join('') : (orderDone ? '' : `<p class="text-center text-gray-500 mt-10">Your basket is empty.<br><a href="shop.html" class="text-pink-600 font-semibold underline">Browse the shop</a></p>`);
+    </div>`).join('') : (orderDone ? '' : `<p class="text-center text-gray-500 mt-10">Your basket is empty.<br><a href="shop.html" class="text-pink-600 font-semibold underline">Browse the shop</a><br><a href="order.html" class="text-pink-600 font-semibold underline">Design your cake</a></p>`);
   $('#basket-foot').classList.toggle('hidden', !cart.length && !orderDone);
   $('#order-form').classList.toggle('hidden', orderDone);
   $('#basket-totals').classList.toggle('hidden', orderDone);
-  $('#b-total').textContent = money(total());
+  const custom = hasCustomCake();
+  $('#b-total-label').textContent = custom ? 'Starting estimate' : 'Total';
+  $('#b-total').textContent = (custom ? 'From ' : '') + money(total());
+  $('#b-deposit-row').classList.toggle('hidden', custom);
+  $('#b-pay').classList.toggle('hidden', custom);
+  $('#basket-payment-note').textContent = custom
+    ? 'Your cake price is an estimate. We will confirm the design, ingredients, dietary requirements, availability, delivery and final price before requesting a deposit.'
+    : 'We confirm availability and delivery cost by email. Your deposit secures the date.';
   $('#b-dep').textContent = money(deposit());
   $('#b-pct').textContent = CONFIG.depositPercent;
   save();
@@ -255,27 +258,33 @@ $('#basket-body').addEventListener('click', e => {
 $$('.open-basket').forEach(b => b.addEventListener('click', openBasket));
 $('#close-basket').addEventListener('click', closeBasket);
 $('#basket-overlay').addEventListener('click', closeBasket);
-$('#b-pay').addEventListener('click', () => { payAfter = true; $('#order-form').requestSubmit(); });
+$('#b-pay').addEventListener('click', () => {
+  if (hasCustomCake() || !$('#order-form').reportValidity()) return;
+  payAfter = true; $('#order-form').requestSubmit();
+});
 $('#order-form').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f));
-  const amount = deposit(), url = payUrl(amount), wantsPay = payAfter; payAfter = false;
+  if (!cart.length || f.dataset.sending === 'true') return;
+  f.dataset.sending = 'true';
+  const custom = hasCustomCake();
+  const amount = deposit(), url = custom ? null : payUrl(amount), wantsPay = payAfter && !custom; payAfter = false;
   const win = wantsPay && url ? window.open('', '_blank') : null;
-  const lines = cart.map(i => `${i.qty} x ${i.name} (${i.flavour}) = ${money(i.price * i.qty)}`).join('\n');
+  const lines = cart.map(i => `${i.qty} x ${i.name} (${i.flavour}) = ${i.customCake ? 'Starting estimate: ' : ''}${money(i.price * i.qty)}${i.design ? '\nDesign notes: ' + i.design : ''}`).join('\n\n');
   const msg = $('#order-msg'); msg.textContent = 'Sending…'; msg.className = 'text-sm mt-2 text-gray-600';
   try {
     const r = await fetch(CONFIG.formspree, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
-      body: JSON.stringify({_subject:'New basket order', _replyto:d.email, ...d, order:lines, total:money(total()), suggested_deposit:money(amount), deposit_requested: wantsPay ? 'Yes' : 'No'})});
+      body: JSON.stringify({_subject:'New basket order', _replyto:d.email, ...d, order:lines, total:(custom ? 'Starting estimate: ' : '') + money(total()), suggested_deposit:custom ? 'To be confirmed with final quote' : money(amount), deposit_requested: wantsPay ? 'Yes' : 'No'})});
     if (!r.ok) throw 0;
     if (win) win.location = url;
-    msg.innerHTML = 'Thank you! We\'ll confirm your order by email shortly.' + (wantsPay && !url ? ' We\'ll send you a deposit payment link.' : '') + (!wantsPay ? ' You can pay your deposit any time on the <a href="deposit.html" class="underline">Pay deposit</a> page.' : '');
+    msg.innerHTML = 'Thank you! We\'ll confirm your order by email shortly.' + (wantsPay && !url ? ' We\'ll send you a deposit payment link.' : '') + (custom ? ' We will send your final quote and deposit instructions once we confirm your design.' : !wantsPay ? ' You can pay your deposit any time on the <a href="deposit.html" class="underline">Pay deposit</a> page.' : '');
     msg.className = 'text-sm mt-2 text-green-700 font-semibold';
     cart = []; orderDone = true; f.reset(); renderCart();
   } catch (err) {
     if (win) win.close();
     msg.textContent = 'Something went wrong. Please email tianbakes@outlook.com or call +44 7555 207967.';
     msg.className = 'text-sm mt-2 text-red-600';
-  }
+  } finally { delete f.dataset.sending; }
 });
 
 /* ===== lightbox ===== */
@@ -407,6 +416,152 @@ if ($('#reviews-grid')) {
   $('#rv-count').textContent = `${REVIEW_INFO.count} reviews on Google`;
   $('#rv-link').href = REVIEW_INFO.url;
   draw();
+}
+
+/* ===== page: custom cake builder =====
+   Confirm the menu options before publishing. Size prices are inherited from PRODUCTS;
+   other ingredient/design charges are not assumed and are confirmed in the final quote.
+   Edit the labels, descriptions and options below to match your menu. */
+if ($('#builder')) {
+  const productPrice = id => PRODUCTS.find(p => p.id === id).price;
+  const CAKE_OPTIONS = {
+    size: [
+      {id:'six', name:'6-inch round', desc:'Serves 8–10', price:productPrice('c1'), photo:'gallery38.jpg', tile:'#f8dce5'},
+      {id:'eight', name:'8-inch round', desc:'Serves 14–16', price:productPrice('c2'), photo:'diwali.png', tile:'#f9e2e6'},
+      {id:'tiered', name:'Two-tier', desc:'Serves 30+', price:productPrice('c3'), photo:'twotiercake.png', tile:'#f5dbe5'}
+    ],
+    sponge: [
+      {id:'vanilla',name:'Vanilla',desc:'Light & classic',crumb:'#f2c879',cream:'#fff5dc',tile:'#fae8ce'},
+      {id:'chocolate',name:'Chocolate',desc:'Rich & chocolatey',crumb:'#80503e',cream:'#ad735d',tile:'#edd5c6'},
+      {id:'red-velvet',name:'Red velvet',desc:'Smooth cocoa sponge',crumb:'#b93b51',cream:'#fff1e1',tile:'#f5dce2'},
+      {id:'lemon',name:'Lemon',desc:'Bright & zesty',crumb:'#f7d36d',cream:'#fff7d1',tile:'#fcecc4'},
+      {id:'salted-caramel',name:'Salted caramel',desc:'Rich caramel notes',crumb:'#c99050',cream:'#f8dab6',tile:'#f6dfce'},
+      {id:'vegan-chocolate',name:'Vegan chocolate',desc:'Plant-based sponge',crumb:'#684032',cream:'#ba8269',tile:'#e8d7ce'}
+    ],
+    filling: [
+      {id:'vanilla-cream', name:'Vanilla buttercream', desc:'Silky & smooth', icon:'🥛',cream:'#fff3d9',tile:'#f7eadc'},
+      {id:'chocolate-ganache',name:'Chocolate ganache',desc:'Deep chocolate flavour',icon:'🍫',cream:'#764338',tile:'#f0d7ce'},
+      {id:'strawberry',name:'Strawberry jam',desc:'Sweet & fruity',icon:'🍓',cream:'#db6680',tile:'#f9dce3'},
+      {id:'caramel',name:'Salted caramel',desc:'Sweet with a salty touch',icon:'🍯',cream:'#d0944d',tile:'#f7e3cc'},
+      {id:'lemon-curd',name:'Lemon curd',desc:'Tangy & fresh',icon:'🍋',cream:'#f3cf57',tile:'#fdf1c6'},
+      {id:'sticky-toffee',name:'Sticky toffee',desc:'Deep toffee flavour',icon:'🍮',cream:'#ae7040',tile:'#f7e1d2'}
+    ],
+    frosting: [
+      {id:'buttercream',name:'Buttercream',desc:'Smooth or piped finish',icing:'#efb6cb',tile:'#f7dce8',icon:'♡'},
+      {id:'whipped',name:'Whipped cream',desc:'Light, soft finish',icing:'#fff1dd',tile:'#f9e9d9',icon:'✿'},
+      {id:'ganache',name:'Chocolate ganache',desc:'Chocolate finish',icing:'#83513f',tile:'#eddbd1',icon:'🍫'}
+    ]
+  };
+  const PAIRINGS = [
+    {name:'Classic Victoria',icon:'🍓',desc:'Vanilla · strawberry jam · buttercream',sponge:'vanilla',filling:'strawberry',frosting:'buttercream'},
+    {name:'Chocolate lover',icon:'🍫',desc:'Chocolate · ganache · chocolate ganache',sponge:'chocolate',filling:'chocolate-ganache',frosting:'ganache'},
+    {name:'Lovely lemon',icon:'🍋',desc:'Lemon · lemon curd · buttercream',sponge:'lemon',filling:'lemon-curd',frosting:'buttercream'},
+    {name:'Caramel dream',icon:'🍯',desc:'Salted caramel · sticky toffee · buttercream',sponge:'salted-caramel',filling:'sticky-toffee',frosting:'buttercream'}
+  ];
+  const groups = ['size','sponge','filling','frosting'];
+  const labels = {size:'Size',sponge:'Sponge',filling:'Filling',frosting:'Icing'};
+  const choice = {size:null,sponge:null,filling:null,frosting:null};
+  const find = key => CAKE_OPTIONS[key].find(option => option.id === choice[key]);
+  const cakeIllustration = (deco,icing) => `<span class="cake-model" ${icing ? `style="--icing:${icing}"` : ""}><span class="cake-plate"></span><span class="cake-layer"></span><span class="cake-top"></span><span class="cake-deco">${deco || '♡'}</span></span>`;
+  function visual(key,opt) {
+    if (key === 'size') return cakeIllustration('♡') + `<img src="${esc(opt.photo)}" alt="" loading="lazy" onerror="this.hidden=true">`;
+    if (key === 'sponge') return `<span class="cake-slice" style="--crumb:${opt.crumb};--cream:${opt.cream}"></span>`;
+    if (key === 'frosting') return cakeIllustration(opt.icon,opt.icing);
+    return `<span class="cake-emoji">${esc(opt.icon)}</span>`;
+  }
+  for (const key of groups) {
+    $('#b-' + key).innerHTML = CAKE_OPTIONS[key].map(opt =>
+      `<button type="button" class="cake-choice" data-option-group="${key}" data-option-id="${esc(opt.id)}" aria-pressed="false">
+         <span class="cake-choice-visual" style="--tile:${opt.tile}" aria-hidden="true">${visual(key,opt)}</span>
+         <span class="cake-choice-check" aria-hidden="true">✓</span>
+         <span class="cake-choice-text"><span class="cake-choice-name">${esc(opt.name)}</span>
+         <span class="cake-choice-meta">${esc(opt.desc)}</span>
+         ${key === 'size' ? `<span class="cake-choice-price">From ${money(opt.price)}</span>` : ''}</span>
+       </button>`
+    ).join('');
+    $('#b-' + key).addEventListener('click', e => {
+      const button = e.target.closest('[data-option-id]');
+      if (!button) return;
+      choice[key] = button.dataset.optionId;
+      $('#b-hint').textContent = '';
+      updateCake();
+    });
+  }
+  $('#b-pairings').innerHTML = PAIRINGS.map((pair,index) =>
+    `<button type="button" class="cake-pair" data-pair="${index}" aria-pressed="false">
+      <span class="cake-pair-icon" aria-hidden="true">${pair.icon}</span><span><strong>${esc(pair.name)}</strong><small>${esc(pair.desc)}</small></span>
+    </button>`
+  ).join('');
+  $('#b-pairings').addEventListener('click',e => {
+    const button = e.target.closest('[data-pair]');
+    if (!button) return;
+    const pair = PAIRINGS[Number(button.dataset.pair)];
+    for (const key of ['sponge','filling','frosting']) choice[key] = pair[key];
+    $('#b-hint').textContent = '';
+    updateCake();
+  });
+  function setPressed(el,on) { el.setAttribute('aria-pressed',String(on)); }
+  function updateCake() {
+    for (const key of groups) {
+      $$('#b-' + key + ' [data-option-id]').forEach(button => setPressed(button,button.dataset.optionId === choice[key]));
+      const step = $('.cake-step[data-step="' + key + '"]');
+      const done = Boolean(find(key));
+      step.classList.toggle('is-complete',done);
+      step.querySelector('.cake-step-indicator').textContent = done ? '✓' : String(groups.indexOf(key) + 1);
+      step.setAttribute('aria-label',labels[key] + (done ? ': selected' : ': choose an option'));
+    }
+    $$('[data-pair]').forEach(button => {
+      const pair = PAIRINGS[Number(button.dataset.pair)];
+      setPressed(button,['sponge','filling','frosting'].every(key => choice[key] === pair[key]));
+    });
+    $('#cake-progress').textContent = groups.filter(key => find(key)).length + ' of 4 choices made';
+    $('#sum-list').innerHTML = groups.map(key => {
+      const selected = find(key);
+      return `<li><span>${labels[key]}</span><strong class="${selected ? '' : 'is-empty'}">${selected ? esc(selected.name) : 'Not selected'}</strong></li>`;
+    }).join('');
+    const size = find('size'), sponge = find('sponge'), filling = find('filling'), frosting = find('frosting');
+    const price = size ? 'From ' + money(size.price) : '£—';
+    $('#sum-price').textContent = price;
+    $('#m-price').textContent = price;
+    const model = $('#cake-preview-model');
+    model.style.setProperty('--crumb',sponge ? sponge.crumb : '#f2ca83');
+    model.style.setProperty('--cream',filling ? filling.cream : '#fff5e4');
+    model.style.setProperty('--icing',frosting ? frosting.icing : '#efb9ce');
+    $('#cake-preview-deco').textContent = filling ? filling.icon : '♡';
+  }
+  function addCustomCake() {
+    const missing = groups.find(key => !find(key));
+    if (missing) {
+      $('#b-hint').textContent = 'Please choose your ' + labels[missing].toLowerCase() + ' before adding your cake.';
+      $('#s-' + missing).scrollIntoView({block:'start',behavior:'smooth'});
+      $('#b-' + missing + ' button').focus({preventScroll:true});
+      return;
+    }
+    const size = find('size'), sponge = find('sponge'), filling = find('filling'), frosting = find('frosting');
+    const design = $('#b-notes').value.trim();
+    const flavour = `Sponge: ${sponge.name} · Filling: ${filling.name} · Icing: ${frosting.name}`;
+    const item = {
+      id:'custom-' + size.id,
+      name:'Custom cake – ' + size.name,
+      flavour, design, customCake:true, price:size.price, qty:1
+    };
+    const existing = cart.find(i => i.customCake && i.id === item.id && i.flavour === item.flavour && i.design === item.design && i.price === item.price);
+    if (existing) existing.qty++; else cart.push(item);
+    orderDone = false;
+    $('#order-msg').textContent = '';
+    $('#b-hint').textContent = 'Your personalised cake has been added to your basket.';
+    renderCart();
+    openBasket();
+  }
+  $('#sum-add').addEventListener('click',addCustomCake);
+  $('#m-add').addEventListener('click',addCustomCake);
+  $('#cake-reset').addEventListener('click',() => {
+    groups.forEach(key => choice[key] = null);
+    $('#b-notes').value = '';
+    $('#b-hint').textContent = '';
+    updateCake();
+  });
+  updateCake();
 }
 
 renderCart();

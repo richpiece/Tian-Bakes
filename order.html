@@ -3,82 +3,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Order Now | Tian Bakes</title>
-<meta name="description" content="Design your own celebration cake: choose your size, sponge, filling and frosting. Made to order by Tian Bakes in Mitcham, delivered across South London.">
+<title>Design Your Cake | Tian Bakes</title>
+<meta name="description" content="Create your own celebration cake at Tian Bakes. Choose your cake size, sponge, filling and icing, then send your personalised order request.">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="favicon.png" sizes="180x180">
-<meta property="og:title" content="Order Now | Tian Bakes">
-<meta property="og:description" content="Design your own celebration cake: choose your sponge, filling and frosting.">
+<meta property="og:title" content="Design Your Cake | Tian Bakes">
+<meta property="og:description" content="Create your own celebration cake with Tian Bakes.">
 <meta property="og:image" content="https://www.tianbakes.co.uk/background.png">
 <meta property="og:type" content="website">
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@800&family=Dancing+Script:wght@700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Only the cake builder's design is customised here. */
+  :root { --cake-pink:#c52c72; --cake-deep:#71344e; --cake-ink:#3c2631; --cake-muted:#795f6d; --cake-border:#ebd9e1; }
+  #builder, #builder *, #cake-mobile, #cake-mobile * { box-sizing:border-box; }
+  #builder { background:#fff8fa; color:var(--cake-ink); font-family:"DM Sans",Arial,sans-serif; padding:30px 24px 64px; }
+  #builder button, #builder textarea, #cake-mobile button { font:inherit; }
+  #builder button, #cake-mobile button { cursor:pointer; }
+  #builder button:focus-visible, #builder a:focus-visible, #builder textarea:focus-visible, #cake-mobile button:focus-visible { outline:3px solid #a82a65; outline-offset:3px; }
+  .cake-shell { max-width:1240px; margin:auto; }
+  .cake-hero { display:grid; grid-template-columns:1.2fr .8fr; min-height:300px; border-radius:28px; overflow:hidden; background:linear-gradient(125deg,#fce5ee,#fff0eb); border:1px solid #f0d6df; }
+  .cake-hero-copy { padding:48px 44px; align-self:center; }
+  .cake-hero-copy .cake-script { color:#b53a72; font:700 28px "Dancing Script",cursive; margin:0 0 12px; }
+  #builder h1 { font:600 clamp(37px,4.3vw,60px)/1.06 "Playfair Display",Georgia,serif; letter-spacing:-.04em; color:#63304a; margin:0 0 17px; }
+  #builder h1 em { font-weight:500; }
+  .cake-hero-copy p:last-child { font-size:16px; line-height:1.65; color:#725365; max-width:450px; margin:0; }
+  .cake-hero-art { position:relative; isolation:isolate; min-height:270px; background:radial-gradient(ellipse at 50% 40%,#fff7ee 0%,#f7cbdc 75%); overflow:hidden; display:grid; place-items:center; }
+  .cake-hero-photo[hidden], .cake-choice-visual img[hidden] { display:none!important; }
+  .cake-hero-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:2; }
+  .cake-hero-art .cake-model { transform:scale(1.7); }
+  .cake-hero-spark { position:absolute; font-size:34px; color:#c25c8c; top:20%; left:18%; }
+  .cake-hero-spark:last-child { top:70%; left:78%; font-size:25px; }
+  .cake-steps { margin:22px 0 25px; padding:13px 16px; border:1px solid var(--cake-border); background:#fff; border-radius:18px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .cake-step { display:flex; align-items:center; justify-content:center; gap:9px; color:var(--cake-muted); text-decoration:none; font-weight:600; font-size:13px; min-height:34px; border-right:1px solid #f2e6eb; }
+  .cake-step:last-child { border:0; }
+  .cake-step-indicator { display:grid; place-items:center; border-radius:50%; width:25px; height:25px; font-size:12px; background:#f8e8ef; color:var(--cake-deep); flex:none; }
+  .cake-step.is-complete .cake-step-indicator { color:white; background:var(--cake-pink); }
+  .cake-step.is-complete { color:var(--cake-deep); }
+  .cake-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,340px); align-items:start; gap:25px; }
+  .cake-content { display:grid; gap:18px; min-width:0; }
+  .cake-panel, .cake-summary { background:white; border:1px solid var(--cake-border); border-radius:22px; padding:24px; box-shadow:0 5px 20px #873b5e08; }
+  .cake-panel { scroll-margin-top:100px; }
+  .cake-panel h2, .cake-summary h2 { font:600 26px/1.25 "Playfair Display",Georgia,serif; color:#63304a; margin:0 0 6px; }
+  .cake-subtitle { color:var(--cake-muted); font-size:13px; margin:0 0 18px; line-height:1.5; }
+  .cake-section-head { display:flex; gap:12px; align-items:flex-start; margin-bottom:16px; }
+  .cake-section-head .cake-subtitle { margin:0; }
+  .cake-number { border-radius:13px; flex:none; width:36px;height:36px; display:grid;place-items:center; font-weight:700; color:#ac356c; background:#fbe6ef; }
+  .cake-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .cake-pairings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .cake-pair { display:flex; gap:10px; min-width:0; align-items:center; text-align:left; border:1px solid #eddce4; background:#fff8fa; border-radius:14px; padding:11px; color:var(--cake-ink); }
+  .cake-pair:hover, .cake-pair[aria-pressed="true"] { border-color:var(--cake-pink); background:#fce8f0; }
+  .cake-pair-icon { width:43px;height:43px; border-radius:12px; background:white; display:grid; place-items:center; font-size:24px; flex:none; }
+  .cake-pair strong { font-size:13px; display:block; }
+  .cake-pair small { font-size:11px; color:var(--cake-muted); line-height:1.4; display:block; margin-top:3px; }
+  .cake-choice { min-width:0; width:100%; text-align:left; border:1.5px solid #eadce2; background:#fff; border-radius:16px; padding:8px 8px 12px; color:var(--cake-ink); position:relative; transition:border-color .15s,background-color .15s,box-shadow .15s; display:flex; flex-direction:column; }
+  .cake-choice:hover { border-color:#d984a9; box-shadow:0 3px 14px #b64e7f18; }
+  .cake-choice[aria-pressed="true"] { background:#fff4f8; border:2px solid var(--cake-pink); padding:7.5px 7.5px 11.5px; box-shadow:0 0 0 2px #f8d6e7; }
+  .cake-choice-visual { display:grid; place-items:center; width:100%; height:89px; border-radius:11px; position:relative; overflow:hidden; background:radial-gradient(ellipse at 50% 35%,#fffdf9,var(--tile,#f6dce6)); }
+  .cake-choice-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cake-choice-text { padding:10px 3px 0; display:block; }
+  .cake-choice-name { font-size:14px; font-weight:700; line-height:1.3; display:block; }
+  .cake-choice-meta { display:block; color:var(--cake-muted); font-size:11px; line-height:1.35; margin-top:4px; }
+  .cake-choice-price { display:block; font-size:13px; font-weight:700; color:var(--cake-pink); margin-top:7px; }
+  .cake-choice-check { position:absolute; right:13px; top:13px; width:21px; height:21px; background:#fff; border:1px solid #dbbfcd; border-radius:50%; display:grid;place-items:center; font-size:12px; color:transparent; z-index:1; box-shadow:0 1px 5px #6a364513; }
+  .cake-choice[aria-pressed="true"] .cake-choice-check { background:var(--cake-pink);border-color:var(--cake-pink);color:#fff; }
+  .cake-emoji { font-size:36px; filter:drop-shadow(0 5px 3px #71405319); }
+  /* Illustrated cross-section and swatches: they make the ingredient options recognisable even without photos. */
+  .cake-slice { --crumb:#edbf78; --cream:#fff8e7; display:block; width:76px;height:53px; position:relative; margin-top:9px; background:repeating-linear-gradient(to bottom,var(--crumb) 0 13px,var(--cream) 13px 19px); border-radius:4px 9px 9px 4px; box-shadow:7px 8px 0 -3px #5c323214,0 7px 7px #6a413526; transform:skewY(-7deg); }
+  .cake-slice:before { content:"";position:absolute;left:0;right:0;top:-10px;height:13px;background:var(--cream);border-radius:9px 13px 2px 2px;box-shadow:0 2px 0 #ffffff50 inset; }
+  .cake-slice:after { content:""; position:absolute; width:12px; height:100%; right:-7px;top:-4px;background:#5d2d2117;border-radius:0 6px 6px 0;transform:skewY(-30deg); }
+  .cake-model { --crumb:#f2ca83; --cream:#fff5e4; --icing:#efb9ce; display:block; position:relative; width:150px; height:110px; }
+  .cake-model .cake-plate { position:absolute; left:0; bottom:0; width:100%; height:21px;border-radius:50%;background:#fff8f2;box-shadow:0 4px 0 #dfc4cb,0 10px 20px #65374726; }
+  .cake-model .cake-layer { position:absolute; left:15px; right:15px; bottom:11px; height:73px; border-radius:0 0 50% 50% / 0 0 20% 20%; background:repeating-linear-gradient(to bottom,var(--crumb) 0 18px,var(--cream) 18px 25px); border-left:8px solid var(--icing); border-right:8px solid var(--icing); box-shadow:inset 0 -5px 0 #fff2,0 4px 0 #4c29321a; }
+  .cake-model .cake-top { position:absolute; left:15px;right:15px; bottom:73px;height:28px;border-radius:50%;background:var(--icing);box-shadow:inset 0 2px 4px #ffffff80,inset 0 -3px 0 #37243012; }
+  .cake-model .cake-deco { position:absolute;left:0;right:0;bottom:84px;text-align:center;font-size:27px;line-height:1; }
+  .cake-choice-visual .cake-model { transform:scale(.65); }
+  .cake-notes { display:block; width:100%; min-height:115px; padding:14px; color:var(--cake-ink); background:#fff9fb; border:1px solid var(--cake-border); border-radius:13px; resize:vertical; }
+  .cake-notes::placeholder { color:#8e7582; }
+  .cake-help { color:var(--cake-muted); font-size:12px; line-height:1.6; margin:10px 0 0; }
+  .cake-help a { color:#ad2f69; font-weight:600; text-decoration:underline; }
+  .cake-summary { position:sticky; top:84px; padding:21px; }
+  .cake-summary h2 { font-size:28px; }
+  .cake-preview { display:grid; place-items:center; height:170px; margin:14px 0 6px; border-radius:17px; background:radial-gradient(ellipse at 50% 35%,#fffdfa,#f7dce6); }
+  .cake-preview .cake-model { transform:scale(1.12); }
+  .cake-preview-caption { color:var(--cake-muted); font-size:11px; text-align:center; margin:0 0 13px; }
+  .cake-summary-list { list-style:none; padding:0; margin:0 0 15px; }
+  .cake-summary-list li { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #f1e5ec; font-size:13px; }
+  .cake-summary-list li > span { color:var(--cake-muted); white-space:nowrap; }
+  .cake-summary-list li > strong { text-align:right; overflow-wrap:anywhere; font-weight:600; }
+  .cake-summary-list li > strong.is-empty { font-weight:400; color:#977987; }
+  .cake-estimate { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:18px 0 6px; font-weight:700; }
+  .cake-estimate strong { font-size:clamp(18px,2vw,23px); white-space:nowrap; color:var(--cake-pink); letter-spacing:-.025em; }
+  .cake-summary .cake-help { margin:0 0 14px; }
+  .cake-primary { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:48px; padding:12px 15px; border:0; border-radius:999px; background:var(--cake-pink); color:white; font-weight:700!important; text-decoration:none; transition:background .15s; }
+  .cake-primary:hover { background:#a82461; }
+  .cake-status { color:#a72b54; font-size:13px; line-height:1.4; margin:8px 0 0; }
+  .cake-status:empty { display:none; }
+  .cake-reset { display:block; margin:12px auto 0; border:0; background:none; text-decoration:underline; color:#8f6478; font-size:12px!important; }
+  .cake-mobile { display:none; }
+  /* Responsive layout for the cake builder. */
+  @media(max-width:1050px) { .cake-layout { grid-template-columns:minmax(0,1fr) 290px; gap:16px; } .cake-panel { padding:19px; } .cake-hero-copy { padding:34px; } }
+  @media(max-width:850px) {
+    #builder { padding:16px 14px 118px; }
+    .cake-layout { grid-template-columns:minmax(0,1fr); }
+    .cake-summary { position:static; }
+    .cake-mobile { display:flex; z-index:900; position:fixed; bottom:0;left:0;right:0; gap:16px; align-items:center; justify-content:space-between; padding:12px 17px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--cake-border); box-shadow:0 -5px 24px #71344e17; font-family:"DM Sans",Arial,sans-serif; }
+    .cake-mobile-price { font-size:12px; color:var(--cake-muted); line-height:1.2; }
+    .cake-mobile-price strong { display:block; white-space:nowrap; font-size:19px; color:var(--cake-pink); }
+    .cake-mobile .cake-primary { max-width:265px; width:auto; flex:1; }
+    body:has(#cake-mobile) .contact-icons { bottom:96px; }
+  }
+  @media(max-width:550px) {
+    .cake-hero { grid-template-columns:1fr; border-radius:21px; }
+    .cake-hero-copy { padding:28px 23px; }
+    .cake-hero-art { min-height:176px; }
+    .cake-hero-art .cake-model { transform:scale(1.32); }
+    .cake-hero-copy p:last-child { font-size:14px; }
+    .cake-steps { padding:10px 3px; margin:15px 0; }
+    .cake-step { flex-direction:column; gap:4px; font-size:11px; }
+    .cake-step-indicator { width:24px;height:24px; }
+    .cake-panel,.cake-summary { padding:17px; border-radius:18px; }
+    .cake-panel h2 { font-size:23px; }
+    .cake-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .cake-pairings { grid-template-columns:1fr; }
+    .cake-choice-name { font-size:13px; }
+    .cake-choice-visual { height:82px; }
+  }
+  @media(prefers-reduced-motion:reduce) { #builder * { transition:none!important; } }
+</style>
 </head>
 <body class="bg-pink-50 font-sans text-gray-800">
-<main id="builder" class="pb-28 lg:pb-0">
-  <section class="bg-pink-100 py-10 px-6 text-center">
-    <h1 class="text-4xl font-bold text-pink-600">Order Now</h1>
-    <p class="cursive text-3xl text-pink-500 mt-1">Custom celebration cakes</p>
-    <p class="text-gray-700 mt-2 max-w-xl mx-auto">Made to order with love. Pick your size, sponge, filling and frosting, then add it to your basket.</p>
-  </section>
-
-  <div class="max-w-6xl mx-auto px-4 md:px-6 py-10 grid lg:grid-cols-3 gap-8">
-    <div class="lg:col-span-2 space-y-6">
-
-      <section class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
-        <h2 class="cursive text-3xl text-pink-600">Not sure? Start with a favourite</h2>
-        <p class="text-sm text-gray-600 mb-4">Tap a popular pairing and we'll fill in your choices. You can still change anything.</p>
-        <div id="b-pairings" class="grid sm:grid-cols-2 gap-2"></div>
-      </section>
-
-      <section id="s-size" class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
-        <h2 class="cursive text-3xl text-pink-600">1. Choose your size</h2>
-        <p class="text-sm text-gray-600 mb-4">Prices are a guide. We confirm the final price once we know your design.</p>
-        <div id="b-size" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-      </section>
-
-      <section id="s-sponge" class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
-        <h2 class="cursive text-3xl text-pink-600">2. Choose your sponge</h2>
-        <div id="b-sponge" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
-      </section>
-
-      <section id="s-filling" class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
-        <h2 class="cursive text-3xl text-pink-600">3. Choose your filling</h2>
-        <div id="b-filling" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
-      </section>
-
-      <section id="s-frosting" class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
-        <h2 class="cursive text-3xl text-pink-600">4. Choose your frosting</h2>
-        <div id="b-frosting" class="grid sm:grid-cols-3 gap-3 mt-3"></div>
-      </section>
-
-      <section class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
-        <h2 class="cursive text-3xl text-pink-600">5. Tell us about your design</h2>
-        <p class="text-sm text-gray-600 mb-3">Theme, colours, message on the cake, dietary needs such as vegan, and the occasion. After ordering you can send us inspiration photos on <a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="text-pink-600 underline">Instagram</a> or by email.</p>
-        <textarea id="b-notes" rows="4" class="field" placeholder="e.g. Pink and gold birthday cake, &quot;Happy 30th Sarah&quot; on top, vegan please"></textarea>
-        <p class="text-sm text-gray-600 mt-3">Something very different, or a wedding or corporate order? <a href="contact.html?type=Custom+cake" class="text-pink-600 underline font-semibold">Get in touch</a>.</p>
-      </section>
-    </div>
-
-    <aside class="lg:sticky lg:top-24 self-start">
-      <div class="bg-white rounded-2xl shadow-md border border-pink-100 p-5">
-        <h2 class="cursive text-3xl text-pink-600 mb-2">Your cake</h2>
-        <ul id="sum-list" class="text-sm mb-4"></ul>
-        <div class="flex justify-between items-baseline mb-1"><span class="font-semibold">Estimated price</span><span id="sum-price" class="text-2xl font-bold text-pink-600">£–</span></div>
-        <p class="text-xs text-gray-500 mb-4">We confirm the final price, delivery and availability by email.</p>
-        <button id="sum-add" type="button" class="w-full bg-pink-600 text-white px-6 py-3 rounded-full hover:bg-pink-700 transition font-semibold"><i class="fas fa-basket-shopping mr-1"></i> Add to basket</button>
-        <p id="b-hint" class="text-sm text-red-600 mt-2" role="status"></p>
+<main id="builder">
+  <div class="cake-shell">
+    <section class="cake-hero">
+      <div class="cake-hero-copy">
+        <p class="cake-script">Made with love, at Tian Bakes</p>
+        <h1>Your cake,<br><em>your way.</em></h1>
+        <p>Build a celebration cake that's uniquely yours. Pick your size, sponge, filling and icing, and tell us how you'd love it decorated.</p>
       </div>
-    </aside>
+      <div class="cake-hero-art" aria-hidden="true">
+        <span class="cake-hero-spark">✧</span>
+        <div class="cake-model"><span class="cake-plate"></span><span class="cake-layer"></span><span class="cake-top"></span><span class="cake-deco">🍓</span></div>
+        <span class="cake-hero-spark">✧</span>
+        <img src="gallery38.jpg" alt="" class="cake-hero-photo" onerror="this.hidden=true">
+      </div>
+    </section>
+
+    <nav class="cake-steps" aria-label="Cake builder progress">
+      <a class="cake-step" data-step="size" href="#s-size"><span class="cake-step-indicator">1</span> Size</a>
+      <a class="cake-step" data-step="sponge" href="#s-sponge"><span class="cake-step-indicator">2</span> Sponge</a>
+      <a class="cake-step" data-step="filling" href="#s-filling"><span class="cake-step-indicator">3</span> Filling</a>
+      <a class="cake-step" data-step="frosting" href="#s-frosting"><span class="cake-step-indicator">4</span> Icing</a>
+    </nav>
+
+    <div class="cake-layout">
+      <div class="cake-content">
+        <section class="cake-panel">
+          <h2>Fancy a flavour combination?</h2>
+          <p class="cake-subtitle">Choose a pairing to get started, or make up your own combination below.</p>
+          <div id="b-pairings" class="cake-pairings"></div>
+        </section>
+        <section id="s-size" class="cake-panel">
+          <div class="cake-section-head"><span class="cake-number" aria-hidden="true">1</span><div><h2>Choose your size</h2><p class="cake-subtitle">How many people are you celebrating with?</p></div></div>
+          <div id="b-size" class="cake-grid" role="group" aria-label="Cake size"></div>
+          <p class="cake-help">Need a different size? <a href="contact.html?type=Custom+cake">Get in touch for a quote.</a></p>
+        </section>
+        <section id="s-sponge" class="cake-panel">
+          <div class="cake-section-head"><span class="cake-number" aria-hidden="true">2</span><div><h2>Choose your sponge</h2><p class="cake-subtitle">Start with the perfect cake flavour.</p></div></div>
+          <div id="b-sponge" class="cake-grid" role="group" aria-label="Sponge flavour"></div>
+        </section>
+        <section id="s-filling" class="cake-panel">
+          <div class="cake-section-head"><span class="cake-number" aria-hidden="true">3</span><div><h2>Choose your filling</h2><p class="cake-subtitle">Something delicious between the layers.</p></div></div>
+          <div id="b-filling" class="cake-grid" role="group" aria-label="Filling"></div>
+        </section>
+        <section id="s-frosting" class="cake-panel">
+          <div class="cake-section-head"><span class="cake-number" aria-hidden="true">4</span><div><h2>Choose your icing</h2><p class="cake-subtitle">Pick the finishing touch for your cake.</p></div></div>
+          <div id="b-frosting" class="cake-grid" role="group" aria-label="Icing"></div>
+        </section>
+        <section id="s-design" class="cake-panel">
+          <div class="cake-section-head"><span class="cake-number" aria-hidden="true">5</span><div><h2>Make it yours</h2><p class="cake-subtitle">Tell us about your theme, colours, message, occasion and any dietary requirements or allergies.</p></div></div>
+          <label for="b-notes" class="cake-help" style="display:block;margin:0 0 7px;font-weight:600">Design notes (optional)</label>
+          <textarea id="b-notes" class="cake-notes" rows="4" maxlength="1500" placeholder='e.g. Pink and gold, “Happy 30th Sarah”, with flowers on top.'></textarea>
+          <p class="cake-help">Send inspiration photos by <a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener">Instagram</a> or <a href="mailto:tianbakes@outlook.com">email</a>. We'll confirm your design, dietary needs and final quote with you.</p>
+        </section>
+      </div>
+
+      <aside class="cake-summary" aria-label="Your cake summary">
+        <h2>Your cake</h2>
+        <p class="cake-subtitle" id="cake-progress" aria-live="polite">0 of 4 choices made</p>
+        <div class="cake-preview" aria-hidden="true">
+          <div class="cake-model" id="cake-preview-model"><span class="cake-plate"></span><span class="cake-layer"></span><span class="cake-top"></span><span class="cake-deco" id="cake-preview-deco">♡</span></div>
+        </div>
+        <p class="cake-preview-caption">Illustrative flavour preview</p>
+        <ul id="sum-list" class="cake-summary-list"></ul>
+        <div class="cake-estimate"><span>Starting estimate</span><strong id="sum-price">£—</strong></div>
+        <p class="cake-help">Based on your cake size. Your final design, ingredients, delivery and availability will be confirmed by Tian Bakes before payment.</p>
+        <button id="sum-add" type="button" class="cake-primary"><i class="fas fa-basket-shopping" aria-hidden="true"></i> Add to basket</button>
+        <p id="b-hint" class="cake-status" role="status"></p>
+        <button id="cake-reset" type="button" class="cake-reset">Clear selections</button>
+      </aside>
+    </div>
   </div>
 </main>
-
-<div class="lg:hidden fixed bottom-0 inset-x-0 z-[900] bg-white border-t border-pink-100 shadow-[0_-4px_12px_rgba(0,0,0,.08)] px-4 py-3 flex items-center justify-between gap-4">
-  <div><p class="text-xs text-gray-500">Estimated price</p><p id="m-price" class="text-xl font-bold text-pink-600">£–</p></div>
-  <button id="m-add" type="button" class="bg-pink-600 text-white px-6 py-3 rounded-full hover:bg-pink-700 font-semibold"><i class="fas fa-basket-shopping mr-1"></i> Add to basket</button>
+<div class="cake-mobile" id="cake-mobile">
+  <div class="cake-mobile-price">Starting estimate<strong id="m-price">£—</strong></div>
+  <button id="m-add" class="cake-primary" type="button"><i class="fas fa-basket-shopping" aria-hidden="true"></i> Add to basket</button>
 </div>
+<noscript><p style="padding:20px;background:white;text-align:center">Please enable JavaScript to customise your cake, or <a href="contact.html?type=Custom+cake">contact us directly</a>.</p></noscript>
 <script src="site.js"></script>
 </body>
 </html>
