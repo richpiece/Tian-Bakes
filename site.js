@@ -41,14 +41,14 @@ const GALLERY_FILES = [
   'gallery9.jpg','twotiercake.png','mia.jpg','gallery10.png',
   'gallery11.jpg','gallery12.jpg','gallery13.png','gallery14.jpg',
   'gallery15.jpg','gallery16.png','gallery5.png','gallery17.jpg',
-  'gallery19.jpg','gallery20.jpg','gallery21.jpg',
+  'gallery19.jpg','gallery20.jpg','gallery21.jpg','gallery22.jpg',
   // add more filenames here, e.g. 'gallery11.png',
 ];
 
 /* ===== REVIEWS: edit the badge numbers, add or remove reviews ===== */
 const REVIEW_INFO = {
   rating: '5.0',
-  count: 35,
+  count: 37,
   url: 'https://www.google.com/maps/place/Tian+Bakes/@51.526407,-0.1015987,11z/data=!4m8!3m7!1s0x60447702710f01ef:0x828c3d82c6e39196!8m2!3d51.526407!4d-0.1015987!9m1!1b1!16s%2Fg%2F11xgq6wyjq?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D'   // paste your Google reviews link here
 };
 const REVIEWS = [
