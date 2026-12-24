@@ -19,7 +19,7 @@
 <body class="bg-pink-50 font-sans text-gray-800">
 <main>
 <section class="bg-pink-100 py-10 px-6 text-center">
-  <h1 class="text-4xl font-bold text-pink-600">Get in Touch</h1>
+  <h1 class="script-title text-5xl" style="font-family:'Dancing Script',cursive;font-weight:700;color:#b53a72">Get in Touch</h1>
   <p class="text-gray-700 mt-2">Custom cake, corporate order or a question? Tell us what you need.</p>
 </section>
 <section class="py-14 px-6 bg-pink-50">
@@ -41,6 +41,10 @@
           <label class="block text-sm font-semibold">Quantity<input type="number" name="quantity" min="1" value="1" class="field mt-1 font-normal"></label>
           <label class="block text-sm font-semibold">Date needed<input type="date" name="date_needed" class="field mt-1 font-normal"></label>
         </div>
+      </div>
+      <div id="enq-wedding" class="grid grid-cols-2 gap-3 hidden">
+        <label class="block text-sm font-semibold">Wedding venue<input type="text" name="venue" placeholder="Venue name or area" class="field mt-1 font-normal"></label>
+        <label class="block text-sm font-semibold">Number of guests<input type="number" name="guests" min="1" placeholder="e.g. 80" class="field mt-1 font-normal"></label>
       </div>
       <textarea name="message" rows="4" placeholder="Flavours, theme, colours, logo, dietary needs, delivery postcode…" required class="field"></textarea>
       <button type="submit" class="w-full bg-pink-600 text-white px-6 py-3 rounded hover:bg-pink-700 transition font-semibold">Send enquiry</button>
