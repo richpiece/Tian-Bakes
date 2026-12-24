@@ -37,10 +37,10 @@ const ENQ = {
 /* ===== GALLERY: add a new photo by adding its filename here ===== */
 const GALLERY_FILES = [
   'gallery1.png','gallery2.png','gallery3.png','gallery4.png',
-  'gallery5.png','gallery6.png','gallery7.png','gallery8.png',
+  'gallery18.jpg','gallery6.png','gallery7.png','gallery8.png',
   'gallery9.jpg','twotiercake.png','mia.jpg','gallery10.png',
   'gallery11.jpg','gallery12.jpg','gallery13.png','gallery14.jpg',
-  'gallery15.jpg','gallery16.png'
+  'gallery15.jpg','gallery16.png','gallery5.png','gallery17.jpg',
   // add more filenames here, e.g. 'gallery11.png',
 ];
 
