@@ -251,6 +251,16 @@
   }
 
 </style>
+
+<style id="tianbakes-mobile-flyer-fallback">
+  /* Mobile-only fallback: render the embedded flyer as a real image element.
+     Desktop keeps the original CSS background crop exactly as before. */
+  .flyer-crop-mobile { display:none; }
+  @media (max-width:850px) {
+    #builder .flyer-crop { position:relative; overflow:hidden; background-image:none !important; }
+    #builder .flyer-crop-mobile { display:block; position:absolute; max-width:none; object-fit:fill; }
+  }
+</style>
 </head>
 <body class="bg-pink-50 font-sans text-gray-800">
 <main id="builder">
@@ -338,6 +348,6 @@
   <button id="m-add" class="cake-primary" type="button"><i class="fas fa-basket-shopping" aria-hidden="true"></i> Add to basket</button>
 </div>
 <noscript><p style="padding:20px;background:white;text-align:center">Please enable JavaScript to customise your cake, or <a href="contact.html?type=Custom+cake">contact us directly</a>.</p></noscript>
-<script src="site.js?v=20261224-restore-known-good3"></script>
+<script src="site.js?v=20261224-mobile-img-fallback1"></script>
 </body>
 </html>

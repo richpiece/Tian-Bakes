@@ -490,6 +490,13 @@ if ($('#builder')) {
     if (id === 'tiered') cake = layer(24,30,52,32) + layer(32,10,36,24);
     return `<span class="size-cake-art"><svg viewBox="0 0 100 80" role="img" aria-label="${id === 'tiered' ? 'Two-tier' : id === 'ten' ? 'Large 10-inch' : id === 'eight' ? 'Medium 8-inch' : 'Small 6-inch'} cake illustration"><path d="M12 66 Q50 76 88 66" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>${cake}<path d="M48 10 q2 -5 4 0 q2 5 4 0" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/></svg></span>`;
   }
+  // Mobile fallback: use a real <img> sourced from the same embedded flyer.
+  // The desktop background-image rendering remains unchanged.
+  const FLYER_IMAGE_SRC = (() => {
+    const value = getComputedStyle(document.querySelector('#builder')).getPropertyValue('--flyer-image').trim();
+    const match = value.match(/^url\([\"']?(.*?)[\"']?\)$/);
+    return match ? match[1] : '';
+  })();
   // Crop coordinates refer to the unmodified 1170 × 1873 flyer embedded in order.html.
   // CSS clips the original photograph to the exact rectangle without changing the image.
   const FLYER_CROPS = {
@@ -500,7 +507,7 @@ if ($('#builder')) {
   };
   function flyerCrop(group,index) {
     const [x,y,w,h] = FLYER_CROPS[group][index];
-    return `<span class="flyer-crop" aria-hidden="true" style="--crop-ratio:${w}/${h};--crop-width:${1170/w*100}%;--crop-height:${1873/h*100}%;--crop-x:${x/(1170-w)*100}%;--crop-y:${y/(1873-h)*100}%"></span>`;
+    return `<span class="flyer-crop" aria-hidden="true" style="--crop-ratio:${w}/${h};--crop-width:${1170/w*100}%;--crop-height:${1873/h*100}%;--crop-x:${x/(1170-w)*100}%;--crop-y:${y/(1873-h)*100}%"><img class="flyer-crop-mobile" src="${FLYER_IMAGE_SRC}" alt="" aria-hidden="true" style="width:${1170/w*100}%;height:${1873/h*100}%;left:${-x/w*100}%;top:${-y/h*100}%"></span>`;
   }
   function visual(key,opt) {
     if (key === 'size') return sizeIllustration(opt.id);
