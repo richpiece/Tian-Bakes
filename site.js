@@ -41,6 +41,7 @@ const GALLERY_FILES = [
   'gallery9.jpg','twotiercake.png','mia.jpg','gallery10.png',
   'gallery11.jpg','gallery12.jpg','gallery13.png','gallery14.jpg',
   'gallery15.jpg','gallery16.png','gallery5.png','gallery17.jpg',
+  'gallery19.jpg','gallery20.jpg','gallery21.jpg',
   // add more filenames here, e.g. 'gallery11.png',
 ];
 
