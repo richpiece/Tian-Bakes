@@ -146,13 +146,16 @@ const LAYOUT_TOP = `
 </div>`;
 
 const LAYOUT_BOTTOM = `
-<footer class="bg-pink-600 text-white py-10 px-6">
-  <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-8 text-center sm:text-left">
-    <div><img src="logo.png" alt="Tian Bakes Logo" class="h-14 mx-auto sm:mx-0 mb-3"><p class="text-pink-100 text-sm">Handcrafted cakes, cupcakes and cake slices, baked fresh in Mitcham and delivered across South London.</p><p class="text-pink-100 text-sm mt-2"><i class="fas fa-star text-yellow-300"></i> 5★ Food Hygiene rating</p></div>
-    <div><h3 class="font-bold mb-2">Pages</h3><ul class="space-y-1 text-pink-100 text-sm">${NAV.map(([l,h]) => `<li><a href="${h}" class="hover:text-white">${l}</a></li>`).join('')}</ul></div>
-    <div><h3 class="font-bold mb-2">Get in touch</h3><ul class="space-y-1 text-pink-100 text-sm"><li>CR4 Mitcham, London</li><li><a href="mailto:tianbakes@outlook.com" class="hover:text-white">tianbakes@outlook.com</a></li><li><a href="tel:+447555207967" class="hover:text-white">+44 7555 207967</a></li><li><a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a> · <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" class="hover:text-white">Facebook</a></li></ul></div>
+<footer class="bg-pink-600 text-white py-5 px-5 md:py-6">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-center sm:text-left items-center">
+    <div><img src="logo.png" alt="Tian Bakes Logo" class="h-11 mx-auto sm:mx-0 mb-2"><p class="text-pink-100 text-xs leading-relaxed">Handcrafted cakes, cupcakes and cake slices, baked fresh in Mitcham and delivered across South London.</p><p class="text-pink-100 text-xs mt-1"><i class="fas fa-star text-yellow-300"></i> 5★ Food Hygiene rating</p></div>
+    <div><h3 class="font-bold text-sm mb-1">Explore</h3><ul class="space-y-0.5 text-pink-100 text-xs">${NAV.map(([l,h]) => `<li><a href="${h}" class="hover:text-white">${l}</a></li>`).join('')}</ul></div>
+    <div><h3 class="font-bold text-sm mb-1">Get in touch</h3><ul class="space-y-0.5 text-pink-100 text-xs"><li>CR4 Mitcham, London</li><li><a href="mailto:tianbakes@outlook.com" class="hover:text-white">tianbakes@outlook.com</a></li><li><a href="tel:+447555207967" class="hover:text-white">+44 7555 207967</a></li><li><a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a> · <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" class="hover:text-white">Facebook</a></li></ul></div>
   </div>
-  <p class="text-center text-pink-100 text-sm mt-8">© 2025 Tian Bakes | Bespoke Cakes and Bakes</p>
+  <div class="max-w-5xl mx-auto mt-4 pt-3 border-t border-pink-400/60 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <p class="text-pink-100 text-[11px]">© 2026 Tian Bakes · Bespoke Cakes and Bakes</p>
+    <div class="flex flex-wrap justify-center gap-2 text-[11px]"><a href="privacy-policy.html" class="rounded-full border border-pink-200/70 px-3 py-1 hover:bg-pink-700">Privacy Policy &amp; Cookies</a><a href="terms.html" class="rounded-full border border-pink-200/70 px-3 py-1 hover:bg-pink-700">Terms &amp; Conditions</a></div>
+  </div>
 </footer>
 <div class="contact-icons">
   <a href="mailto:tianbakes@outlook.com" aria-label="Email us"><i class="fas fa-envelope"></i></a>
