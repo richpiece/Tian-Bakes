@@ -144,13 +144,13 @@
     .cake-choice-visual { height:82px; }
   }
   @media(prefers-reduced-motion:reduce) { #builder * { transition:none!important; } }
-  /* Exact photographic details from Tian Bakes' supplied flyer; embedded so no separate upload is required. */
-  #builder { --flyer-image:url("cake-options-flyer.jpg"); }
+  /* Crop the flyer with a real image element for reliable mobile rendering. */
   #b-sponge, #b-filling { grid-template-columns:repeat(4,minmax(0,1fr)); }
   #b-sponge .cake-choice-visual, #b-filling .cake-choice-visual, #b-frosting .cake-choice-visual {
     display:flex; justify-content:center; align-items:center; height:auto; background:#fcf2f4;
   }
-  .flyer-crop { display:block; width:100%; aspect-ratio:var(--crop-ratio); background-image:var(--flyer-image); background-repeat:no-repeat; background-size:var(--crop-width) var(--crop-height); background-position:var(--crop-x) var(--crop-y); border-radius:10px; }
+  .flyer-crop { display:block; position:relative; width:100%; aspect-ratio:var(--crop-ratio); overflow:hidden; border-radius:10px; background:#fcf2f4; }
+  .flyer-crop img { position:absolute; display:block; max-width:none!important; width:calc(1170 / var(--crop-w) * 100%); height:calc(1873 / var(--crop-h) * 100%); left:calc(var(--crop-x) / var(--crop-w) * -100%); top:calc(var(--crop-y) / var(--crop-h) * -100%); object-fit:fill; }
   #b-sponge .flyer-crop { max-width:150px; }
   #b-filling .flyer-crop { max-width:145px; }
   #b-frosting .flyer-crop { max-width:172px; }
@@ -338,6 +338,6 @@
   <button id="m-add" class="cake-primary" type="button"><i class="fas fa-basket-shopping" aria-hidden="true"></i> Add to basket</button>
 </div>
 <noscript><p style="padding:20px;background:white;text-align:center">Please enable JavaScript to customise your cake, or <a href="contact.html?type=Custom+cake">contact us directly</a>.</p></noscript>
-<script src="site.js?v=20261224-size-fix2"></script>
+<script src="site.js?v=20261224-mobile-img-fix3"></script>
 </body>
 </html>

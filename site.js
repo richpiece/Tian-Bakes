@@ -500,7 +500,7 @@ if ($('#builder')) {
   };
   function flyerCrop(group,index) {
     const [x,y,w,h] = FLYER_CROPS[group][index];
-    return `<span class="flyer-crop" aria-hidden="true" style="--crop-ratio:${w}/${h};--crop-width:${1170/w*100}%;--crop-height:${1873/h*100}%;--crop-x:${x/(1170-w)*100}%;--crop-y:${y/(1873-h)*100}%"></span>`;
+    return `<span class="flyer-crop" aria-hidden="true" style="--crop-ratio:${w}/${h};--crop-x:${x};--crop-y:${y};--crop-w:${w};--crop-h:${h}"><img src="cake-options-flyer.jpg" alt="" loading="eager" decoding="async"></span>`;
   }
   function visual(key,opt) {
     if (key === 'size') return sizeIllustration(opt.id);
