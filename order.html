@@ -154,7 +154,33 @@
   #b-sponge .flyer-crop { max-width:150px; }
   #b-filling .flyer-crop { max-width:145px; }
   #b-frosting .flyer-crop { max-width:172px; }
+  /* Keep ingredient thumbnails compact, like the flavour-pairing photos. */
+  #b-sponge, #b-filling { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #b-frosting { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #b-sponge .cake-choice-visual,
+  #b-filling .cake-choice-visual,
+  #b-frosting .cake-choice-visual {
+    width:100%; max-width:150px; height:auto; aspect-ratio:145/155;
+    margin:0 auto; display:grid; place-items:center; overflow:hidden;
+  }
+  #b-sponge .flyer-crop,
+  #b-filling .flyer-crop,
+  #b-frosting .flyer-crop { width:100%; height:100%; aspect-ratio:145/155; }
+  .cake-choice { align-items:center; }
+  .cake-choice-text { width:100%; }
   .cake-pair-photo { width:80px; flex:0 0 80px; }
+  .cake-upload { margin-top:16px; padding:16px; border:1px dashed #d9a9bf; border-radius:14px; background:#fff9fb; }
+  .cake-upload-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:999px; background:#f8e6ee; color:#8f2859; font-weight:700; cursor:pointer; }
+  .cake-upload-button:hover { background:#f3d6e3; }
+  .cake-upload-help { color:var(--cake-muted); font-size:12px; margin:8px 0 0; }
+  .cake-photo-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:13px; }
+  .cake-photo-item { position:relative; min-width:0; }
+  .cake-photo-item img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; border:1px solid var(--cake-border); }
+  .cake-photo-remove { position:absolute; top:5px; right:5px; width:27px; height:27px; border:0; border-radius:50%; background:#fff; color:#7b294e; box-shadow:0 1px 5px #0002; font-weight:700; }
+  .cake-photo-name { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; color:var(--cake-muted); margin-top:4px; }
+  @media(max-width:850px) and (min-width:551px) {
+    #b-sponge,#b-filling,#b-frosting { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
   .cake-pair { min-height:100px; }
   .cake-choice-visual { pointer-events:none; }
   @media(max-width:850px) and (min-width:551px) { #b-sponge,#b-filling { grid-template-columns:repeat(3,minmax(0,1fr)); } }
@@ -164,6 +190,30 @@
     #b-filling .flyer-crop { max-width:140px; }
     #b-frosting .flyer-crop { max-width:150px; }
   }
+
+  /* Final thumbnail sizing: consistent, compact photo tiles across steps 2–4. */
+  #b-sponge, #b-filling, #b-frosting { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #b-sponge .cake-choice-visual,
+  #b-filling .cake-choice-visual,
+  #b-frosting .cake-choice-visual {
+    width:100%; max-width:150px; height:auto; aspect-ratio:145/155;
+    margin:0 auto; display:block; overflow:hidden;
+  }
+  #b-sponge .flyer-crop,
+  #b-filling .flyer-crop,
+  #b-frosting .flyer-crop {
+    width:100%; height:100%; aspect-ratio:145/155;
+  }
+  @media(max-width:850px) and (min-width:551px) {
+    #b-sponge,#b-filling,#b-frosting { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
+  @media(max-width:550px) {
+    #b-sponge,#b-filling,#b-frosting { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #b-sponge .cake-choice-visual,
+    #b-filling .cake-choice-visual,
+    #b-frosting .cake-choice-visual { max-width:150px; }
+  }
+
 </style>
 </head>
 <body class="bg-pink-50 font-sans text-gray-800">
@@ -218,7 +268,15 @@
           <div class="cake-section-head"><span class="cake-number" aria-hidden="true">5</span><div><h2>Make it yours</h2><p class="cake-subtitle">Tell us about your theme, colours, message, occasion and any dietary requirements or allergies.</p></div></div>
           <label for="b-notes" class="cake-help" style="display:block;margin:0 0 7px;font-weight:600">Design notes (optional)</label>
           <textarea id="b-notes" class="cake-notes" rows="4" maxlength="1500" placeholder='e.g. Pink and gold, “Happy 30th Sarah”, with flowers on top.'></textarea>
-          <p class="cake-help">Send inspiration photos by <a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener">Instagram</a> or <a href="mailto:tianbakes@outlook.com">email</a>. We'll confirm your design, dietary needs and final quote with you.</p>
+          <div class="cake-upload">
+            <p style="font-weight:700;color:var(--cake-deep);margin:0 0 9px">Have inspiration photos?</p>
+            <label for="b-photos" class="cake-upload-button"><i class="fas fa-camera" aria-hidden="true"></i> Add your photos</label>
+            <input id="b-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <p class="cake-upload-help">Upload up to 3 photos (JPG, PNG or WEBP). These will be sent with your cake enquiry.</p>
+            <div id="b-photo-list" class="cake-photo-list" aria-live="polite"></div>
+            <p id="b-photo-hint" class="cake-status" role="status"></p>
+          </div>
+          <p class="cake-help">We'll confirm your design, dietary needs and final quote with you.</p>
         </section>
       </div>
 
@@ -244,6 +302,6 @@
   <button id="m-add" class="cake-primary" type="button"><i class="fas fa-basket-shopping" aria-hidden="true"></i> Add to basket</button>
 </div>
 <noscript><p style="padding:20px;background:white;text-align:center">Please enable JavaScript to customise your cake, or <a href="contact.html?type=Custom+cake">contact us directly</a>.</p></noscript>
-<script src="site.js?v=20261224-flyer3"></script>
+<script src="site.js?v=20261224-layout-upload1"></script>
 </body>
 </html>

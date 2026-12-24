@@ -215,6 +215,7 @@ function payUrl(amount) {
 
 /* ===== basket (saved in the browser, shared by every page) ===== */
 let cart = [], orderDone = false, payAfter = false;
+let selectedCakePhotos = [];
 try { cart = JSON.parse(localStorage.getItem('tb_cart')) || []; } catch(e) {}
 const save = () => { try { localStorage.setItem('tb_cart', JSON.stringify(cart)); } catch(e) {} };
 const total = () => cart.reduce((s, i) => s + i.price * i.qty, 0);
@@ -271,16 +272,25 @@ $('#order-form').addEventListener('submit', async e => {
   const custom = hasCustomCake();
   const amount = deposit(), url = custom ? null : payUrl(amount), wantsPay = payAfter && !custom; payAfter = false;
   const win = wantsPay && url ? window.open('', '_blank') : null;
+  const photoNames = selectedCakePhotos.map(file => file.name);
   const lines = cart.map(i => `${i.qty} x ${i.name} (${i.flavour}) = ${i.customCake ? 'Starting estimate: ' : ''}${money(i.price * i.qty)}${i.design ? '\nDesign notes: ' + i.design : ''}`).join('\n\n');
   const msg = $('#order-msg'); msg.textContent = 'Sending…'; msg.className = 'text-sm mt-2 text-gray-600';
   try {
-    const r = await fetch(CONFIG.formspree, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
-      body: JSON.stringify({_subject:'New basket order', _replyto:d.email, ...d, order:lines, total:(custom ? 'Starting estimate: ' : '') + money(total()), suggested_deposit:custom ? 'To be confirmed with final quote' : money(amount), deposit_requested: wantsPay ? 'Yes' : 'No'})});
+    const payload = new FormData(f);
+    payload.append('_subject','New basket order');
+    payload.append('_replyto',d.email);
+    payload.append('order',lines);
+    payload.append('total',(custom ? 'Starting estimate: ' : '') + money(total()));
+    payload.append('suggested_deposit',custom ? 'To be confirmed with final quote' : money(amount));
+    payload.append('deposit_requested',wantsPay ? 'Yes' : 'No');
+    if (photoNames.length) payload.append('inspiration_photo_filenames',photoNames.join(', '));
+    selectedCakePhotos.forEach((file,index) => payload.append(`inspiration_photo_${index+1}`,file,file.name));
+    const r = await fetch(CONFIG.formspree, {method:'POST', headers:{Accept:'application/json'}, body:payload});
     if (!r.ok) throw 0;
     if (win) win.location = url;
     msg.innerHTML = 'Thank you! We\'ll confirm your order by email shortly.' + (wantsPay && !url ? ' We\'ll send you a deposit payment link.' : '') + (custom ? ' We will send your final quote and deposit instructions once we confirm your design.' : !wantsPay ? ' We will confirm any deposit instructions by email.' : '');
     msg.className = 'text-sm mt-2 text-green-700 font-semibold';
-    cart = []; orderDone = true; f.reset(); renderCart();
+    cart = []; orderDone = true; f.reset(); selectedCakePhotos = []; $('#b-photo-list').innerHTML = ''; $('#b-photos').disabled = false; $('#b-photo-hint').textContent = ''; renderCart();
   } catch (err) {
     if (win) win.close();
     msg.textContent = 'Something went wrong. Please email tianbakes@outlook.com or call +44 7555 207967.';
@@ -574,12 +584,49 @@ if ($('#builder')) {
   }
   $('#sum-add').addEventListener('click',addCustomCake);
   $('#m-add').addEventListener('click',addCustomCake);
+
+  const photoInput = $('#b-photos');
+  const photoList = $('#b-photo-list');
+  const photoHint = $('#b-photo-hint');
+  function renderCakePhotoPreviews() {
+    if (!photoList) return;
+    photoList.innerHTML = selectedCakePhotos.map((file,index) => {
+      const url = URL.createObjectURL(file);
+      return `<div class="cake-photo-item">
+        <img src="${url}" alt="Inspiration photo ${index+1}">
+        <button type="button" class="cake-photo-remove" data-remove-photo="${index}" aria-label="Remove ${esc(file.name)}">×</button>
+        <span class="cake-photo-name" title="${esc(file.name)}">${esc(file.name)}</span>
+      </div>`;
+    }).join('');
+    if (photoInput) photoInput.disabled = selectedCakePhotos.length >= 3;
+    if (photoHint) photoHint.textContent = selectedCakePhotos.length ? `${selectedCakePhotos.length} of 3 photos added.` : '';
+  }
+  photoInput.addEventListener('change',() => {
+    const incoming = [...photoInput.files];
+    const valid = incoming.filter(file => file.type.startsWith('image/'));
+    const room = 3 - selectedCakePhotos.length;
+    if (valid.length > room) photoHint.textContent = 'You can add a maximum of 3 photos.';
+    else photoHint.textContent = '';
+    selectedCakePhotos = selectedCakePhotos.concat(valid.slice(0,Math.max(0,room)));
+    photoInput.value = '';
+    renderCakePhotoPreviews();
+  });
+  photoList.addEventListener('click',e => {
+    const remove = e.target.closest('[data-remove-photo]');
+    if (!remove) return;
+    selectedCakePhotos.splice(Number(remove.dataset.removePhoto),1);
+    renderCakePhotoPreviews();
+  });
+
   $('#cake-reset').addEventListener('click',() => {
     groups.forEach(key => choice[key] = null);
     $('#b-notes').value = '';
+    selectedCakePhotos = [];
+    renderCakePhotoPreviews();
     $('#b-hint').textContent = '';
     updateCake();
   });
+  renderCakePhotoPreviews();
   updateCake();
 }
 
