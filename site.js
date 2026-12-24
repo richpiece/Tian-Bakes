@@ -9,13 +9,14 @@ const CONFIG = {
 /* ===== PRODUCTS: edit names, prices, photos ===== */
 const FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel','Vegan chocolate'];
 const PRODUCTS = [
-  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'gallery38.jpg',flav:FLAVOURS},
-  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'diwali.png',flav:FLAVOURS},
-  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'twotiercake.png',flav:FLAVOURS},
-  {id:'u1',cat:'cupcakes',name:'Box of 12 cupcakes',desc:'Buttercream topped, decorated to your theme. Minimum order 12.',price:30,img:'gallery2.png',flav:FLAVOURS},
-  {id:'u2',cat:'cupcakes',name:'Box of 24 cupcakes',desc:'Ideal for parties and school events.',price:56,img:'gallery6.png',flav:FLAVOURS},
-  {id:'s1',cat:'slices',name:'Box of 6 cake slices',desc:'Generous slices from our full-size cakes.',price:35,img:'cakeslice6.jpg',flav:['Mixed selection',...FLAVOURS]},
-  {id:'s2',cat:'slices',name:'Box of 12 cake slices',desc:'Share the variety with friends or the office.',price:60,img:'cakeslice12.jpg',flav:['Mixed selection',...FLAVOURS]},
+  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'gallery38.jpg',art:'six',flav:FLAVOURS},
+  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'diwali.png',art:'eight',flav:FLAVOURS},
+  {id:'c4',cat:'cakes',name:'Celebration cake (10")',desc:'Serves 20–24. A generous centrepiece for larger celebrations.',price:90,img:'gallery38.jpg',art:'ten',flav:FLAVOURS},
+  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'twotiercake.png',art:'tiered',flav:FLAVOURS},
+  {id:'u1',cat:'cupcakes',name:'Box of 12 cupcakes',desc:'Buttercream topped, decorated to your theme. Minimum order 12.',price:30,img:'gallery2.png',art:'cupcakes12',flav:FLAVOURS},
+  {id:'u2',cat:'cupcakes',name:'Box of 24 cupcakes',desc:'Ideal for parties and school events.',price:56,img:'gallery6.png',art:'cupcakes24',flav:FLAVOURS},
+  {id:'s1',cat:'slices',name:'Box of 6 cake slices',desc:'Generous slices from our full-size cakes.',price:35,img:'cakeslice6.jpg',art:'slices6',flav:['Mixed selection',...FLAVOURS]},
+  {id:'s2',cat:'slices',name:'Box of 12 cake slices',desc:'Share the variety with friends or the office.',price:60,img:'cakeslice12.jpg',art:'slices12',flav:['Mixed selection',...FLAVOURS]},
   {id:'k1',cat:'corporate',name:'Branded cupcakes (24+)',desc:'Your logo and colours on every cupcake.',price:null,img:'corporate.jpeg',enq:'Branded cupcakes'},
   {id:'k2',cat:'corporate',name:'Corporate celebration cake',desc:'Launches, milestones and client gifts.',price:null,img:'gallery8.png',enq:'Corporate celebration cake'},
   {id:'k3',cat:'corporate',name:'Office treat boxes',desc:'Mixed cupcakes or slices for your team.',price:null,img:'gallery4.png',enq:'Office treat boxes'}
@@ -330,13 +331,66 @@ if (slides.length) { let cur = 0; setInterval(() => {
 }, 4000); }
 
 /* ===== page: shop ===== */
+
+/* ===== SHOP PRODUCT ART: matching Tian Bakes cake-builder SVG style ===== */
+function shopProductArt(kind) {
+  // Match the cake-builder artwork: fine berry-pink outlines, pale blush tops,
+  // white icing, a small plate/tray line and generous whitespace.
+  const stroke = '#a94d78', fill = '#fffafd', blush = '#f7d8e5';
+  const layer = (x,y,w,h) =>
+    `<path d="M${x} ${y+8} Q${x} ${y} ${x+8} ${y} H${x+w-8} Q${x+w} ${y} ${x+w} ${y+8} V${y+h-5} Q${x+w/2} ${y+h+3} ${x} ${y+h-5} Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><ellipse cx="${x+w/2}" cy="${y+7}" rx="${w/2}" ry="7" fill="${blush}" stroke="${stroke}" stroke-width="2"/><path d="M${x+5} ${y+h-13} q5 7 10 0 q5 7 10 0 q5 7 10 0" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
+  const cakeSizes = {
+    six: layer(29,34,42,29),
+    eight: layer(22,26,56,37),
+    ten: layer(15,18,70,45),
+    tiered: layer(24,30,52,32) + layer(32,10,36,24)
+  };
+  let art = '';
+  if (cakeSizes[kind]) {
+    art = `<path d="M12 66 Q50 76 88 66" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>${cakeSizes[kind]}<path d="M48 10 q2 -5 4 0 q2 5 4 0" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/>`;
+  } else if (kind === 'cupcakes12' || kind === 'cupcakes24') {
+    const count = kind === 'cupcakes12' ? 12 : 24;
+    const cols = kind === 'cupcakes12' ? 4 : 6;
+    const rows = count / cols;
+    const stepX = kind === 'cupcakes12' ? 15 : 11.5;
+    const stepY = kind === 'cupcakes12' ? 14 : 10.5;
+    const sx = kind === 'cupcakes12' ? 0.34 : 0.25;
+    const startX = 50 - ((cols-1)*stepX)/2;
+    const startY = kind === 'cupcakes12' ? 28 : 26;
+    let cupcakes = '';
+    for (let r=0; r<rows; r++) for (let c=0; c<cols; c++) {
+      const x = startX+c*stepX, y = startY+r*stepY;
+      cupcakes += `<g transform="translate(${x} ${y}) scale(${sx})"><path d="M-12 0 L-9 17 Q0 20 9 17 L12 0 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/><path d="M-13 1 Q-17 -4 -11 -8 Q-12 -16 -3 -15 Q0 -23 7 -17 Q16 -17 13 -8 Q19 -2 12 1 Z" fill="${blush}" stroke="${stroke}" stroke-width="2.2"/><path d="M-7 8 H7" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round"/></g>`;
+    }
+    art = `<path d="M13 32 Q50 24 87 32 L83 62 Q50 72 17 62 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M13 32 Q50 39 87 32" fill="none" stroke="${stroke}" stroke-width="2"/><path d="M20 62 Q50 69 80 62" fill="none" stroke="${stroke}" stroke-width="1.5"/>${cupcakes}<path d="M48 13 q2 -5 4 0 q2 5 4 0" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/>`;
+  } else if (kind === 'slices6' || kind === 'slices12') {
+    const cols = kind === 'slices6' ? 3 : 4;
+    const rows = kind === 'slices6' ? 2 : 3;
+    const stepX = kind === 'slices6' ? 21 : 16;
+    const stepY = kind === 'slices6' ? 17 : 13;
+    const scale = kind === 'slices6' ? 0.48 : 0.37;
+    const startX = 50 - ((cols-1)*stepX)/2;
+    const startY = kind === 'slices6' ? 31 : 28;
+    let slices = '';
+    for (let r=0; r<rows; r++) for (let c=0; c<cols; c++) {
+      const x=startX+c*stepX, y=startY+r*stepY;
+      slices += `<g transform="translate(${x} ${y}) scale(${scale})"><path d="M0 0 L36 0 L27 29 L8 29 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M0 0 L36 0 L32 8 L4 8 Z" fill="${blush}" stroke="${stroke}" stroke-width="1.6"/><path d="M5 12 L30 12" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/><path d="M8 20 L28 20" stroke="${stroke}" stroke-width="1.3" stroke-linecap="round"/></g>`;
+    }
+    art = `<path d="M12 31 Q50 23 88 31 L83 63 Q50 72 17 63 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M12 31 Q50 39 88 31" fill="none" stroke="${stroke}" stroke-width="2"/>${slices}<path d="M48 13 q2 -5 4 0 q2 5 4 0" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/>`;
+  }
+  const labels = {six:'6-inch cake',eight:'8-inch cake',ten:'10-inch cake',tiered:'Two-tier cake',cupcakes12:'Box of 12 cupcakes',cupcakes24:'Box of 24 cupcakes',slices6:'Box of 6 cake slices',slices12:'Box of 12 cake slices'};
+  return `<svg class="w-full h-full" viewBox="0 0 100 80" role="img" aria-label="${labels[kind]}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${art}</svg>`;
+}
+
 if ($('#product-grid')) {
   const cats = CATS.map(c => c[1]);
   const renderShop = cat => {
     $$('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
     $('#product-grid').innerHTML = PRODUCTS.filter(p => p.cat === cat).map(p => `
       <article class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-        <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">
+        ${p.art
+          ? `<div class="w-full aspect-[4/3] bg-white flex items-center justify-center p-4 shop-product-art"><div class="w-28 h-28 rounded-2xl bg-pink-50 p-3 flex items-center justify-center">${shopProductArt(p.art)}</div></div>`
+          : `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">`}
         <div class="p-5 flex flex-col flex-1">
           <h3 class="text-xl font-semibold">${esc(p.name)}</h3>
           <p class="text-gray-600 mt-1 mb-3 flex-1">${esc(p.desc)}</p>
