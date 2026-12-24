@@ -19,6 +19,7 @@
   /* Only the cake builder's design is customised here. */
   :root { --cake-pink:#c52c72; --cake-deep:#71344e; --cake-ink:#3c2631; --cake-muted:#795f6d; --cake-border:#ebd9e1; }
   #builder, #builder *, #cake-mobile, #cake-mobile * { box-sizing:border-box; }
+  .cake-mobile-nav-link { display:none; }
   #builder { background:#fff8fa; color:var(--cake-ink); font-family:"DM Sans",Arial,sans-serif; padding:30px 24px 64px; }
   #builder button, #builder textarea, #cake-mobile button { font:inherit; }
   #builder button, #cake-mobile button { cursor:pointer; }
@@ -52,6 +53,11 @@
   .cake-section-head .cake-subtitle { margin:0; }
   .cake-number { border-radius:13px; flex:none; width:36px;height:36px; display:grid;place-items:center; font-weight:700; color:#ac356c; background:#fbe6ef; }
   .cake-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  #b-sponge, #b-filling { grid-template-columns:repeat(7,minmax(0,1fr)); }
+  #b-frosting { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #b-sponge .cake-choice-visual, #b-filling .cake-choice-visual { height:118px; }
+  #b-frosting .cake-choice-visual { height:145px; }
+  #b-sponge .cake-choice-visual img, #b-filling .cake-choice-visual img, #b-frosting .cake-choice-visual img { object-fit:cover; }
   .cake-pairings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
   .cake-pair { display:flex; gap:10px; min-width:0; align-items:center; text-align:left; border:1px solid #eddce4; background:#fff8fa; border-radius:14px; padding:11px; color:var(--cake-ink); }
   .cake-pair:hover, .cake-pair[aria-pressed="true"] { border-color:var(--cake-pink); background:#fce8f0; }
@@ -107,6 +113,8 @@
   @media(max-width:1050px) { .cake-layout { grid-template-columns:minmax(0,1fr) 290px; gap:16px; } .cake-panel { padding:19px; } .cake-hero-copy { padding:34px; } }
   @media(max-width:850px) {
     #builder { padding:16px 14px 118px; }
+    .cake-mobile-nav-link { display:block; text-align:center; margin:0 0 12px; }
+    .cake-mobile-nav-link a { display:inline-block; padding:9px 22px; border-radius:999px; background:#fff; border:1px solid #e9c7d7; color:#a82a65; font-weight:700; text-decoration:none; }
     .cake-layout { grid-template-columns:minmax(0,1fr); }
     .cake-summary { position:static; }
     .cake-mobile { display:flex; z-index:900; position:fixed; bottom:0;left:0;right:0; gap:16px; align-items:center; justify-content:space-between; padding:12px 17px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--cake-border); box-shadow:0 -5px 24px #71344e17; font-family:"DM Sans",Arial,sans-serif; }
@@ -127,6 +135,10 @@
     .cake-panel,.cake-summary { padding:17px; border-radius:18px; }
     .cake-panel h2 { font-size:23px; }
     .cake-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    #b-sponge, #b-filling { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #b-frosting { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #b-sponge .cake-choice-visual, #b-filling .cake-choice-visual { height:125px; }
+    #b-frosting .cake-choice-visual { height:135px; }
     .cake-pairings { grid-template-columns:1fr; }
     .cake-choice-name { font-size:13px; }
     .cake-choice-visual { height:82px; }
@@ -137,6 +149,7 @@
 <body class="bg-pink-50 font-sans text-gray-800">
 <main id="builder">
   <div class="cake-shell">
+    <p class="cake-mobile-nav-link"><a href="order.html" aria-current="page">♡ Order Now</a></p>
     <section class="cake-hero">
       <div class="cake-hero-copy">
         <p class="cake-script">Made with love, at Tian Bakes</p>
@@ -212,6 +225,6 @@
   <button id="m-add" class="cake-primary" type="button"><i class="fas fa-basket-shopping" aria-hidden="true"></i> Add to basket</button>
 </div>
 <noscript><p style="padding:20px;background:white;text-align:center">Please enable JavaScript to customise your cake, or <a href="contact.html?type=Custom+cake">contact us directly</a>.</p></noscript>
-<script src="site.js"></script>
+<script src="site.js?v=20261224-cakebuilder2"></script>
 </body>
 </html>

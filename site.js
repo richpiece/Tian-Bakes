@@ -431,32 +431,37 @@ if ($('#builder')) {
       {id:'tiered', name:'Two-tier', desc:'Serves 30+', price:productPrice('c3'), photo:'twotiercake.png', tile:'#f5dbe5'}
     ],
     sponge: [
-      {id:'vanilla',name:'Vanilla',desc:'Light & classic',crumb:'#f2c879',cream:'#fff5dc',tile:'#fae8ce'},
-      {id:'chocolate',name:'Chocolate',desc:'Rich & chocolatey',crumb:'#80503e',cream:'#ad735d',tile:'#edd5c6'},
-      {id:'red-velvet',name:'Red velvet',desc:'Smooth cocoa sponge',crumb:'#b93b51',cream:'#fff1e1',tile:'#f5dce2'},
-      {id:'lemon',name:'Lemon',desc:'Bright & zesty',crumb:'#f7d36d',cream:'#fff7d1',tile:'#fcecc4'},
-      {id:'salted-caramel',name:'Salted caramel',desc:'Rich caramel notes',crumb:'#c99050',cream:'#f8dab6',tile:'#f6dfce'},
-      {id:'vegan-chocolate',name:'Vegan chocolate',desc:'Plant-based sponge',crumb:'#684032',cream:'#ba8269',tile:'#e8d7ce'}
+      {id:'vanilla',name:'Vanilla sponge',desc:'Light, soft and classic',crumb:'#f2c879',cream:'#fff5dc',tile:'#fae8ce',photo:'assets/sponge-1.jpg'},
+      {id:'chocolate',name:'Chocolate cake',desc:'Rich chocolate sponge',crumb:'#80503e',cream:'#ad735d',tile:'#edd5c6',photo:'assets/sponge-2.jpg'},
+      {id:'lemon',name:'Lemon drizzle',desc:'Fresh lemon flavour',crumb:'#f7d36d',cream:'#fff7d1',tile:'#fcecc4',photo:'assets/sponge-3.jpg'},
+      {id:'red-velvet',name:'Red velvet',desc:'A celebration favourite',crumb:'#b93b51',cream:'#fff1e1',tile:'#f5dce2',photo:'assets/sponge-4.jpg'},
+      {id:'carrot',name:'Carrot cake',desc:'Warmly spiced and moist',crumb:'#c99050',cream:'#f8dab6',tile:'#f6dfce',photo:'assets/sponge-5.jpg'},
+      {id:'matcha',name:'Matcha sponge',desc:'Delicate green tea flavour',crumb:'#9eaa65',cream:'#e9edc8',tile:'#e9edda',photo:'assets/sponge-6.jpg'},
+      {id:'cookies',name:'Cookies cake',desc:'Cookies and cream',crumb:'#5f514b',cream:'#f3eee8',tile:'#e9e3df',photo:'assets/sponge-7.jpg'}
     ],
     filling: [
-      {id:'vanilla-cream', name:'Vanilla buttercream', desc:'Silky & smooth', icon:'🥛',cream:'#fff3d9',tile:'#f7eadc'},
-      {id:'chocolate-ganache',name:'Chocolate ganache',desc:'Deep chocolate flavour',icon:'🍫',cream:'#764338',tile:'#f0d7ce'},
-      {id:'strawberry',name:'Strawberry jam',desc:'Sweet & fruity',icon:'🍓',cream:'#db6680',tile:'#f9dce3'},
-      {id:'caramel',name:'Salted caramel',desc:'Sweet with a salty touch',icon:'🍯',cream:'#d0944d',tile:'#f7e3cc'},
-      {id:'lemon-curd',name:'Lemon curd',desc:'Tangy & fresh',icon:'🍋',cream:'#f3cf57',tile:'#fdf1c6'},
-      {id:'sticky-toffee',name:'Sticky toffee',desc:'Deep toffee flavour',icon:'🍮',cream:'#ae7040',tile:'#f7e1d2'}
+      {id:'strawberry',name:'Strawberry jam',desc:'Sweet strawberry preserve',icon:'🍓',cream:'#db6680',tile:'#f9dce3',photo:'assets/filling-1.jpg'},
+      {id:'raspberry-jam',name:'Raspberry jam',desc:'Bright and fruity',icon:'❤️',cream:'#c7435b',tile:'#f6d9e0',photo:'assets/filling-2.jpg'},
+      {id:'raspberry-curd',name:'Raspberry curd',desc:'Smooth and tangy',icon:'🍓',cream:'#d85b75',tile:'#f9dce3',photo:'assets/filling-3.jpg'},
+      {id:'lemon-curd',name:'Lemon curd',desc:'Zesty and silky',icon:'🍋',cream:'#f3cf57',tile:'#fdf1c6',photo:'assets/filling-4.jpg'},
+      {id:'caramel',name:'Caramel',desc:'Buttery caramel',icon:'🍯',cream:'#d0944d',tile:'#f7e3cc',photo:'assets/filling-5.jpg'},
+      {id:'milk-chocolate',name:'Milk chocolate ganache',desc:'Smooth chocolate ganache',icon:'🍫',cream:'#9b6045',tile:'#f0d7ce',photo:'assets/filling-6.jpg'},
+      {id:'white-chocolate',name:'White chocolate ganache',desc:'Creamy white chocolate',icon:'🤍',cream:'#f5e9d6',tile:'#f8f0e5',photo:'assets/filling-7.jpg'}
     ],
     frosting: [
-      {id:'buttercream',name:'Buttercream',desc:'Smooth or piped finish',icing:'#efb6cb',tile:'#f7dce8',icon:'♡'},
-      {id:'whipped',name:'Whipped cream',desc:'Light, soft finish',icing:'#fff1dd',tile:'#f9e9d9',icon:'✿'},
-      {id:'ganache',name:'Chocolate ganache',desc:'Chocolate finish',icing:'#83513f',tile:'#eddbd1',icon:'🍫'}
+      {id:'swiss-meringue',name:'Swiss meringue buttercream',desc:'Silky, smooth and less sweet',icing:'#fff0dc',tile:'#f7dce8',icon:'♡',photo:'assets/frosting-1.jpg'},
+      {id:'american-buttercream',name:'American buttercream',desc:'Classic, sweet and perfect for decoration',icing:'#f8e7c9',tile:'#f7e4ef',icon:'✿',photo:'assets/frosting-2.jpg'},
+      {id:'whipped-cream',name:'Fresh whipped cream',desc:'Light, airy and delicately sweet',icing:'#fff8ed',tile:'#e4eff0',icon:'♡',photo:'assets/frosting-3.jpg'}
     ]
   };
   const PAIRINGS = [
-    {name:'Classic Victoria',icon:'🍓',desc:'Vanilla · strawberry jam · buttercream',sponge:'vanilla',filling:'strawberry',frosting:'buttercream'},
-    {name:'Chocolate lover',icon:'🍫',desc:'Chocolate · ganache · chocolate ganache',sponge:'chocolate',filling:'chocolate-ganache',frosting:'ganache'},
-    {name:'Lovely lemon',icon:'🍋',desc:'Lemon · lemon curd · buttercream',sponge:'lemon',filling:'lemon-curd',frosting:'buttercream'},
-    {name:'Caramel dream',icon:'🍯',desc:'Salted caramel · sticky toffee · buttercream',sponge:'salted-caramel',filling:'sticky-toffee',frosting:'buttercream'}
+    {name:'Vanilla & raspberry',icon:'🍓',desc:'Vanilla · raspberry jam · Swiss meringue',sponge:'vanilla',filling:'raspberry-jam',frosting:'swiss-meringue'},
+    {name:'Lemon sunshine',icon:'🍋',desc:'Lemon drizzle · lemon curd · Swiss meringue',sponge:'lemon',filling:'lemon-curd',frosting:'swiss-meringue'},
+    {name:'Chocolate dream',icon:'🍫',desc:'Chocolate · milk chocolate ganache · American buttercream',sponge:'chocolate',filling:'milk-chocolate',frosting:'american-buttercream'},
+    {name:'Red velvet',icon:'❤️',desc:'Red velvet · white chocolate ganache · Swiss meringue',sponge:'red-velvet',filling:'white-chocolate',frosting:'swiss-meringue'},
+    {name:'Carrot & caramel',icon:'🥕',desc:'Carrot · caramel · Swiss meringue',sponge:'carrot',filling:'caramel',frosting:'swiss-meringue'},
+    {name:'Matcha raspberry',icon:'🍵',desc:'Matcha · raspberry curd · Swiss meringue',sponge:'matcha',filling:'raspberry-curd',frosting:'swiss-meringue'},
+    {name:'Cookies & cream',icon:'🍪',desc:'Cookies · milk chocolate ganache · American buttercream',sponge:'cookies',filling:'milk-chocolate',frosting:'american-buttercream'}
   ];
   const groups = ['size','sponge','filling','frosting'];
   const labels = {size:'Size',sponge:'Sponge',filling:'Filling',frosting:'Icing'};
@@ -465,6 +470,7 @@ if ($('#builder')) {
   const cakeIllustration = (deco,icing) => `<span class="cake-model" ${icing ? `style="--icing:${icing}"` : ""}><span class="cake-plate"></span><span class="cake-layer"></span><span class="cake-top"></span><span class="cake-deco">${deco || '♡'}</span></span>`;
   function visual(key,opt) {
     if (key === 'size') return cakeIllustration('♡') + `<img src="${esc(opt.photo)}" alt="" loading="lazy" onerror="this.hidden=true">`;
+    if (opt.photo) return `<img src="${esc(opt.photo)}" alt="" loading="lazy" onerror="this.hidden=true">`;
     if (key === 'sponge') return `<span class="cake-slice" style="--crumb:${opt.crumb};--cream:${opt.cream}"></span>`;
     if (key === 'frosting') return cakeIllustration(opt.icon,opt.icing);
     return `<span class="cake-emoji">${esc(opt.icon)}</span>`;
