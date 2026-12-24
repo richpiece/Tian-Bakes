@@ -94,7 +94,7 @@ const navLink = ([l,h]) => {
 };
 const LAYOUT_TOP = `
 <div class="hidden md:block relative w-full">
-  <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-40 object-cover object-center">
+  <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-60 object-cover object-center">
   <div class="absolute inset-0 flex items-center px-12">
     <div class="ml-auto text-black font-medium text-right">
       <a href="mailto:tianbakes@outlook.com" class="flex items-center gap-2 hover:underline justify-end"><i class="fas fa-envelope"></i><span>tianbakes@outlook.com</span></a>
