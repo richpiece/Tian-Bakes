@@ -77,17 +77,17 @@ const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
 const here = location.pathname.split('/').pop() || 'index.html';
 
 /* ===== shared layout (header, menu, footer, basket, lightbox) ===== */
-const NAV = [['Home','index.html'],['Shop','shop.html'],['Order Now','order.html'],['Gallery','gallery.html'],['Corporate','corporate.html'],['About','about.html'],['Contact','contact.html']];
+const NAV = [['Home','index.html'],['Shop','shop.html'],['Make Your Own Cake','order.html'],['Gallery','gallery.html'],['Corporate','corporate.html'],['About','about.html'],['Contact','contact.html']];
 const CATS = [['Cakes','cakes'],['Cupcakes','cupcakes'],['Cake slices','slices'],['Corporate','corporate']];
 const navLink = ([l,h]) => {
   const on = here === h, cls = on ? 'text-pink-600 border-b-2 border-pink-500' : 'hover:text-pink-500';
-  if (h === 'order.html') return `<a href="order.html" class="px-4 py-1.5 rounded-full bg-pink-50 border border-pink-300 text-pink-700 font-bold hover:bg-pink-100 ${on ? 'ring-2 ring-pink-500' : ''}" ${on ? 'aria-current="page"' : ''}>Order Now</a>`;
+  if (h === 'order.html') return `<a href="order.html" class="px-4 py-1.5 rounded-full bg-pink-50 border border-pink-300 text-pink-700 font-bold hover:bg-pink-100 ${on ? 'ring-2 ring-pink-500' : ''}" ${on ? 'aria-current="page"' : ''}>Make Your Own Cake</a>`;
   if (h !== 'shop.html') return `<a href="${h}" class="${cls} pb-0.5">${l}</a>`;
   return `<div class="relative group"><a href="shop.html" class="${cls} pb-0.5" aria-haspopup="true">Shop <i class="fas fa-chevron-down text-xs"></i></a>
     <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block">
       <div class="bg-white rounded-lg shadow-xl border border-pink-100 py-2 w-56">
         ${CATS.map(([n,c]) => `<a href="shop.html#${c}" class="block px-5 py-2 hover:bg-pink-50 hover:text-pink-600">${n}</a>`).join('')}
-        <a href="order.html" class="block px-5 py-2 border-t border-pink-100 hover:bg-pink-50 hover:text-pink-600">Design your cake</a>
+        <a href="order.html" class="block px-5 py-2 border-t border-pink-100 hover:bg-pink-50 hover:text-pink-600">Make Your Own Cake</a>
         <a href="contact.html?type=Custom+cake" class="block px-5 py-2 hover:bg-pink-50 hover:text-pink-600">Custom enquiry</a>
       </div></div></div>`;
 };
@@ -104,7 +104,6 @@ const LAYOUT_TOP = `
 <nav class="hidden md:block sticky top-0 z-40 bg-white shadow-md" aria-label="Main">
   <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium text-gray-700">
     ${NAV.map(navLink).join('')}
-    <a href="deposit.html" class="px-4 py-1.5 rounded-full border-2 border-pink-500 text-pink-600 font-bold hover:bg-pink-50">Pay deposit</a>
     <button class="open-basket bg-pink-600 text-white px-4 py-1.5 rounded-full font-semibold hover:bg-pink-700" aria-label="Open basket">
       <i class="fas fa-basket-shopping"></i> Basket <span class="cart-count ml-1 bg-white text-pink-600 rounded-full text-xs font-bold px-2 py-0.5">0</span>
     </button>
@@ -123,6 +122,9 @@ const LAYOUT_TOP = `
     </div>
   </div>
 </header>
+<div class="md:hidden bg-white px-4 py-2 border-b border-pink-100 text-center">
+  <a href="order.html" class="inline-block rounded-full bg-pink-600 text-white font-bold px-5 py-2 text-sm hover:bg-pink-700" ${here === 'order.html' ? 'aria-current="page"' : ''}>Make Your Own Cake</a>
+</div>
 <div id="mobile-menu" class="fixed inset-0 bg-white z-50 -translate-x-full transition-transform duration-300 md:hidden overflow-y-auto" aria-hidden="true">
   <button id="close-menu" class="absolute top-4 right-4 text-gray-700 p-2" aria-label="Close menu"><i class="fas fa-times text-2xl"></i></button>
   <div class="p-6 pt-8">
@@ -130,14 +132,13 @@ const LAYOUT_TOP = `
     <ul class="space-y-1 text-center text-xl font-semibold">
       <li><a href="index.html" class="block py-2">Home</a></li>
       <li><a href="shop.html" class="block py-2">Shop</a></li>
-      <li><a href="order.html" class="block py-3 rounded-full bg-pink-600 text-white font-bold">Order Now</a></li>
+      <li><a href="order.html" class="block py-3 rounded-full bg-pink-600 text-white font-bold">Make Your Own Cake</a></li>
       ${CATS.map(([n,c]) => `<li><a href="shop.html#${c}" class="block py-2 bg-pink-50 rounded text-lg">${n}</a></li>`).join('')}
       <li><a href="contact.html?type=Custom+cake" class="block py-2 bg-pink-50 rounded text-lg">Custom order</a></li>
       <li class="pt-2"><a href="gallery.html" class="block py-2">Gallery</a></li>
       <li><a href="corporate.html" class="block py-2">Corporate orders</a></li>
       <li><a href="about.html" class="block py-2">About</a></li>
       <li><a href="contact.html" class="block py-2">Contact</a></li>
-      <li class="pt-3"><a href="deposit.html" class="block py-3 rounded-full border-2 border-pink-500 text-pink-600">Pay deposit</a></li>
     </ul>
     <img src="rating.png" alt="4.8 Star Rating" class="w-28 mx-auto mt-8">
   </div>
@@ -147,7 +148,7 @@ const LAYOUT_BOTTOM = `
 <footer class="bg-pink-600 text-white py-10 px-6">
   <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-8 text-center sm:text-left">
     <div><img src="logo.png" alt="Tian Bakes Logo" class="h-14 mx-auto sm:mx-0 mb-3"><p class="text-pink-100 text-sm">Handcrafted cakes, cupcakes and cake slices, baked fresh in Mitcham and delivered across South London.</p><p class="text-pink-100 text-sm mt-2"><i class="fas fa-star text-yellow-300"></i> 5★ Food Hygiene rating</p></div>
-    <div><h3 class="font-bold mb-2">Pages</h3><ul class="space-y-1 text-pink-100 text-sm">${NAV.map(([l,h]) => `<li><a href="${h}" class="hover:text-white">${l}</a></li>`).join('')}<li><a href="deposit.html" class="hover:text-white">Pay deposit</a></li></ul></div>
+    <div><h3 class="font-bold mb-2">Pages</h3><ul class="space-y-1 text-pink-100 text-sm">${NAV.map(([l,h]) => `<li><a href="${h}" class="hover:text-white">${l}</a></li>`).join('')}</ul></div>
     <div><h3 class="font-bold mb-2">Get in touch</h3><ul class="space-y-1 text-pink-100 text-sm"><li>CR4 Mitcham, London</li><li><a href="mailto:tianbakes@outlook.com" class="hover:text-white">tianbakes@outlook.com</a></li><li><a href="tel:+447555207967" class="hover:text-white">+44 7555 207967</a></li><li><a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a> · <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" class="hover:text-white">Facebook</a></li></ul></div>
   </div>
   <p class="text-center text-pink-100 text-sm mt-8">© 2025 Tian Bakes | Bespoke Cakes and Bakes</p>
@@ -231,7 +232,7 @@ function renderCart() {
         <span class="w-5 text-center">${i.qty}</span>
         <button data-inc="${idx}" class="w-8 h-8 rounded-full border border-pink-300" aria-label="More">+</button>
       </div>
-    </div>`).join('') : (orderDone ? '' : `<p class="text-center text-gray-500 mt-10">Your basket is empty.<br><a href="shop.html" class="text-pink-600 font-semibold underline">Browse the shop</a><br><a href="order.html" class="text-pink-600 font-semibold underline">Design your cake</a></p>`);
+    </div>`).join('') : (orderDone ? '' : `<p class="text-center text-gray-500 mt-10">Your basket is empty.<br><a href="shop.html" class="text-pink-600 font-semibold underline">Browse the shop</a><br><a href="order.html" class="text-pink-600 font-semibold underline">Make Your Own Cake</a></p>`);
   $('#basket-foot').classList.toggle('hidden', !cart.length && !orderDone);
   $('#order-form').classList.toggle('hidden', orderDone);
   $('#basket-totals').classList.toggle('hidden', orderDone);
@@ -277,7 +278,7 @@ $('#order-form').addEventListener('submit', async e => {
       body: JSON.stringify({_subject:'New basket order', _replyto:d.email, ...d, order:lines, total:(custom ? 'Starting estimate: ' : '') + money(total()), suggested_deposit:custom ? 'To be confirmed with final quote' : money(amount), deposit_requested: wantsPay ? 'Yes' : 'No'})});
     if (!r.ok) throw 0;
     if (win) win.location = url;
-    msg.innerHTML = 'Thank you! We\'ll confirm your order by email shortly.' + (wantsPay && !url ? ' We\'ll send you a deposit payment link.' : '') + (custom ? ' We will send your final quote and deposit instructions once we confirm your design.' : !wantsPay ? ' You can pay your deposit any time on the <a href="deposit.html" class="underline">Pay deposit</a> page.' : '');
+    msg.innerHTML = 'Thank you! We\'ll confirm your order by email shortly.' + (wantsPay && !url ? ' We\'ll send you a deposit payment link.' : '') + (custom ? ' We will send your final quote and deposit instructions once we confirm your design.' : !wantsPay ? ' We will confirm any deposit instructions by email.' : '');
     msg.className = 'text-sm mt-2 text-green-700 font-semibold';
     cart = []; orderDone = true; f.reset(); renderCart();
   } catch (err) {
@@ -431,27 +432,27 @@ if ($('#builder')) {
       {id:'tiered', name:'Two-tier', desc:'Serves 30+', price:productPrice('c3'), photo:'twotiercake.png', tile:'#f5dbe5'}
     ],
     sponge: [
-      {id:'vanilla',name:'Vanilla sponge',desc:'Light, soft and classic',crumb:'#f2c879',cream:'#fff5dc',tile:'#fae8ce',photo:'assets/sponge-1.jpg'},
-      {id:'chocolate',name:'Chocolate cake',desc:'Rich chocolate sponge',crumb:'#80503e',cream:'#ad735d',tile:'#edd5c6',photo:'assets/sponge-2.jpg'},
-      {id:'lemon',name:'Lemon drizzle',desc:'Fresh lemon flavour',crumb:'#f7d36d',cream:'#fff7d1',tile:'#fcecc4',photo:'assets/sponge-3.jpg'},
-      {id:'red-velvet',name:'Red velvet',desc:'A celebration favourite',crumb:'#b93b51',cream:'#fff1e1',tile:'#f5dce2',photo:'assets/sponge-4.jpg'},
-      {id:'carrot',name:'Carrot cake',desc:'Warmly spiced and moist',crumb:'#c99050',cream:'#f8dab6',tile:'#f6dfce',photo:'assets/sponge-5.jpg'},
-      {id:'matcha',name:'Matcha sponge',desc:'Delicate green tea flavour',crumb:'#9eaa65',cream:'#e9edc8',tile:'#e9edda',photo:'assets/sponge-6.jpg'},
-      {id:'cookies',name:'Cookies cake',desc:'Cookies and cream',crumb:'#5f514b',cream:'#f3eee8',tile:'#e9e3df',photo:'assets/sponge-7.jpg'}
+      {id:'vanilla',name:'Vanilla sponge',desc:'Light, soft and classic',crumb:'#f2c879',cream:'#fff5dc',tile:'#fae8ce'},
+      {id:'chocolate',name:'Chocolate cake',desc:'Rich chocolate sponge',crumb:'#80503e',cream:'#ad735d',tile:'#edd5c6'},
+      {id:'lemon',name:'Lemon drizzle',desc:'Fresh lemon flavour',crumb:'#f7d36d',cream:'#fff7d1',tile:'#fcecc4'},
+      {id:'red-velvet',name:'Red velvet',desc:'A celebration favourite',crumb:'#b93b51',cream:'#fff1e1',tile:'#f5dce2'},
+      {id:'carrot',name:'Carrot cake',desc:'Warmly spiced and moist',crumb:'#c99050',cream:'#f8dab6',tile:'#f6dfce'},
+      {id:'matcha',name:'Matcha sponge',desc:'Delicate green tea flavour',crumb:'#9eaa65',cream:'#e9edc8',tile:'#e9edda'},
+      {id:'cookies',name:'Cookies cake',desc:'Cookies and cream',crumb:'#5f514b',cream:'#f3eee8',tile:'#e9e3df'}
     ],
     filling: [
-      {id:'strawberry',name:'Strawberry jam',desc:'Sweet strawberry preserve',icon:'🍓',cream:'#db6680',tile:'#f9dce3',photo:'assets/filling-1.jpg'},
-      {id:'raspberry-jam',name:'Raspberry jam',desc:'Bright and fruity',icon:'❤️',cream:'#c7435b',tile:'#f6d9e0',photo:'assets/filling-2.jpg'},
-      {id:'raspberry-curd',name:'Raspberry curd',desc:'Smooth and tangy',icon:'🍓',cream:'#d85b75',tile:'#f9dce3',photo:'assets/filling-3.jpg'},
-      {id:'lemon-curd',name:'Lemon curd',desc:'Zesty and silky',icon:'🍋',cream:'#f3cf57',tile:'#fdf1c6',photo:'assets/filling-4.jpg'},
-      {id:'caramel',name:'Caramel',desc:'Buttery caramel',icon:'🍯',cream:'#d0944d',tile:'#f7e3cc',photo:'assets/filling-5.jpg'},
-      {id:'milk-chocolate',name:'Milk chocolate ganache',desc:'Smooth chocolate ganache',icon:'🍫',cream:'#9b6045',tile:'#f0d7ce',photo:'assets/filling-6.jpg'},
-      {id:'white-chocolate',name:'White chocolate ganache',desc:'Creamy white chocolate',icon:'🤍',cream:'#f5e9d6',tile:'#f8f0e5',photo:'assets/filling-7.jpg'}
+      {id:'strawberry',name:'Strawberry jam',desc:'Sweet strawberry preserve',icon:'🍓',cream:'#db6680',tile:'#f9dce3'},
+      {id:'raspberry-jam',name:'Raspberry jam',desc:'Bright and fruity',icon:'❤️',cream:'#c7435b',tile:'#f6d9e0'},
+      {id:'raspberry-curd',name:'Raspberry curd',desc:'Smooth and tangy',icon:'🍓',cream:'#d85b75',tile:'#f9dce3'},
+      {id:'lemon-curd',name:'Lemon curd',desc:'Zesty and silky',icon:'🍋',cream:'#f3cf57',tile:'#fdf1c6'},
+      {id:'caramel',name:'Caramel',desc:'Buttery caramel',icon:'🍯',cream:'#d0944d',tile:'#f7e3cc'},
+      {id:'milk-chocolate',name:'Milk chocolate ganache',desc:'Smooth chocolate ganache',icon:'🍫',cream:'#9b6045',tile:'#f0d7ce'},
+      {id:'white-chocolate',name:'White chocolate ganache',desc:'Creamy white chocolate',icon:'🤍',cream:'#f5e9d6',tile:'#f8f0e5'}
     ],
     frosting: [
-      {id:'swiss-meringue',name:'Swiss meringue buttercream',desc:'Silky, smooth and less sweet',icing:'#fff0dc',tile:'#f7dce8',icon:'♡',photo:'assets/frosting-1.jpg'},
-      {id:'american-buttercream',name:'American buttercream',desc:'Classic, sweet and perfect for decoration',icing:'#f8e7c9',tile:'#f7e4ef',icon:'✿',photo:'assets/frosting-2.jpg'},
-      {id:'whipped-cream',name:'Fresh whipped cream',desc:'Light, airy and delicately sweet',icing:'#fff8ed',tile:'#e4eff0',icon:'♡',photo:'assets/frosting-3.jpg'}
+      {id:'swiss-meringue',name:'Swiss meringue buttercream',desc:'Silky, smooth and less sweet',icing:'#fff0dc',tile:'#f7dce8',icon:'♡'},
+      {id:'american-buttercream',name:'American buttercream',desc:'Classic, sweet and perfect for decoration',icing:'#f8e7c9',tile:'#f7e4ef',icon:'✿'},
+      {id:'whipped-cream',name:'Fresh whipped cream',desc:'Light, airy and delicately sweet',icing:'#fff8ed',tile:'#e4eff0',icon:'♡'}
     ]
   };
   const PAIRINGS = [
@@ -468,9 +469,21 @@ if ($('#builder')) {
   const choice = {size:null,sponge:null,filling:null,frosting:null};
   const find = key => CAKE_OPTIONS[key].find(option => option.id === choice[key]);
   const cakeIllustration = (deco,icing) => `<span class="cake-model" ${icing ? `style="--icing:${icing}"` : ""}><span class="cake-plate"></span><span class="cake-layer"></span><span class="cake-top"></span><span class="cake-deco">${deco || '♡'}</span></span>`;
+  // Crop coordinates refer to the unmodified 1170 × 1873 flyer embedded in order.html.
+  // CSS clips the original photograph to the exact rectangle without changing the image.
+  const FLYER_CROPS = {
+    sponge:[[29,476,151,222],[184,476,151,222],[340,476,151,222],[493,476,151,222],[648,476,155,222],[808,476,158,222],[972,476,164,222]],
+    filling:[[30,827,154,166],[188,827,154,166],[343,827,154,166],[500,835,151,158],[653,835,153,158],[808,827,154,166],[973,827,153,166]],
+    frosting:[[62,1112,173,173],[413,1119,174,166],[773,1112,176,173]],
+    pairing:[[43,1350,145,155],[199,1350,145,155],[358,1350,145,155],[519,1350,145,155],[677,1350,145,155],[837,1350,145,155],[990,1350,145,155]]
+  };
+  function flyerCrop(group,index) {
+    const [x,y,w,h] = FLYER_CROPS[group][index];
+    return `<span class="flyer-crop" aria-hidden="true" style="--crop-ratio:${w}/${h};--crop-width:${1170/w*100}%;--crop-height:${1873/h*100}%;--crop-x:${x/(1170-w)*100}%;--crop-y:${y/(1873-h)*100}%"></span>`;
+  }
   function visual(key,opt) {
     if (key === 'size') return cakeIllustration('♡') + `<img src="${esc(opt.photo)}" alt="" loading="lazy" onerror="this.hidden=true">`;
-    if (opt.photo) return `<img src="${esc(opt.photo)}" alt="" loading="lazy" onerror="this.hidden=true">`;
+    if (FLYER_CROPS[key]) return flyerCrop(key,CAKE_OPTIONS[key].indexOf(opt));
     if (key === 'sponge') return `<span class="cake-slice" style="--crumb:${opt.crumb};--cream:${opt.cream}"></span>`;
     if (key === 'frosting') return cakeIllustration(opt.icon,opt.icing);
     return `<span class="cake-emoji">${esc(opt.icon)}</span>`;
@@ -495,7 +508,7 @@ if ($('#builder')) {
   }
   $('#b-pairings').innerHTML = PAIRINGS.map((pair,index) =>
     `<button type="button" class="cake-pair" data-pair="${index}" aria-pressed="false">
-      <span class="cake-pair-icon" aria-hidden="true">${pair.icon}</span><span><strong>${esc(pair.name)}</strong><small>${esc(pair.desc)}</small></span>
+      <span class="cake-pair-photo" aria-hidden="true">${flyerCrop('pairing',index)}</span><span><strong>${esc(pair.name)}</strong><small>${esc(pair.desc)}</small></span>
     </button>`
   ).join('');
   $('#b-pairings').addEventListener('click',e => {
