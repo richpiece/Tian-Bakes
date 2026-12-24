@@ -77,7 +77,15 @@ const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
 const here = location.pathname.split('/').pop() || 'index.html';
 
 /* ===== shared layout (header, menu, footer, basket, lightbox) ===== */
-const NAV = [['Home','index.html'],['Shop','shop.html'],['Gallery','gallery.html'],['Corporate','corporate.html'],['About','about.html'],['Contact','contact.html']];
+const NAV = [
+  ['Home','index.html'],
+  ['Shop','shop.html'],
+  ['Order Now','order.html'],
+  ['Gallery','gallery.html'],
+  ['Corporate','corporate.html'],
+  ['About','about.html'],
+  ['Contact','contact.html']
+];
 const CATS = [['Cakes','cakes'],['Cupcakes','cupcakes'],['Cake slices','slices'],['Corporate','corporate']];
 const navLink = ([l,h]) => {
   const on = here === h, cls = on ? 'text-pink-600 border-b-2 border-pink-500' : 'hover:text-pink-500';
