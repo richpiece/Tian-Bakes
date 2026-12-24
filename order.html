@@ -150,7 +150,7 @@
     display:flex; justify-content:center; align-items:center; height:auto; background:#fcf2f4;
   }
   .flyer-crop { display:block; position:relative; width:100%; aspect-ratio:var(--crop-ratio); overflow:hidden; border-radius:10px; background:#fcf2f4; }
-  .flyer-crop img { position:absolute; display:block; max-width:none!important; width:calc(1170 / var(--crop-w) * 100%); height:calc(1873 / var(--crop-h) * 100%); left:calc(var(--crop-x) / var(--crop-w) * -100%); top:calc(var(--crop-y) / var(--crop-h) * -100%); object-fit:fill; }
+  .flyer-crop img { position:absolute; display:block; max-width:none!important; width:var(--img-width); height:var(--img-height); left:var(--img-left); top:var(--img-top); object-fit:fill; }
   #b-sponge .flyer-crop { max-width:150px; }
   #b-filling .flyer-crop { max-width:145px; }
   #b-frosting .flyer-crop { max-width:172px; }
@@ -241,6 +241,17 @@
   @media(max-width:900px) {
     #b-size { grid-template-columns:repeat(2,minmax(0,1fr)); }
     #b-sponge, #b-filling, #b-frosting { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  /* Final card sizing: make the actual cake photos prominent and keep the crop clean. */
+  #b-sponge .cake-choice-visual { flex:0 0 112px; width:112px; height:112px; max-width:none; aspect-ratio:1; background:#fcf2f4; }
+  #b-filling .cake-choice-visual { flex:0 0 88px; width:88px; height:88px; max-width:none; aspect-ratio:1; }
+  #b-frosting .cake-choice-visual { flex:0 0 92px; width:92px; height:92px; max-width:none; aspect-ratio:1; }
+  #b-sponge .flyer-crop, #b-filling .flyer-crop, #b-frosting .flyer-crop { width:100%; height:100%; max-width:none; aspect-ratio:1; }
+  #b-sponge .cake-choice { min-height:132px; }
+  @media(max-width:550px) {
+    #b-sponge .cake-choice-visual { flex-basis:82px; width:82px; height:82px; }
+    #b-filling .cake-choice-visual, #b-frosting .cake-choice-visual { flex-basis:68px; width:68px; height:68px; }
+    #b-sponge .cake-choice { min-height:104px; }
   }
   @media(max-width:550px) {
     #builder .cake-choice { min-height:91px; gap:8px; padding:8px; }
