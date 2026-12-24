@@ -17,9 +17,9 @@ const PRODUCTS = [
   {id:'u2',cat:'cupcakes',name:'Box of 24 cupcakes',desc:'Ideal for parties and school events.',price:56,img:'gallery6.png',art:'cupcakes24',flav:FLAVOURS},
   {id:'s1',cat:'slices',name:'Box of 6 cake slices',desc:'Generous slices from our full-size cakes.',price:35,img:'cakeslice6.jpg',art:'slices6',flav:['Mixed selection',...FLAVOURS]},
   {id:'s2',cat:'slices',name:'Box of 12 cake slices',desc:'Share the variety with friends or the office.',price:60,img:'cakeslice12.jpg',art:'slices12',flav:['Mixed selection',...FLAVOURS]},
-  {id:'k1',cat:'corporate',name:'Branded cupcakes (24+)',desc:'Your logo and colours on every cupcake.',price:null,img:'corporate.jpeg',enq:'Branded cupcakes'},
-  {id:'k2',cat:'corporate',name:'Corporate celebration cake',desc:'Launches, milestones and client gifts.',price:null,img:'gallery8.png',enq:'Corporate celebration cake'},
-  {id:'k3',cat:'corporate',name:'Office treat boxes',desc:'Mixed cupcakes or slices for your team.',price:null,img:'gallery4.png',enq:'Office treat boxes'}
+  {id:'k1',cat:'corporate',name:'Branded cupcakes (24+)',desc:'Your logo and colours on every cupcake.',price:null,img:'corporate.jpeg',art:'corporateCupcakes',enq:'Branded cupcakes'},
+  {id:'k2',cat:'corporate',name:'Corporate celebration cake',desc:'Launches, milestones and client gifts.',price:null,img:'gallery8.png',art:'corporateCake',enq:'Corporate celebration cake'},
+  {id:'k3',cat:'corporate',name:'Office treat boxes',desc:'A little selection of cupcakes, cake slices and cookies for your team.',price:null,img:'gallery4.png',art:'officeTreats',enq:'Office treat boxes'}
 ];
 
 /* ===== ENQUIRY FORM OPTIONS ===== */
@@ -32,6 +32,8 @@ const ENQ = {
                       sizes:['Box of 6','Box of 12','Not sure yet']},
   'Corporate order': {products:['Branded cupcakes','Corporate celebration cake','Office treat boxes','Cake slices for the team','Something else'],
                       sizes:['24 cupcakes','50 cupcakes','100+ cupcakes','Cake serving 20','Cake serving 40+','Not sure yet']},
+  'Wedding cake':    {products:['Tiered wedding cake','Single-tier wedding cake','Cupcake tower / dessert table','Something else'],
+                      sizes:['Two-tier','Three-tier','Four-tier','Not sure yet']},
   'General question': null
 };
 
@@ -48,6 +50,17 @@ const GALLERY_FILES = [
   'gallery31.jpg','gallery32.jpg','gallery33.jpg','gallery34.jpg',
   'gallery35.jpg','gallery36.jpg','galler37.jpg','gallery38.jpg'
   // add more filenames here, e.g. 'gallery11.png',
+];
+
+/* ===== WEDDING CAKES PAGE: edit the photos and venues here ===== */
+const WEDDING_FILES = [
+  'twotiercake.png'
+  // add your wedding cake photos here, e.g. 'wedding2.jpg','wedding3.jpg',
+  // (the gallery on the Wedding cakes page appears once you have 2 or more)
+];
+const WEDDING_VENUES = [
+  // optional: add venue names you have delivered to, e.g. 'The Savoy','Chelsea Old Town Hall',
+  // they appear as little tags on the Wedding cakes page. Leave empty to hide the section.
 ];
 
 /* ===== REVIEWS: edit the badge numbers, add or remove reviews ===== */
@@ -78,7 +91,7 @@ const opts = a => a.map(x => `<option>${esc(x)}</option>`).join('');
 const here = location.pathname.split('/').pop() || 'index.html';
 
 /* ===== shared layout (header, menu, footer, basket, lightbox) ===== */
-const NAV = [['Home','index.html'],['Shop','shop.html'],['Make Your Own Cake','order.html'],['Gallery','gallery.html'],['Corporate','corporate.html'],['About','about.html'],['Contact','contact.html']];
+const NAV = [['Home','index.html'],['Shop','shop.html'],['Make Your Own Cake','order.html'],['Gallery','gallery.html'],['Wedding cakes','wedding.html'],['Corporate','corporate.html'],['About','about.html'],['Contact','contact.html']];
 const CATS = [['Cakes','cakes'],['Cupcakes','cupcakes'],['Cake slices','slices'],['Corporate','corporate']];
 const navLink = ([l,h]) => {
   const on = here === h, cls = on ? 'text-pink-600 border-b-2 border-pink-500' : 'hover:text-pink-500';
@@ -137,6 +150,7 @@ const LAYOUT_TOP = `
       ${CATS.map(([n,c]) => `<li><a href="shop.html#${c}" class="block py-2 bg-pink-50 rounded text-lg">${n}</a></li>`).join('')}
       <li><a href="contact.html?type=Custom+cake" class="block py-2 bg-pink-50 rounded text-lg">Custom order</a></li>
       <li class="pt-2"><a href="gallery.html" class="block py-2">Gallery</a></li>
+      <li><a href="wedding.html" class="block py-2">Wedding cakes</a></li>
       <li><a href="corporate.html" class="block py-2">Corporate orders</a></li>
       <li><a href="about.html" class="block py-2">About</a></li>
       <li><a href="contact.html" class="block py-2">Contact</a></li>
@@ -146,16 +160,13 @@ const LAYOUT_TOP = `
 </div>`;
 
 const LAYOUT_BOTTOM = `
-<footer class="bg-pink-600 text-white py-5 px-5 md:py-6">
-  <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-center sm:text-left items-center">
-    <div><img src="logo.png" alt="Tian Bakes Logo" class="h-11 mx-auto sm:mx-0 mb-2"><p class="text-pink-100 text-xs leading-relaxed">Handcrafted cakes, cupcakes and cake slices, baked fresh in Mitcham and delivered across South London.</p><p class="text-pink-100 text-xs mt-1"><i class="fas fa-star text-yellow-300"></i> 5★ Food Hygiene rating</p></div>
-    <div><h3 class="font-bold text-sm mb-1">Explore</h3><ul class="space-y-0.5 text-pink-100 text-xs">${NAV.map(([l,h]) => `<li><a href="${h}" class="hover:text-white">${l}</a></li>`).join('')}</ul></div>
-    <div><h3 class="font-bold text-sm mb-1">Get in touch</h3><ul class="space-y-0.5 text-pink-100 text-xs"><li>CR4 Mitcham, London</li><li><a href="mailto:tianbakes@outlook.com" class="hover:text-white">tianbakes@outlook.com</a></li><li><a href="tel:+447555207967" class="hover:text-white">+44 7555 207967</a></li><li><a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a> · <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" class="hover:text-white">Facebook</a></li></ul></div>
+<footer class="bg-pink-600 text-white py-10 px-6">
+  <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-8 text-center sm:text-left">
+    <div><img src="logo.png" alt="Tian Bakes Logo" class="h-14 mx-auto sm:mx-0 mb-3"><p class="text-pink-100 text-sm">Handcrafted cakes, cupcakes and cake slices, baked fresh in Mitcham and delivered across South London.</p><p class="text-pink-100 text-sm mt-2"><i class="fas fa-star text-yellow-300"></i> 5★ Food Hygiene rating</p></div>
+    <div><h3 class="font-bold mb-2">Pages</h3><ul class="space-y-1 text-pink-100 text-sm">${NAV.map(([l,h]) => `<li><a href="${h}" class="hover:text-white">${l}</a></li>`).join('')}</ul></div>
+    <div><h3 class="font-bold mb-2">Get in touch</h3><ul class="space-y-1 text-pink-100 text-sm"><li>CR4 Mitcham, London</li><li><a href="mailto:tianbakes@outlook.com" class="hover:text-white">tianbakes@outlook.com</a></li><li><a href="tel:+447555207967" class="hover:text-white">+44 7555 207967</a></li><li><a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a> · <a href="https://www.facebook.com/TianBakes" target="_blank" rel="noopener" class="hover:text-white">Facebook</a></li></ul></div>
   </div>
-  <div class="max-w-5xl mx-auto mt-4 pt-3 border-t border-pink-400/60 flex flex-col sm:flex-row items-center justify-between gap-2">
-    <p class="text-pink-100 text-[11px]">© 2026 Tian Bakes · Bespoke Cakes and Bakes</p>
-    <div class="flex flex-wrap justify-center gap-2 text-[11px]"><a href="privacy-policy.html" class="rounded-full border border-pink-200/70 px-3 py-1 hover:bg-pink-700">Privacy Policy &amp; Cookies</a><a href="terms.html" class="rounded-full border border-pink-200/70 px-3 py-1 hover:bg-pink-700">Terms &amp; Conditions</a></div>
-  </div>
+  <p class="text-center text-pink-100 text-sm mt-8">© 2025 Tian Bakes | Bespoke Cakes and Bakes</p>
 </footer>
 <div class="contact-icons">
   <a href="mailto:tianbakes@outlook.com" aria-label="Email us"><i class="fas fa-envelope"></i></a>
@@ -337,52 +348,51 @@ if (slides.length) { let cur = 0; setInterval(() => {
 
 /* ===== SHOP PRODUCT ART: matching Tian Bakes cake-builder SVG style ===== */
 function shopProductArt(kind) {
-  // Match the cake-builder artwork: fine berry-pink outlines, pale blush tops,
-  // white icing, a small plate/tray line and generous whitespace.
   const stroke = '#a94d78', fill = '#fffafd', blush = '#f7d8e5';
-  const layer = (x,y,w,h) =>
-    `<path d="M${x} ${y+8} Q${x} ${y} ${x+8} ${y} H${x+w-8} Q${x+w} ${y} ${x+w} ${y+8} V${y+h-5} Q${x+w/2} ${y+h+3} ${x} ${y+h-5} Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><ellipse cx="${x+w/2}" cy="${y+7}" rx="${w/2}" ry="7" fill="${blush}" stroke="${stroke}" stroke-width="2"/><path d="M${x+5} ${y+h-13} q5 7 10 0 q5 7 10 0 q5 7 10 0" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
-  const cakeSizes = {
-    six: layer(29,34,42,29),
-    eight: layer(22,26,56,37),
-    ten: layer(15,18,70,45),
-    tiered: layer(24,30,52,32) + layer(32,10,36,24)
-  };
+  const cupcake = (x,y,scale=1) => `<g transform="translate(${x} ${y}) scale(${scale})" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 0 L-9 17 Q0 20 9 17 L12 0 Z" fill="${fill}" stroke-width="2.1"/><path d="M-7 5 L-5 15 M0 6 L0 17 M7 5 L5 15" fill="none" stroke-width="1.6"/><path d="M-13 1 Q-18 -4 -12 -9 Q-14 -16 -5 -16 Q-1 -25 7 -18 Q16 -19 14 -9 Q20 -3 12 1 Q0 5 -13 1 Z" fill="${fill}" stroke-width="2.2"/><path d="M-9 -8 Q-2 -11 4 -8 Q9 -6 12 -10" fill="none" stroke-width="1.4"/><path d="M-3 -23 Q0 -28 4 -23 Q7 -20 1 -16 Q-5 -20 -3 -23 Z" fill="${blush}" stroke-width="1.5"/></g>`;
+  const slice = (x,y,scale=1) => `<g transform="translate(${x} ${y}) scale(${scale})" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round"><path d="M-19 -9 Q-17 -17 -8 -17 L11 -18 Q17 -15 20 -8 L20 14 Q19 18 14 18 L-15 16 Q-19 15 -19 10 Z" fill="${fill}" stroke-width="2"/><path d="M-19 -8 Q-12 -12 -4 -8 Q4 -4 20 -8 L20 -1 Q5 2 -4 -2 Q-12 -6 -19 -1 Z" fill="${blush}" stroke-width="1.6"/><path d="M-18 7 Q0 10 20 6" fill="none" stroke-width="2"/><path d="M-8 -17 Q-2 -25 6 -21 Q13 -18 11 -14" fill="none" stroke-width="2"/><circle cx="7" cy="-24" r="4" fill="${blush}" stroke-width="1.6"/><path d="M8 -28 Q10 -34 14 -35" fill="none" stroke-width="1.5"/></g>`;
+  const cookie = (x,y,scale=1) => `<g transform="translate(${x} ${y}) scale(${scale})" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"><path d="M-17 -3 Q-18 -13 -8 -16 Q-2 -23 7 -17 Q18 -17 19 -7 Q25 1 17 10 Q12 20 1 17 Q-9 22 -16 12 Q-23 6 -17 -3 Z" fill="${fill}"/><circle cx="-7" cy="-7" r="2.2" fill="${blush}"/><circle cx="7" cy="-10" r="2.2" fill="${blush}"/><circle cx="11" cy="5" r="2.2" fill="${blush}"/><circle cx="-5" cy="8" r="2.2" fill="${blush}"/></g>`;
+  const cakeLayer = (x,y,w,h) => `<path d="M${x} ${y+8} Q${x} ${y} ${x+8} ${y} H${x+w-8} Q${x+w} ${y} ${x+w} ${y+8} V${y+h-5} Q${x+w/2} ${y+h+3} ${x} ${y+h-5} Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><ellipse cx="${x+w/2}" cy="${y+7}" rx="${w/2}" ry="7" fill="${blush}" stroke="${stroke}" stroke-width="2"/><path d="M${x+5} ${y+h-13} q5 7 10 0 q5 7 10 0 q5 7 10 0" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
+  const candle = (x,y) => `<g stroke="${stroke}" stroke-linecap="round"><path d="M${x} ${y} v-12" stroke-width="2.1"/><path d="M${x} ${y-15} q-5 -5 0 -10 q5 5 0 10Z" fill="${blush}" stroke-width="1.6"/></g>`;
   let art = '';
+  const cakeSizes = {
+    six: cakeLayer(29,34,42,29),
+    eight: cakeLayer(22,26,56,37),
+    ten: cakeLayer(15,18,70,45),
+    tiered: cakeLayer(24,30,52,32) + cakeLayer(32,10,36,24)
+  };
   if (cakeSizes[kind]) {
-    art = `<path d="M12 66 Q50 76 88 66" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>${cakeSizes[kind]}<path d="M48 10 q2 -5 4 0 q2 5 4 0" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/>`;
+    const candleCounts = {six:1,eight:2,ten:3,tiered:4};
+    const count = candleCounts[kind];
+    const xs = count === 1 ? [50] : count === 2 ? [44,56] : count === 3 ? [40,50,60] : [36,45,55,64];
+    const candleY = kind === 'tiered' ? 10 : ({six:34,eight:26,ten:18}[kind]);
+    art = `<path d="M12 68 Q50 77 88 68" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>${cakeSizes[kind]}${xs.map(x=>candle(x,candleY)).join('')}`;
   } else if (kind === 'cupcakes12' || kind === 'cupcakes24') {
     const count = kind === 'cupcakes12' ? 12 : 24;
     const cols = kind === 'cupcakes12' ? 4 : 6;
     const rows = count / cols;
-    const stepX = kind === 'cupcakes12' ? 15 : 11.5;
-    const stepY = kind === 'cupcakes12' ? 14 : 10.5;
-    const sx = kind === 'cupcakes12' ? 0.34 : 0.25;
+    const sx = kind === 'cupcakes12' ? 0.62 : 0.43;
+    const stepX = kind === 'cupcakes12' ? 22 : 15.5;
+    const stepY = kind === 'cupcakes12' ? 22 : 15.5;
     const startX = 50 - ((cols-1)*stepX)/2;
-    const startY = kind === 'cupcakes12' ? 28 : 26;
-    let cupcakes = '';
-    for (let r=0; r<rows; r++) for (let c=0; c<cols; c++) {
-      const x = startX+c*stepX, y = startY+r*stepY;
-      cupcakes += `<g transform="translate(${x} ${y}) scale(${sx})"><path d="M-12 0 L-9 17 Q0 20 9 17 L12 0 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/><path d="M-13 1 Q-17 -4 -11 -8 Q-12 -16 -3 -15 Q0 -23 7 -17 Q16 -17 13 -8 Q19 -2 12 1 Z" fill="${blush}" stroke="${stroke}" stroke-width="2.2"/><path d="M-7 8 H7" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round"/></g>`;
-    }
-    art = `<path d="M13 32 Q50 24 87 32 L83 62 Q50 72 17 62 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M13 32 Q50 39 87 32" fill="none" stroke="${stroke}" stroke-width="2"/><path d="M20 62 Q50 69 80 62" fill="none" stroke="${stroke}" stroke-width="1.5"/>${cupcakes}<path d="M48 13 q2 -5 4 0 q2 5 4 0" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/>`;
+    const startY = kind === 'cupcakes12' ? 25 : 20;
+    for (let r=0;r<rows;r++) for(let c=0;c<cols;c++) art += cupcake(startX+c*stepX,startY+r*stepY,sx);
   } else if (kind === 'slices6' || kind === 'slices12') {
-    const cols = kind === 'slices6' ? 3 : 4;
-    const rows = kind === 'slices6' ? 2 : 3;
-    const stepX = kind === 'slices6' ? 21 : 16;
-    const stepY = kind === 'slices6' ? 17 : 13;
-    const scale = kind === 'slices6' ? 0.48 : 0.37;
-    const startX = 50 - ((cols-1)*stepX)/2;
-    const startY = kind === 'slices6' ? 31 : 28;
-    let slices = '';
-    for (let r=0; r<rows; r++) for (let c=0; c<cols; c++) {
-      const x=startX+c*stepX, y=startY+r*stepY;
-      slices += `<g transform="translate(${x} ${y}) scale(${scale})"><path d="M0 0 L36 0 L27 29 L8 29 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M0 0 L36 0 L32 8 L4 8 Z" fill="${blush}" stroke="${stroke}" stroke-width="1.6"/><path d="M5 12 L30 12" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/><path d="M8 20 L28 20" stroke="${stroke}" stroke-width="1.3" stroke-linecap="round"/></g>`;
-    }
-    art = `<path d="M12 31 Q50 23 88 31 L83 63 Q50 72 17 63 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M12 31 Q50 39 88 31" fill="none" stroke="${stroke}" stroke-width="2"/>${slices}<path d="M48 13 q2 -5 4 0 q2 5 4 0" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/>`;
+    const cols = kind === 'slices6' ? 3 : 4, rows = kind === 'slices6' ? 2 : 3;
+    const stepX = kind === 'slices6' ? 29 : 22, stepY = kind === 'slices6' ? 28 : 21;
+    const scale = kind === 'slices6' ? 0.85 : 0.65;
+    const startX = 50 - ((cols-1)*stepX)/2, startY = kind === 'slices6' ? 29 : 24;
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) art += slice(startX+c*stepX,startY+r*stepY,scale);
+  } else if (kind === 'corporateCupcakes') {
+    [[31,32],[50,27],[69,32],[31,57],[50,61],[69,57]].forEach(([x,y])=>art+=cupcake(x,y,0.92));
+  } else if (kind === 'corporateCake') {
+    art = `<path d="M12 68 Q50 77 88 68" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>${cakeLayer(20,25,60,40)}`;
+  } else if (kind === 'officeTreats') {
+    art = cupcake(23,45,1.18) + slice(51,48,1.12) + cookie(80,48,1.05);
   }
-  const labels = {six:'6-inch cake',eight:'8-inch cake',ten:'10-inch cake',tiered:'Two-tier cake',cupcakes12:'Box of 12 cupcakes',cupcakes24:'Box of 24 cupcakes',slices6:'Box of 6 cake slices',slices12:'Box of 12 cake slices'};
-  return `<svg class="w-full h-full" viewBox="0 0 100 80" role="img" aria-label="${labels[kind]}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${art}</svg>`;
+  const labels = {six:'6-inch cake with one candle',eight:'8-inch cake with two candles',ten:'10-inch cake with three candles',tiered:'Two-tier cake with four candles',cupcakes12:'12 cupcakes',cupcakes24:'24 cupcakes',slices6:'6 cake slices',slices12:'12 cake slices',corporateCupcakes:'Corporate cupcakes',corporateCake:'Corporate celebration cake without candles',officeTreats:'Office treats: cupcake, cake slice and cookie'};
+  const viewBox = kind === 'tiered' ? '0 -18 100 98' : '0 0 100 80';
+  return `<svg class="w-full h-full" viewBox="${viewBox}" role="img" aria-label="${labels[kind]}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">${art}</svg>`;
 }
 
 if ($('#product-grid')) {
@@ -392,7 +402,7 @@ if ($('#product-grid')) {
     $('#product-grid').innerHTML = PRODUCTS.filter(p => p.cat === cat).map(p => `
       <article class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
         ${p.art
-          ? `<div class="w-full aspect-[4/3] bg-white flex items-center justify-center p-4 shop-product-art"><div class="w-28 h-28 rounded-2xl bg-pink-50 p-3 flex items-center justify-center">${shopProductArt(p.art)}</div></div>`
+          ? `<div class="w-full aspect-[4/3] bg-white flex items-center justify-center p-4 shop-product-art"><div class="w-40 h-40 rounded-2xl bg-pink-50 p-2 flex items-center justify-center">${shopProductArt(p.art)}</div></div>`
           : `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">`}
         <div class="p-5 flex flex-col flex-1">
           <h3 class="text-xl font-semibold">${esc(p.name)}</h3>
@@ -454,6 +464,7 @@ if ($('#enquiry')) {
     enqType.value = t; const o = ENQ[t];
     $('#enq-details').classList.toggle('hidden', !o);
     $('#enq-company').classList.toggle('hidden', t !== 'Corporate order');
+    const wf = $('#enq-wedding'); if (wf) wf.classList.toggle('hidden', t !== 'Wedding cake');
     if (o) { enqProduct.innerHTML = opts(o.products); enqSize.innerHTML = opts(o.sizes); if (product && o.products.includes(product)) enqProduct.value = product; }
   };
   enqType.addEventListener('change', () => setType(enqType.value));
@@ -471,19 +482,34 @@ if ($('#enquiry')) {
   });
 }
 
+/* ===== page: wedding cakes ===== */
+if ($('#wedding-page')) {
+  if (WEDDING_FILES.length > 1) {
+    $('#wedding-gallery-section').classList.remove('hidden');
+    const wg = $('#wedding-gallery');
+    wg.innerHTML = WEDDING_FILES.map((src, i) => `<img src="${src}" alt="Tian Bakes wedding cake ${i+1}" loading="lazy" data-i="${i}" class="w-full aspect-[4/5] object-cover rounded shadow cursor-pointer hover:opacity-90">`).join('');
+    wg.addEventListener('click', e => { const i = e.target.dataset.i; if (i !== undefined) { lbList = WEDDING_FILES.slice(); showLb(+i); } });
+  }
+  if (WEDDING_VENUES.length) {
+    $('#wedding-venues').classList.remove('hidden');
+    $('#venue-list').innerHTML = WEDDING_VENUES.map(v => `<li class="bg-white border border-pink-200 text-pink-700 rounded-full px-4 py-1.5 text-sm font-semibold">${esc(v)}</li>`).join('');
+  }
+}
+
 /* ===== page: home reviews ===== */
+const REVIEWS_SHOWN = 9;   // how many reviews to show on the home page (3 per row)
 if ($('#reviews-grid')) {
-  const card = r => `<article class="bg-white rounded-lg shadow p-5 flex flex-col text-left">
-    <div class="text-yellow-400 mb-2" aria-label="5 stars">★★★★★</div>
-    <p class="text-gray-700 flex-1">“${esc(r.text)}”</p>
-    <p class="mt-4 font-semibold text-pink-600">${esc(r.name)}</p><p class="text-xs text-gray-500">${esc(r.tag || 'Customer review')}</p></article>`;
-  const grid = $('#reviews-grid'), more = $('#rv-more'); let all = false;
-  const draw = () => { grid.innerHTML = (all ? REVIEWS : REVIEWS.slice(0, 4)).map(card).join(''); more.textContent = all ? 'Show fewer reviews' : 'Show more reviews'; };
-  more.addEventListener('click', () => { all = !all; draw(); });
+  const card = r => `<a href="${esc(REVIEW_INFO.url)}" target="_blank" rel="noopener" class="group bg-white rounded-lg shadow p-5 flex flex-col text-left hover:shadow-lg transition" aria-label="Read ${esc(r.name)}'s review and more on Google">
+    <div class="text-yellow-400 mb-2" aria-hidden="true">★★★★★</div>
+    <p class="text-gray-700 flex-1 whitespace-pre-line line-clamp-6">“${esc(r.text)}”</p>
+    <p class="mt-4 font-semibold text-pink-600">${esc(r.name)}</p>
+    <p class="text-xs text-gray-500">${esc(r.tag || 'Customer review')}</p>
+    <p class="text-xs text-pink-500 mt-2 group-hover:underline">Read more on Google <i class="fas fa-arrow-up-right-from-square"></i></p></a>`;
+  $('#reviews-grid').innerHTML = REVIEWS.slice(0, REVIEWS_SHOWN).map(card).join('');
   $('#rv-rating').textContent = REVIEW_INFO.rating;
   $('#rv-count').textContent = `${REVIEW_INFO.count} reviews on Google`;
   $('#rv-link').href = REVIEW_INFO.url;
-  draw();
+  const all = $('#rv-all'); if (all) { all.href = REVIEW_INFO.url; all.textContent = `Read all ${REVIEW_INFO.count} reviews on Google`; }
 }
 
 /* ===== page: custom cake builder =====
