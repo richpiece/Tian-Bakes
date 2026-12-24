@@ -487,7 +487,7 @@ if ($('#builder')) {
     if (id === 'six') cake = layer(29,34,42,29);
     if (id === 'eight') cake = layer(22,26,56,37);
     if (id === 'ten') cake = layer(15,18,70,45);
-    if (id === 'tiered') cake = layer(31,37,38,24) + layer(24,12,52,25);
+    if (id === 'tiered') cake = layer(24,30,52,32) + layer(32,10,36,24);
     return `<span class="size-cake-art"><svg viewBox="0 0 100 80" role="img" aria-label="${id === 'tiered' ? 'Two-tier' : id === 'ten' ? 'Large 10-inch' : id === 'eight' ? 'Medium 8-inch' : 'Small 6-inch'} cake illustration"><path d="M12 66 Q50 76 88 66" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>${cake}<path d="M48 10 q2 -5 4 0 q2 5 4 0" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/></svg></span>`;
   }
   // Crop coordinates refer to the unmodified 1170 × 1873 flyer embedded in order.html.
