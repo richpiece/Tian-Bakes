@@ -214,42 +214,16 @@
     #b-frosting .cake-choice-visual { max-width:150px; }
   }
 
+</style>
 
-  /* Match the compact horizontal image-and-text cards used in the flavour pairings. */
-  #b-sponge, #b-filling, #b-frosting { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-  #builder .cake-choice {
-    display:flex; flex-direction:row; align-items:center; gap:11px;
-    min-height:100px; padding:10px; border-radius:14px;
+<style id="tianbakes-mobile-flyer-fallback">
+  /* Mobile Safari fallback: use the same flyer crop as a real image element.
+     Desktop keeps the updated CSS-background crop and its aspect ratios. */
+  .flyer-crop-mobile { display:none; }
+  @media (max-width:850px) {
+    #builder .flyer-crop { position:relative; overflow:hidden; background-image:none !important; }
+    #builder .flyer-crop-mobile { display:block; position:absolute; max-width:none; object-fit:fill; }
   }
-  #builder .cake-choice[aria-pressed="true"] { padding:9px; }
-  #builder .cake-choice-visual {
-    flex:0 0 72px; width:72px; height:77px; aspect-ratio:145/155;
-    margin:0; border-radius:10px; display:grid; place-items:center;
-  }
-  #builder .cake-choice-text { flex:1; min-width:0; padding:0; }
-  #builder .cake-choice-name { font-size:13px; line-height:1.25; }
-  #builder .cake-choice-meta { font-size:10.5px; line-height:1.35; }
-  #builder .cake-choice-price { font-size:12px; margin-top:5px; }
-  #builder .cake-choice-check { right:7px; top:7px; width:18px; height:18px; }
-  #b-sponge .flyer-crop, #b-filling .flyer-crop, #b-frosting .flyer-crop {
-    display:block; width:100%; height:100%; max-width:none; aspect-ratio:145/155; border-radius:10px;
-  }
-  #b-size { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  #b-size .cake-choice-visual { background:linear-gradient(145deg,#fffafd,#f9e5ee); }
-  #b-size .size-cake-art { display:block; width:100%; height:100%; padding:8px; }
-  #b-size .size-cake-art svg { width:100%; height:100%; overflow:visible; }
-  @media(max-width:900px) {
-    #b-size { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    #b-sponge, #b-filling, #b-frosting { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  }
-  @media(max-width:550px) {
-    #builder .cake-choice { min-height:91px; gap:8px; padding:8px; }
-    #builder .cake-choice[aria-pressed="true"] { padding:7px; }
-    #builder .cake-choice-visual { flex-basis:62px; width:62px; height:67px; }
-    #builder .cake-choice-name { font-size:12px; }
-    #builder .cake-choice-meta { font-size:10px; }
-  }
-
 </style>
 </head>
 <body class="bg-pink-50 font-sans text-gray-800">
@@ -325,7 +299,7 @@
         <p class="cake-preview-caption">Illustrative flavour preview</p>
         <ul id="sum-list" class="cake-summary-list"></ul>
         <div class="cake-estimate"><span>Starting estimate</span><strong id="sum-price">£—</strong></div>
-        <p class="cake-help">Starting prices are estimates. Additional toppings, intricate or complex designs, special finishes and delivery distance may affect the final price. We’ll confirm your full quote, including any delivery charge, before payment.</p>
+        <p class="cake-help">Based on your cake size. Your final design, ingredients, delivery and availability will be confirmed by Tian Bakes before payment.</p>
         <button id="sum-add" type="button" class="cake-primary"><i class="fas fa-basket-shopping" aria-hidden="true"></i> Add to basket</button>
         <p id="b-hint" class="cake-status" role="status"></p>
         <button id="cake-reset" type="button" class="cake-reset">Clear selections</button>
@@ -338,6 +312,6 @@
   <button id="m-add" class="cake-primary" type="button"><i class="fas fa-basket-shopping" aria-hidden="true"></i> Add to basket</button>
 </div>
 <noscript><p style="padding:20px;background:white;text-align:center">Please enable JavaScript to customise your cake, or <a href="contact.html?type=Custom+cake">contact us directly</a>.</p></noscript>
-<script src="site.js?v=20261224-mobile-photo-test"></script>
+<script src="site.js?v=20261224-four-sizes-mobile-crops1"></script>
 </body>
 </html>
