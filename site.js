@@ -215,7 +215,6 @@ function payUrl(amount) {
 
 /* ===== basket (saved in the browser, shared by every page) ===== */
 let cart = [], orderDone = false, payAfter = false;
-let selectedCakePhotos = [];
 try { cart = JSON.parse(localStorage.getItem('tb_cart')) || []; } catch(e) {}
 const save = () => { try { localStorage.setItem('tb_cart', JSON.stringify(cart)); } catch(e) {} };
 const total = () => cart.reduce((s, i) => s + i.price * i.qty, 0);
@@ -243,7 +242,7 @@ function renderCart() {
   $('#b-deposit-row').classList.toggle('hidden', custom);
   $('#b-pay').classList.toggle('hidden', custom);
   $('#basket-payment-note').textContent = custom
-    ? 'This is a starting estimate. Additional toppings, intricate or complex designs, special finishes and delivery distance may affect the final price. We will confirm your full quote and any delivery charge before requesting payment.'
+    ? 'Your cake price is an estimate. We will confirm the design, ingredients, dietary requirements, availability, delivery and final price before requesting a deposit.'
     : 'We confirm availability and delivery cost by email. Your deposit secures the date.';
   $('#b-dep').textContent = money(deposit());
   $('#b-pct').textContent = CONFIG.depositPercent;
@@ -272,25 +271,16 @@ $('#order-form').addEventListener('submit', async e => {
   const custom = hasCustomCake();
   const amount = deposit(), url = custom ? null : payUrl(amount), wantsPay = payAfter && !custom; payAfter = false;
   const win = wantsPay && url ? window.open('', '_blank') : null;
-  const photoNames = selectedCakePhotos.map(file => file.name);
   const lines = cart.map(i => `${i.qty} x ${i.name} (${i.flavour}) = ${i.customCake ? 'Starting estimate: ' : ''}${money(i.price * i.qty)}${i.design ? '\nDesign notes: ' + i.design : ''}`).join('\n\n');
   const msg = $('#order-msg'); msg.textContent = 'Sending…'; msg.className = 'text-sm mt-2 text-gray-600';
   try {
-    const payload = new FormData(f);
-    payload.append('_subject','New basket order');
-    payload.append('_replyto',d.email);
-    payload.append('order',lines);
-    payload.append('total',(custom ? 'Starting estimate: ' : '') + money(total()));
-    payload.append('suggested_deposit',custom ? 'To be confirmed with final quote' : money(amount));
-    payload.append('deposit_requested',wantsPay ? 'Yes' : 'No');
-    if (photoNames.length) payload.append('inspiration_photo_filenames',photoNames.join(', '));
-    selectedCakePhotos.forEach((file,index) => payload.append(`inspiration_photo_${index+1}`,file,file.name));
-    const r = await fetch(CONFIG.formspree, {method:'POST', headers:{Accept:'application/json'}, body:payload});
+    const r = await fetch(CONFIG.formspree, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({_subject:'New basket order', _replyto:d.email, ...d, order:lines, total:(custom ? 'Starting estimate: ' : '') + money(total()), suggested_deposit:custom ? 'To be confirmed with final quote' : money(amount), deposit_requested: wantsPay ? 'Yes' : 'No'})});
     if (!r.ok) throw 0;
     if (win) win.location = url;
     msg.innerHTML = 'Thank you! We\'ll confirm your order by email shortly.' + (wantsPay && !url ? ' We\'ll send you a deposit payment link.' : '') + (custom ? ' We will send your final quote and deposit instructions once we confirm your design.' : !wantsPay ? ' We will confirm any deposit instructions by email.' : '');
     msg.className = 'text-sm mt-2 text-green-700 font-semibold';
-    cart = []; orderDone = true; f.reset(); selectedCakePhotos = []; $('#b-photo-list').innerHTML = ''; $('#b-photos').disabled = false; $('#b-photo-hint').textContent = ''; renderCart();
+    cart = []; orderDone = true; f.reset(); renderCart();
   } catch (err) {
     if (win) win.close();
     msg.textContent = 'Something went wrong. Please email tianbakes@outlook.com or call +44 7555 207967.';
@@ -437,10 +427,9 @@ if ($('#builder')) {
   const productPrice = id => PRODUCTS.find(p => p.id === id).price;
   const CAKE_OPTIONS = {
     size: [
-      {id:'six', name:'6-inch round', desc:'Small · serves 8–10', price:productPrice('c1'), tile:'#f8dce5'},
-      {id:'eight', name:'8-inch round', desc:'Medium · serves 14–16', price:productPrice('c2'), tile:'#f9e2e6'},
-      {id:'ten', name:'10-inch round', desc:'Large · serves 20–24', price:90, tile:'#f5dbe5'},
-      {id:'tiered', name:'Two-tier cake', desc:'Serves 30+', price:productPrice('c3'), tile:'#f5dbe5'}
+      {id:'six', name:'6-inch round', desc:'Serves 8–10', price:productPrice('c1'), photo:'gallery38.jpg', tile:'#f8dce5'},
+      {id:'eight', name:'8-inch round', desc:'Serves 14–16', price:productPrice('c2'), photo:'diwali.png', tile:'#f9e2e6'},
+      {id:'tiered', name:'Two-tier', desc:'Serves 30+', price:productPrice('c3'), photo:'twotiercake.png', tile:'#f5dbe5'}
     ],
     sponge: [
       {id:'vanilla',name:'Vanilla sponge',desc:'Light, soft and classic',crumb:'#f2c879',cream:'#fff5dc',tile:'#fae8ce'},
@@ -480,16 +469,6 @@ if ($('#builder')) {
   const choice = {size:null,sponge:null,filling:null,frosting:null};
   const find = key => CAKE_OPTIONS[key].find(option => option.id === choice[key]);
   const cakeIllustration = (deco,icing) => `<span class="cake-model" ${icing ? `style="--icing:${icing}"` : ""}><span class="cake-plate"></span><span class="cake-layer"></span><span class="cake-top"></span><span class="cake-deco">${deco || '♡'}</span></span>`;
-  function sizeIllustration(id) {
-    const stroke = '#a94d78', fill = '#fffafd', top = '#f7d8e5';
-    const layer = (x,y,w,h) => `<path d="M${x} ${y+9} Q${x} ${y} ${x+9} ${y} H${x+w-9} Q${x+w} ${y} ${x+w} ${y+9} V${y+h-5} Q${x+w/2} ${y+h+3} ${x} ${y+h-5} Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><ellipse cx="${x+w/2}" cy="${y+8}" rx="${w/2}" ry="8" fill="${top}" stroke="${stroke}" stroke-width="2"/><path d="M${x+5} ${y+h-13} q5 8 10 0 q5 8 10 0 q5 8 10 0" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
-    let cake = '';
-    if (id === 'six') cake = layer(29,34,42,29);
-    if (id === 'eight') cake = layer(22,26,56,37);
-    if (id === 'ten') cake = layer(15,18,70,45);
-    if (id === 'tiered') cake = layer(24,30,52,32) + layer(32,10,36,24);
-    return `<span class="size-cake-art"><svg viewBox="0 0 100 80" role="img" aria-label="${id === 'tiered' ? 'Two-tier' : id === 'ten' ? 'Large 10-inch' : id === 'eight' ? 'Medium 8-inch' : 'Small 6-inch'} cake illustration"><path d="M12 66 Q50 76 88 66" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>${cake}<path d="M48 10 q2 -5 4 0 q2 5 4 0" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round"/></svg></span>`;
-  }
   // Crop coordinates refer to the unmodified 1170 × 1873 flyer embedded in order.html.
   // CSS clips the original photograph to the exact rectangle without changing the image.
   const FLYER_CROPS = {
@@ -503,7 +482,7 @@ if ($('#builder')) {
     return `<span class="flyer-crop" aria-hidden="true" style="--crop-ratio:${w}/${h};--crop-width:${1170/w*100}%;--crop-height:${1873/h*100}%;--crop-x:${x/(1170-w)*100}%;--crop-y:${y/(1873-h)*100}%"></span>`;
   }
   function visual(key,opt) {
-    if (key === 'size') return sizeIllustration(opt.id);
+    if (key === 'size') return cakeIllustration('♡') + `<img src="${esc(opt.photo)}" alt="" loading="lazy" onerror="this.hidden=true">`;
     if (FLYER_CROPS[key]) return flyerCrop(key,CAKE_OPTIONS[key].indexOf(opt));
     if (key === 'sponge') return `<span class="cake-slice" style="--crumb:${opt.crumb};--cream:${opt.cream}"></span>`;
     if (key === 'frosting') return cakeIllustration(opt.icon,opt.icing);
@@ -595,49 +574,12 @@ if ($('#builder')) {
   }
   $('#sum-add').addEventListener('click',addCustomCake);
   $('#m-add').addEventListener('click',addCustomCake);
-
-  const photoInput = $('#b-photos');
-  const photoList = $('#b-photo-list');
-  const photoHint = $('#b-photo-hint');
-  function renderCakePhotoPreviews() {
-    if (!photoList) return;
-    photoList.innerHTML = selectedCakePhotos.map((file,index) => {
-      const url = URL.createObjectURL(file);
-      return `<div class="cake-photo-item">
-        <img src="${url}" alt="Inspiration photo ${index+1}">
-        <button type="button" class="cake-photo-remove" data-remove-photo="${index}" aria-label="Remove ${esc(file.name)}">×</button>
-        <span class="cake-photo-name" title="${esc(file.name)}">${esc(file.name)}</span>
-      </div>`;
-    }).join('');
-    if (photoInput) photoInput.disabled = selectedCakePhotos.length >= 3;
-    if (photoHint) photoHint.textContent = selectedCakePhotos.length ? `${selectedCakePhotos.length} of 3 photos added.` : '';
-  }
-  photoInput.addEventListener('change',() => {
-    const incoming = [...photoInput.files];
-    const valid = incoming.filter(file => file.type.startsWith('image/'));
-    const room = 3 - selectedCakePhotos.length;
-    if (valid.length > room) photoHint.textContent = 'You can add a maximum of 3 photos.';
-    else photoHint.textContent = '';
-    selectedCakePhotos = selectedCakePhotos.concat(valid.slice(0,Math.max(0,room)));
-    photoInput.value = '';
-    renderCakePhotoPreviews();
-  });
-  photoList.addEventListener('click',e => {
-    const remove = e.target.closest('[data-remove-photo]');
-    if (!remove) return;
-    selectedCakePhotos.splice(Number(remove.dataset.removePhoto),1);
-    renderCakePhotoPreviews();
-  });
-
   $('#cake-reset').addEventListener('click',() => {
     groups.forEach(key => choice[key] = null);
     $('#b-notes').value = '';
-    selectedCakePhotos = [];
-    renderCakePhotoPreviews();
     $('#b-hint').textContent = '';
     updateCake();
   });
-  renderCakePhotoPreviews();
   updateCake();
 }
 
