@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Now | Tian Bakes</title>
+<meta name="description" content="Design your own celebration cake: choose your size, sponge, filling and frosting. Made to order by Tian Bakes in Mitcham, delivered across South London.">
+<link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="favicon.png" sizes="180x180">
+<meta property="og:title" content="Order Now | Tian Bakes">
+<meta property="og:description" content="Design your own celebration cake: choose your sponge, filling and frosting.">
+<meta property="og:image" content="https://www.tianbakes.co.uk/background.png">
+<meta property="og:type" content="website">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-pink-50 font-sans text-gray-800">
+<main id="builder" class="pb-28 lg:pb-0">
+  <section class="bg-pink-100 py-10 px-6 text-center">
+    <h1 class="text-4xl font-bold text-pink-600">Order Now</h1>
+    <p class="cursive text-3xl text-pink-500 mt-1">Custom celebration cakes</p>
+    <p class="text-gray-700 mt-2 max-w-xl mx-auto">Made to order with love. Pick your size, sponge, filling and frosting, then add it to your basket.</p>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-4 md:px-6 py-10 grid lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 space-y-6">
+
+      <section class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
+        <h2 class="cursive text-3xl text-pink-600">Not sure? Start with a favourite</h2>
+        <p class="text-sm text-gray-600 mb-4">Tap a popular pairing and we'll fill in your choices. You can still change anything.</p>
+        <div id="b-pairings" class="grid sm:grid-cols-2 gap-2"></div>
+      </section>
+
+      <section id="s-size" class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
+        <h2 class="cursive text-3xl text-pink-600">1. Choose your size</h2>
+        <p class="text-sm text-gray-600 mb-4">Prices are a guide. We confirm the final price once we know your design.</p>
+        <div id="b-size" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </section>
+
+      <section id="s-sponge" class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
+        <h2 class="cursive text-3xl text-pink-600">2. Choose your sponge</h2>
+        <div id="b-sponge" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
+      </section>
+
+      <section id="s-filling" class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
+        <h2 class="cursive text-3xl text-pink-600">3. Choose your filling</h2>
+        <div id="b-filling" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
+      </section>
+
+      <section id="s-frosting" class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
+        <h2 class="cursive text-3xl text-pink-600">4. Choose your frosting</h2>
+        <div id="b-frosting" class="grid sm:grid-cols-3 gap-3 mt-3"></div>
+      </section>
+
+      <section class="bg-white/80 rounded-2xl shadow-sm border border-pink-100 p-5">
+        <h2 class="cursive text-3xl text-pink-600">5. Tell us about your design</h2>
+        <p class="text-sm text-gray-600 mb-3">Theme, colours, message on the cake, dietary needs such as vegan, and the occasion. After ordering you can send us inspiration photos on <a href="https://www.instagram.com/tian_bakes/" target="_blank" rel="noopener" class="text-pink-600 underline">Instagram</a> or by email.</p>
+        <textarea id="b-notes" rows="4" class="field" placeholder="e.g. Pink and gold birthday cake, &quot;Happy 30th Sarah&quot; on top, vegan please"></textarea>
+        <p class="text-sm text-gray-600 mt-3">Something very different, or a wedding or corporate order? <a href="contact.html?type=Custom+cake" class="text-pink-600 underline font-semibold">Get in touch</a>.</p>
+      </section>
+    </div>
+
+    <aside class="lg:sticky lg:top-24 self-start">
+      <div class="bg-white rounded-2xl shadow-md border border-pink-100 p-5">
+        <h2 class="cursive text-3xl text-pink-600 mb-2">Your cake</h2>
+        <ul id="sum-list" class="text-sm mb-4"></ul>
+        <div class="flex justify-between items-baseline mb-1"><span class="font-semibold">Estimated price</span><span id="sum-price" class="text-2xl font-bold text-pink-600">£–</span></div>
+        <p class="text-xs text-gray-500 mb-4">We confirm the final price, delivery and availability by email.</p>
+        <button id="sum-add" type="button" class="w-full bg-pink-600 text-white px-6 py-3 rounded-full hover:bg-pink-700 transition font-semibold"><i class="fas fa-basket-shopping mr-1"></i> Add to basket</button>
+        <p id="b-hint" class="text-sm text-red-600 mt-2" role="status"></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-[900] bg-white border-t border-pink-100 shadow-[0_-4px_12px_rgba(0,0,0,.08)] px-4 py-3 flex items-center justify-between gap-4">
+  <div><p class="text-xs text-gray-500">Estimated price</p><p id="m-price" class="text-xl font-bold text-pink-600">£–</p></div>
+  <button id="m-add" type="button" class="bg-pink-600 text-white px-6 py-3 rounded-full hover:bg-pink-700 font-semibold"><i class="fas fa-basket-shopping mr-1"></i> Add to basket</button>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
