@@ -22,6 +22,21 @@ const PRODUCTS = [
   {id:'k3',cat:'corporate',name:'Office treat boxes',desc:'A little selection of cupcakes, cake slices and cookies for your team.',price:null,img:'gallery4.png',art:'officeTreats',enq:'Office treat boxes'}
 ];
 
+// Real cake photos shown in the product preview when a flavour is selected.
+// Keep these image files in the same folder as shop.html and site.js.
+const CAKE_PHOTO_FILES = {
+  'Vanilla': 'vanilla.jpg',
+  'Chocolate': 'chocolate.jpg',
+  'Red velvet': 'redvelvet.jpg',
+  'Lemon': 'lemoncake.jpg',
+  'Salted caramel': 'caramel.jpg',
+  'Vegan chocolate': 'vegan.jpg'
+};
+const cakePhotoFor = (product, flavour) => {
+  const file = CAKE_PHOTO_FILES[flavour] || CAKE_PHOTO_FILES['Vanilla'];
+  return product.id === 'c3' ? '2tier' + file : file;
+};
+
 /* ===== ENQUIRY FORM OPTIONS ===== */
 const ENQ = {
   'Custom cake':     {products:['Birthday cake','Celebration cake','Wedding cake','Tiered cake','Cake with figures / toppers','Something else'],
@@ -404,9 +419,11 @@ if ($('#product-grid')) {
     $$('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
     $('#product-grid').innerHTML = PRODUCTS.filter(p => p.cat === cat).map(p => `
       <article class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-        ${p.art
-          ? `<div class="w-full aspect-[4/3] bg-white flex items-center justify-center p-4 shop-product-art"><div class="w-40 h-40 rounded-2xl bg-pink-50 p-2 flex items-center justify-center">${shopProductArt(p.art)}</div></div>`
-          : `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">`}
+        ${['c1','c2','c4','c3'].includes(p.id)
+          ? `<div class="w-full aspect-[4/3] bg-white overflow-hidden"><img data-cake-photo="${p.id}" src="${cakePhotoFor(p, p.flav[0])}" alt="${esc(p.name)} – Vanilla" loading="lazy" class="w-full h-full object-cover block"></div>`
+          : p.art
+            ? `<div class="w-full aspect-[4/3] bg-white flex items-center justify-center p-4 shop-product-art"><div class="w-40 h-40 rounded-2xl bg-pink-50 p-2 flex items-center justify-center">${shopProductArt(p.art)}</div></div>`
+            : `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">`}
         <div class="p-5 flex flex-col flex-1">
           <h3 class="text-xl font-semibold">${esc(p.name)}</h3>
           <p class="text-gray-600 mt-1 mb-3 flex-1">${esc(p.desc)}</p>
@@ -427,6 +444,18 @@ if ($('#product-grid')) {
   renderShop(fromHash());
   addEventListener('hashchange', () => { renderShop(fromHash()); closeMenu(); });
   $('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) { location.hash = t.dataset.cat; renderShop(t.dataset.cat); } });
+  $('#product-grid').addEventListener('change', e => {
+    const select = e.target.closest('select[id^="f-"]');
+    if (!select) return;
+    const productId = select.id.slice(2);
+    const product = PRODUCTS.find(item => item.id === productId);
+    const preview = $(`[data-cake-photo="${productId}"]`);
+    if (product && preview && ['c1','c2','c4','c3'].includes(productId)) {
+      const flavour = select.value;
+      preview.src = cakePhotoFor(product, flavour);
+      preview.alt = `${product.name} – ${flavour}`;
+    }
+  });
   $('#product-grid').addEventListener('click', e => {
     const add = e.target.closest('[data-add]'), q = e.target.closest('[data-quote]');
     if (add) {
