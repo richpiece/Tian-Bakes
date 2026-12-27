@@ -8,11 +8,12 @@ const CONFIG = {
 
 /* ===== PRODUCTS: edit names, prices, photos ===== */
 const FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel','Vegan chocolate'];
+const CAKE_FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel carrot cake','Vegan chocolate'];
 const PRODUCTS = [
-  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'gallery38.jpg',art:'six',flav:FLAVOURS},
-  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'diwali.png',art:'eight',flav:FLAVOURS},
-  {id:'c4',cat:'cakes',name:'Celebration cake (10")',desc:'Serves 20–24. A generous centrepiece for larger celebrations.',price:90,img:'gallery38.jpg',art:'ten',flav:FLAVOURS},
-  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'twotiercake.png',art:'tiered',flav:FLAVOURS},
+  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'gallery38.jpg',art:'six',flav:CAKE_FLAVOURS},
+  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'diwali.png',art:'eight',flav:CAKE_FLAVOURS},
+  {id:'c4',cat:'cakes',name:'Celebration cake (10")',desc:'Serves 20–24. A generous centrepiece for larger celebrations.',price:90,img:'gallery38.jpg',art:'ten',flav:CAKE_FLAVOURS},
+  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'twotiercake.png',art:'tiered',flav:CAKE_FLAVOURS},
   {id:'u1',cat:'cupcakes',name:'Box of 12 cupcakes',desc:'Buttercream topped, decorated to your theme. Minimum order 12.',price:30,img:'gallery2.png',art:'cupcakes12',flav:FLAVOURS},
   {id:'u2',cat:'cupcakes',name:'Box of 24 cupcakes',desc:'Ideal for parties and school events.',price:56,img:'gallery6.png',art:'cupcakes24',flav:FLAVOURS},
   {id:'s1',cat:'slices',name:'Box of 6 cake slices',desc:'Generous slices from our full-size cakes.',price:35,img:'cakeslice6.jpg',art:'slices6',flav:['Mixed selection',...FLAVOURS]},
@@ -29,12 +30,25 @@ const CAKE_PHOTO_FILES = {
   'Chocolate': 'chocolate.jpg',
   'Red velvet': 'redvelvet.jpg',
   'Lemon': 'lemoncake.jpg',
-  'Salted caramel': 'caramel.jpg',
+  'Salted caramel carrot cake': 'caramel.jpg',
   'Vegan chocolate': 'vegan.jpg'
 };
 const cakePhotoFor = (product, flavour) => {
   const file = CAKE_PHOTO_FILES[flavour] || CAKE_PHOTO_FILES['Vanilla'];
   return product.id === 'c3' ? '2tier' + file : file;
+};
+// Real cupcake photos: keep these files in the same folder as shop.html and site.js.
+const CUPCAKE_PHOTO_FILES = {
+  'Vanilla': ['cupcakev12.jpg','cupcakev24.jpg'],
+  'Chocolate': ['cupcakec12.jpg','cupcakec24.jpg'],
+  'Red velvet': ['cupcaker12.jpg','cupcaker24.jpg'],
+  'Lemon': ['cupcakel12.jpg','cupcakel24.jpg'],
+  'Salted caramel': ['cupcakeca12.jpg','cupcakeca24.jpg'],
+  'Vegan chocolate': ['cupcakec12.jpg','cupcakec24.jpg']
+};
+const cupcakePhotoFor = (product, flavour) => {
+  const photos = CUPCAKE_PHOTO_FILES[flavour] || CUPCAKE_PHOTO_FILES['Vanilla'];
+  return photos[product.id === 'u2' ? 1 : 0];
 };
 
 /* ===== ENQUIRY FORM OPTIONS ===== */
@@ -421,9 +435,11 @@ if ($('#product-grid')) {
       <article class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
         ${['c1','c2','c4','c3'].includes(p.id)
           ? `<div class="w-full aspect-[4/3] bg-white overflow-hidden"><img data-cake-photo="${p.id}" src="${cakePhotoFor(p, p.flav[0])}" alt="${esc(p.name)} – Vanilla" loading="lazy" class="w-full h-full object-cover block"></div>`
-          : p.art
-            ? `<div class="w-full aspect-[4/3] bg-white flex items-center justify-center p-4 shop-product-art"><div class="w-40 h-40 rounded-2xl bg-pink-50 p-2 flex items-center justify-center">${shopProductArt(p.art)}</div></div>`
-            : `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">`}
+          : ['u1','u2'].includes(p.id)
+            ? `<div class="w-full aspect-[4/3] bg-white overflow-hidden"><img data-cupcake-photo="${p.id}" src="${cupcakePhotoFor(p, p.flav[0])}" alt="${esc(p.name)} – Vanilla cupcakes" loading="lazy" class="w-full h-full object-cover block"></div>`
+            : p.art
+              ? `<div class="w-full aspect-[4/3] bg-white flex items-center justify-center p-4 shop-product-art"><div class="w-40 h-40 rounded-2xl bg-pink-50 p-2 flex items-center justify-center">${shopProductArt(p.art)}</div></div>`
+              : `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">`}
         <div class="p-5 flex flex-col flex-1">
           <h3 class="text-xl font-semibold">${esc(p.name)}</h3>
           <p class="text-gray-600 mt-1 mb-3 flex-1">${esc(p.desc)}</p>
@@ -454,6 +470,12 @@ if ($('#product-grid')) {
       const flavour = select.value;
       preview.src = cakePhotoFor(product, flavour);
       preview.alt = `${product.name} – ${flavour}`;
+    }
+    const cupcakePreview = $(`[data-cupcake-photo="${productId}"]`);
+    if (product && cupcakePreview && ['u1','u2'].includes(productId)) {
+      const flavour = select.value;
+      cupcakePreview.src = cupcakePhotoFor(product, flavour);
+      cupcakePreview.alt = `${product.name} – ${flavour} cupcakes`;
     }
   });
   $('#product-grid').addEventListener('click', e => {
