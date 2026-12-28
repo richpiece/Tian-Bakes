@@ -43,7 +43,7 @@ const CUPCAKE_PHOTO_FILES = {
   'Chocolate': ['cupcakec12.jpg','cupcakec24.jpg'],
   'Red velvet': ['cupcaker12.jpg','cupcaker24.jpg'],
   'Lemon': ['cupcakel12.jpg','cupcakel24.jpg'],
-  'Salted caramel': ['cupcakeca12.jpg','cupcakeca24.jpg'],
+  'Salted caramel carrot cupcake': ['cupcakeca12.jpg','cupcakeca24.jpg'],
   'Vegan chocolate': ['cupcakec12.jpg','cupcakec24.jpg']
 };
 const cupcakePhotoFor = (product, flavour) => {
@@ -56,7 +56,7 @@ const ENQ = {
   'Custom cake':     {products:['Birthday cake','Celebration cake','Wedding cake','Tiered cake','Cake with figures / toppers','Something else'],
                       sizes:['6" (serves 8–10)','8" (serves 14–16)','10" (serves 20–24)','Two-tier','Three-tier','Not sure yet']},
   'Cupcakes':        {products:['Classic cupcakes','Themed / decorated cupcakes','Mini cupcakes','Vegan cupcakes'],
-                      sizes:['Box of 12 (minimum)','Box of 24','Box of 36','Box of 48+','Not sure yet']},
+                      sizes:['12 (minimum)','24','Box of 36','Box of 48+','Not sure yet']},
   'Cake slices':     {products:['Mixed slice box','Chocolate fudge','Lemon drizzle','Victoria sponge','Red velvet'],
                       sizes:['Box of 6','Box of 12','Not sure yet']},
   'Corporate order': {products:['Branded cupcakes','Corporate celebration cake','Office treat boxes','Cake slices for the team','Something else'],
