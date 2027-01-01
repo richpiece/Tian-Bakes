@@ -43,7 +43,7 @@ const CUPCAKE_PHOTO_FILES = {
   'Chocolate': ['cupcakec12.jpg','cupcakec24.jpg'],
   'Red velvet': ['cupcaker12.jpg','cupcaker24.jpg'],
   'Lemon': ['cupcakel12.jpg','cupcakel24.jpg'],
-  'Salted caramel carrot cupcake': ['cupcakeca12.jpg','cupcakeca24.jpg'],
+  'Salted caramel carrot cupcakes': ['cupcakeca12.jpg','cupcakeca24.jpg'],
   'Vegan chocolate': ['cupcakec12.jpg','cupcakec24.jpg']
 };
 const cupcakePhotoFor = (product, flavour) => {
