@@ -7,7 +7,7 @@ const CONFIG = {
 };
 
 /* ===== PRODUCTS: edit names, prices, photos ===== */
-const FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel','Vegan chocolate'];
+const FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel carrot cupcakes','Vegan chocolate'];
 const CAKE_FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel carrot cake','Vegan chocolate'];
 const PRODUCTS = [
   {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'gallery38.jpg',art:'six',flav:CAKE_FLAVOURS},
@@ -136,7 +136,7 @@ const navLink = ([l,h]) => {
 };
 const LAYOUT_TOP = `
 <div class="hidden md:block relative w-full">
-  <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-30 object-cover object-center">
+  <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-25 object-cover object-center">
   <div class="absolute inset-0 flex items-center px-12">
     <div class="ml-auto text-black font-medium text-right">
       <a href="mailto:tianbakes@outlook.com" class="flex items-center gap-2 hover:underline justify-end"><i class="fas fa-envelope"></i><span>tianbakes@outlook.com</span></a>
