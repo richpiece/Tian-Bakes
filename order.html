@@ -94,6 +94,8 @@
   .cake-summary h2 { font-size:28px; }
   .cake-preview { display:grid; place-items:center; height:170px; margin:14px 0 6px; border-radius:17px; background:radial-gradient(ellipse at 50% 35%,#fffdfa,#f7dce6); }
   .cake-preview .cake-model { transform:scale(1.12); }
+  .cake-preview .cake-model.has-real-photo { transform:none; width:100%; height:100%; display:grid; place-items:center; overflow:hidden; border-radius:17px; background:transparent; }
+  .cake-preview-photo { display:block; width:100%; height:100%; max-height:170px; object-fit:contain; border-radius:14px; }
   .cake-preview-caption { color:var(--cake-muted); font-size:11px; text-align:center; margin:0 0 13px; }
   .cake-summary-list { list-style:none; padding:0; margin:0 0 15px; }
   .cake-summary-list li { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #f1e5ec; font-size:13px; }
@@ -343,7 +345,7 @@
         <div class="cake-preview" aria-hidden="true">
           <div class="cake-model" id="cake-preview-model"><span class="cake-plate"></span><span class="cake-layer"></span><span class="cake-top"></span><span class="cake-deco" id="cake-preview-deco">♡</span></div>
         </div>
-        <p class="cake-preview-caption">Illustrative flavour preview</p>
+        <p class="cake-preview-caption">Your selected sponge and filling</p>
         <ul id="sum-list" class="cake-summary-list"></ul>
         <div class="cake-estimate"><span>Starting estimate</span><strong id="sum-price">£—</strong></div>
         <p class="cake-help">Starting prices are estimates. Additional toppings, intricate or complex designs, special finishes and delivery distance may affect the final price. We’ll confirm your full quote, including any delivery charge, before payment.</p>
@@ -359,6 +361,6 @@
   <button id="m-add" class="cake-primary" type="button"><i class="fas fa-basket-shopping" aria-hidden="true"></i> Add to basket</button>
 </div>
 <noscript><p style="padding:20px;background:white;text-align:center">Please enable JavaScript to customise your cake, or <a href="contact.html?type=Custom+cake">contact us directly</a>.</p></noscript>
-<script src="site.js?v=20261224-cropfix2"></script>
+<script src="site.js?v=20270101-real-cake-preview"></script>
 </body>
 </html>

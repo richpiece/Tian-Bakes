@@ -7,15 +7,14 @@ const CONFIG = {
 };
 
 /* ===== PRODUCTS: edit names, prices, photos ===== */
-const FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel carrot cupcakes','Vegan chocolate'];
-const CAKE_FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel carrot cake','Vegan chocolate'];
+const FLAVOURS = ['Vanilla','Chocolate','Red velvet','Lemon','Salted caramel','Vegan chocolate'];
 const PRODUCTS = [
-  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'gallery38.jpg',art:'six',flav:CAKE_FLAVOURS},
-  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'diwali.png',art:'eight',flav:CAKE_FLAVOURS},
-  {id:'c4',cat:'cakes',name:'Celebration cake (10")',desc:'Serves 20–24. A generous centrepiece for larger celebrations.',price:90,img:'gallery38.jpg',art:'ten',flav:CAKE_FLAVOURS},
-  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'twotiercake.png',art:'tiered',flav:CAKE_FLAVOURS},
-  {id:'u1',cat:'cupcakes',name:'12 cupcakes',desc:'Buttercream topped, decorated to your theme. Minimum order 12.',price:30,img:'gallery2.png',art:'cupcakes12',flav:FLAVOURS},
-  {id:'u2',cat:'cupcakes',name:'24 cupcakes',desc:'Ideal for parties and school events.',price:56,img:'gallery6.png',art:'cupcakes24',flav:FLAVOURS},
+  {id:'c1',cat:'cakes',name:'Celebration cake (6")',desc:'Serves 8–10. Hand decorated to your theme.',price:45,img:'gallery38.jpg',art:'six',flav:FLAVOURS},
+  {id:'c2',cat:'cakes',name:'Celebration cake (8")',desc:'Serves 14–16. Perfect for family parties.',price:65,img:'diwali.png',art:'eight',flav:FLAVOURS},
+  {id:'c4',cat:'cakes',name:'Celebration cake (10")',desc:'Serves 20–24. A generous centrepiece for larger celebrations.',price:90,img:'gallery38.jpg',art:'ten',flav:FLAVOURS},
+  {id:'c3',cat:'cakes',name:'Two-tier cake',desc:'Serves 30+. Weddings and big occasions.',price:140,img:'twotiercake.png',art:'tiered',flav:FLAVOURS},
+  {id:'u1',cat:'cupcakes',name:'Box of 12 cupcakes',desc:'Buttercream topped, decorated to your theme. Minimum order 12.',price:30,img:'gallery2.png',art:'cupcakes12',flav:FLAVOURS},
+  {id:'u2',cat:'cupcakes',name:'Box of 24 cupcakes',desc:'Ideal for parties and school events.',price:56,img:'gallery6.png',art:'cupcakes24',flav:FLAVOURS},
   {id:'s1',cat:'slices',name:'Box of 6 cake slices',desc:'Generous slices from our full-size cakes.',price:35,img:'cakeslice6.jpg',art:'slices6',flav:['Mixed selection',...FLAVOURS]},
   {id:'s2',cat:'slices',name:'Box of 12 cake slices',desc:'Share the variety with friends or the office.',price:60,img:'cakeslice12.jpg',art:'slices12',flav:['Mixed selection',...FLAVOURS]},
   {id:'k1',cat:'corporate',name:'Branded cupcakes (24+)',desc:'Your logo and colours on every cupcake.',price:null,img:'corporate.jpeg',art:'corporateCupcakes',enq:'Branded cupcakes'},
@@ -30,25 +29,12 @@ const CAKE_PHOTO_FILES = {
   'Chocolate': 'chocolate.jpg',
   'Red velvet': 'redvelvet.jpg',
   'Lemon': 'lemoncake.jpg',
-  'Salted caramel carrot cake': 'caramel.jpg',
+  'Salted caramel': 'caramel.jpg',
   'Vegan chocolate': 'vegan.jpg'
 };
 const cakePhotoFor = (product, flavour) => {
   const file = CAKE_PHOTO_FILES[flavour] || CAKE_PHOTO_FILES['Vanilla'];
   return product.id === 'c3' ? '2tier' + file : file;
-};
-// Real cupcake photos: keep these files in the same folder as shop.html and site.js.
-const CUPCAKE_PHOTO_FILES = {
-  'Vanilla': ['cupcakev12.jpg','cupcakev24.jpg'],
-  'Chocolate': ['cupcakec12.jpg','cupcakec24.jpg'],
-  'Red velvet': ['cupcaker12.jpg','cupcaker24.jpg'],
-  'Lemon': ['cupcakel12.jpg','cupcakel24.jpg'],
-  'Salted caramel carrot cupcakes': ['cupcakeca12.jpg','cupcakeca24.jpg'],
-  'Vegan chocolate': ['cupcakec12.jpg','cupcakec24.jpg']
-};
-const cupcakePhotoFor = (product, flavour) => {
-  const photos = CUPCAKE_PHOTO_FILES[flavour] || CUPCAKE_PHOTO_FILES['Vanilla'];
-  return photos[product.id === 'u2' ? 1 : 0];
 };
 
 /* ===== ENQUIRY FORM OPTIONS ===== */
@@ -56,7 +42,7 @@ const ENQ = {
   'Custom cake':     {products:['Birthday cake','Celebration cake','Wedding cake','Tiered cake','Cake with figures / toppers','Something else'],
                       sizes:['6" (serves 8–10)','8" (serves 14–16)','10" (serves 20–24)','Two-tier','Three-tier','Not sure yet']},
   'Cupcakes':        {products:['Classic cupcakes','Themed / decorated cupcakes','Mini cupcakes','Vegan cupcakes'],
-                      sizes:['12 (minimum)','24','Box of 36','Box of 48+','Not sure yet']},
+                      sizes:['Box of 12 (minimum)','Box of 24','Box of 36','Box of 48+','Not sure yet']},
   'Cake slices':     {products:['Mixed slice box','Chocolate fudge','Lemon drizzle','Victoria sponge','Red velvet'],
                       sizes:['Box of 6','Box of 12','Not sure yet']},
   'Corporate order': {products:['Branded cupcakes','Corporate celebration cake','Office treat boxes','Cake slices for the team','Something else'],
@@ -95,7 +81,7 @@ const WEDDING_VENUES = [
 /* ===== REVIEWS: edit the badge numbers, add or remove reviews ===== */
 const REVIEW_INFO = {
   rating: '5.0',
-  count: 39,
+  count: 37,
   url: 'https://www.google.com/maps/place/Tian+Bakes/@51.526407,-0.1015987,11z/data=!4m8!3m7!1s0x60447702710f01ef:0x828c3d82c6e39196!8m2!3d51.526407!4d-0.1015987!9m1!1b1!16s%2Fg%2F11xgq6wyjq?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D'   // paste your Google reviews link here
 };
 const REVIEWS = [
@@ -136,7 +122,7 @@ const navLink = ([l,h]) => {
 };
 const LAYOUT_TOP = `
 <div class="hidden md:block relative w-full">
-  <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-25 object-cover object-center">
+  <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-60 object-cover object-center">
   <div class="absolute inset-0 flex items-center px-12">
     <div class="ml-auto text-black font-medium text-right">
       <a href="mailto:tianbakes@outlook.com" class="flex items-center gap-2 hover:underline justify-end"><i class="fas fa-envelope"></i><span>tianbakes@outlook.com</span></a>
@@ -435,11 +421,9 @@ if ($('#product-grid')) {
       <article class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
         ${['c1','c2','c4','c3'].includes(p.id)
           ? `<div class="w-full aspect-[4/3] bg-white overflow-hidden"><img data-cake-photo="${p.id}" src="${cakePhotoFor(p, p.flav[0])}" alt="${esc(p.name)} – Vanilla" loading="lazy" class="w-full h-full object-cover block"></div>`
-          : ['u1','u2'].includes(p.id)
-            ? `<div class="w-full aspect-[4/3] bg-white overflow-hidden"><img data-cupcake-photo="${p.id}" src="${cupcakePhotoFor(p, p.flav[0])}" alt="${esc(p.name)} – Vanilla cupcakes" loading="lazy" class="w-full h-full object-cover block"></div>`
-            : p.art
-              ? `<div class="w-full aspect-[4/3] bg-white flex items-center justify-center p-4 shop-product-art"><div class="w-40 h-40 rounded-2xl bg-pink-50 p-2 flex items-center justify-center">${shopProductArt(p.art)}</div></div>`
-              : `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">`}
+          : p.art
+            ? `<div class="w-full aspect-[4/3] bg-white flex items-center justify-center p-4 shop-product-art"><div class="w-40 h-40 rounded-2xl bg-pink-50 p-2 flex items-center justify-center">${shopProductArt(p.art)}</div></div>`
+            : `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover block">`}
         <div class="p-5 flex flex-col flex-1">
           <h3 class="text-xl font-semibold">${esc(p.name)}</h3>
           <p class="text-gray-600 mt-1 mb-3 flex-1">${esc(p.desc)}</p>
@@ -470,12 +454,6 @@ if ($('#product-grid')) {
       const flavour = select.value;
       preview.src = cakePhotoFor(product, flavour);
       preview.alt = `${product.name} – ${flavour}`;
-    }
-    const cupcakePreview = $(`[data-cupcake-photo="${productId}"]`);
-    if (product && cupcakePreview && ['u1','u2'].includes(productId)) {
-      const flavour = select.value;
-      cupcakePreview.src = cupcakePhotoFor(product, flavour);
-      cupcakePreview.alt = `${product.name} – ${flavour} cupcakes`;
     }
   });
   $('#product-grid').addEventListener('click', e => {
@@ -683,6 +661,35 @@ if ($('#builder')) {
     updateCake();
   });
   function setPressed(el,on) { el.setAttribute('aria-pressed',String(on)); }
+  // Real cut-through cake photographs used only in the large preview.
+  // Missing combinations intentionally fall back to the existing illustrative preview.
+  const CAKE_PREVIEW_PHOTOS = {
+    vanilla: {
+      strawberry:'svanilla.jpg', 'raspberry-jam':'rasperrycake.jpg', 'raspberry-curd':'rasperrycake.jpg',
+      'lemon-curd':'lemoncake.jpg', 'milk-chocolate':'cganachecake.jpg', 'white-chocolate':'wganachecake.jpg'
+    },
+    lemon: {
+      strawberry:'svanilla.jpg', 'raspberry-jam':'rasperrycake.jpg', 'raspberry-curd':'rasperrycake.jpg',
+      'lemon-curd':'lemoncake.jpg', 'milk-chocolate':'cganachecake.jpg', 'white-chocolate':'wganachecake.jpg'
+    },
+    chocolate: {
+      strawberry:'schoccake.jpg', 'raspberry-jam':'rchoccake.jpg', 'raspberry-curd':'rchoccake.jpg',
+      'lemon-curd':'lchockcake.jpg', caramel:'cachoccake.jpg', 'milk-chocolate':'cganachecake.jpg', 'white-chocolate':'wchoccake.jpg'
+    },
+    'red-velvet': {
+      strawberry:'sredcake.jpg', 'raspberry-jam':'rredcake.jpg', 'raspberry-curd':'rredcake.jpg',
+      'lemon-curd':'lredcake.jpg', caramel:'credcake.jpg', 'milk-chocolate':'chredcake.jpg'
+    },
+    carrot: {
+      strawberry:'scarrotcake.jpg', 'raspberry-jam':'rcarrotcake.jpg', 'raspberry-curd':'rcarrotcake.jpg',
+      'lemon-curd':'lcarrotcake.jpg', caramel:'ccarrotcake.jpg', 'white-chocolate':'wcarrotcake.jpg'
+    },
+    matcha: {
+      strawberry:'smatchacake.jpg', 'raspberry-jam':'rmatchacake.jpg', 'raspberry-curd':'rmatchacake.jpg',
+      'lemon-curd':'lmatchacake.jpg', caramel:'camatchacake.jpg', 'milk-chocolate':'cmatchacake.jpg', 'white-chocolate':'wmatchacake.jpg'
+    }
+  };
+  const CAKE_PREVIEW_IMAGE_DIR = 'cake-previews/';
   function updateCake() {
     for (const key of groups) {
       $$('#b-' + key + ' [data-option-id]').forEach(button => setPressed(button,button.dataset.optionId === choice[key]));
@@ -706,10 +713,17 @@ if ($('#builder')) {
     $('#sum-price').textContent = price;
     $('#m-price').textContent = price;
     const model = $('#cake-preview-model');
-    model.style.setProperty('--crumb',sponge ? sponge.crumb : '#f2ca83');
-    model.style.setProperty('--cream',filling ? filling.cream : '#fff5e4');
-    model.style.setProperty('--icing',frosting ? frosting.icing : '#efb9ce');
-    $('#cake-preview-deco').textContent = filling ? filling.icon : '♡';
+    const photo = sponge && filling && CAKE_PREVIEW_PHOTOS[sponge.id]?.[filling.id];
+    if (photo) {
+      model.classList.add('has-real-photo');
+      model.innerHTML = `<img class="cake-preview-photo" src="${CAKE_PREVIEW_IMAGE_DIR}${photo}" alt="${esc(sponge.name)} with ${esc(filling.name)} filling" loading="eager">`;
+    } else {
+      model.classList.remove('has-real-photo');
+      model.innerHTML = `<span class="cake-plate"></span><span class="cake-layer"></span><span class="cake-top"></span><span class="cake-deco">${filling ? esc(filling.icon) : '♡'}</span>`;
+      model.style.setProperty('--crumb',sponge ? sponge.crumb : '#f2ca83');
+      model.style.setProperty('--cream',filling ? filling.cream : '#fff5e4');
+      model.style.setProperty('--icing',frosting ? frosting.icing : '#efb9ce');
+    }
   }
   function addCustomCake() {
     const missing = groups.find(key => !find(key));
