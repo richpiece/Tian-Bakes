@@ -122,7 +122,7 @@ const navLink = ([l,h]) => {
 };
 const LAYOUT_TOP = `
 <div class="hidden md:block relative w-full">
-  <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-60 object-cover object-center">
+  <img src="header-bg.png" alt="Tian Bakes Banner" class="w-full h-25 object-cover object-center">
   <div class="absolute inset-0 flex items-center px-12">
     <div class="ml-auto text-black font-medium text-right">
       <a href="mailto:tianbakes@outlook.com" class="flex items-center gap-2 hover:underline justify-end"><i class="fas fa-envelope"></i><span>tianbakes@outlook.com</span></a>
@@ -689,7 +689,7 @@ if ($('#builder')) {
       'lemon-curd':'lmatchacake.jpg', caramel:'camatchacake.jpg', 'milk-chocolate':'cmatchacake.jpg', 'white-chocolate':'wmatchacake.jpg'
     }
   };
-  const CAKE_PREVIEW_IMAGE_DIR = 'cake-previews/';
+  const CAKE_PREVIEW_IMAGE_DIR = '';
   function updateCake() {
     for (const key of groups) {
       $$('#b-' + key + ' [data-option-id]').forEach(button => setPressed(button,button.dataset.optionId === choice[key]));
